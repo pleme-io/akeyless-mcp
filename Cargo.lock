@@ -19,6 +19,8 @@ dependencies = [
  "clap",
  "cofre-secret",
  "heck",
+ "kotae",
+ "okiba",
  "reqwest",
  "rmcp",
  "schemars 0.8.22",
@@ -728,6 +730,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "kotae"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "496b967acf80889289921c2f9e8313cfd93a45c07a2c9b60f518578e3c4e4d08"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "lazy_static"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -800,6 +812,12 @@ checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
 dependencies = [
  "autocfg",
 ]
+
+[[package]]
+name = "okiba"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bb7f9cb9982c5086e786c73b7c5dcca67937ffede389cc9c92928a7ab5b01148"
 
 [[package]]
 name = "once_cell"

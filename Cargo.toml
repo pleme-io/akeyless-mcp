@@ -11,6 +11,8 @@ name = "akeyless_mcp"
 path = "src/main.rs"
 
 [dependencies]
+kotae = "0.1"
+okiba = "0.2"
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 # cofre — the fleet credential primitive. `Secret` implements no

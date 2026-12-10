@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "cargo_lock_sha256": "6299923bb4277486157b69fe50f737f603cfbd25f21bd0975d6d980ba44af464",
+  "cargo_lock_sha256": "c573f201222ccc08930aece384fdad710fd55a6a24234487c22b33b5bffcd6d0",
   "manifest_sha256": {
-    "Cargo.toml": "7c637d9d42772731a8eb7c6c1c1e753d84afe50099bb75598473a359a1a7ec46"
+    "Cargo.toml": "13c101a90847a16c6af78de652d50c724dd68f98d80fcbce49b4753fc815783b"
   },
   "target_resolves": {
     "base": {
@@ -50,6 +50,26 @@
           {
             "name": "heck",
             "package_key": "heck-0.5.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "kotae",
+            "package_key": "kotae-0.1.2",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "okiba",
+            "package_key": "okiba-0.2.1",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -2304,6 +2324,34 @@
         "build_dependencies": [],
         "features": []
       },
+      "kotae-0.1.2": {
+        "runtime_dependencies": [
+          {
+            "name": "serde",
+            "package_key": "serde-1.0.229",
+            "kind": "normal",
+            "features": [
+              "derive"
+            ],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "serde_json",
+            "package_key": "serde_json-1.0.151",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": []
+      },
       "lazy_static-1.5.0": {
         "runtime_dependencies": [],
         "build_dependencies": [],
@@ -2405,6 +2453,11 @@
             "tree": "host"
           }
         ],
+        "features": []
+      },
+      "okiba-0.2.1": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
         "features": []
       },
       "once_cell-1.21.4": {
@@ -6680,6 +6733,9 @@
     "itoa-1.0.18": {
       "edition": "2021"
     },
+    "kotae-0.1.2": {
+      "edition": "2024"
+    },
     "lazy_static-1.5.0": {
       "edition": "2015"
     },
@@ -6711,6 +6767,9 @@
     "num-traits-0.2.19": {
       "edition": "2021",
       "build_script": "build.rs"
+    },
+    "okiba-0.2.1": {
+      "edition": "2024"
     },
     "once_cell-1.21.4": {
       "edition": "2021"
