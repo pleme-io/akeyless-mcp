@@ -20,6 +20,7 @@ jobs:
     with:
       spec_sha: ${{ inputs.spec_sha }}
       release: ${{ inputs.release }}
+      spec-repo: akeylesslabs/akeyless-go
       commands: '[["nix","run","github:pleme-io/mcp-forge","--","generate","--spec","@SPEC_FILE@","--output",".","--name","akeyless_mcp"]]'
     secrets:
       app-id: ${{ secrets.FACTORY_APP_ID }}
