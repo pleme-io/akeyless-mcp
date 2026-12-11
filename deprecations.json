@@ -1,5 +1,2880 @@
 {
   "version": 1,
-  "spec": "2fd5eb19cfc4c3d62e4201f35f718eee97d9e510",
-  "entries": []
+  "spec": "70bb89258ac47d31c60b893afa550c7d1c44e322",
+  "entries": [
+    {
+      "location": "/components/schemas/aiConnectorAdd",
+      "kind": "schema_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "properties": {
+          "ara-allowed-host": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "AraAllowedHosts"
+          },
+          "ara-allowed-target": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "AraAllowedTargets"
+          },
+          "ara-enabled": {
+            "description": "Enable or disable Agentic Runtime Authority rule enforcement for this item.\nWhen false, user-defined input/output rules are stored but not enforced;\nthe base security validation still runs.\n\nAraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes\nits wire value (see akl.OptionalBool) so an explicit false survives the\ncurl-proxy relay instead of being dropped like a default-false bool flag.",
+            "nullable": true,
+            "type": "boolean",
+            "x-go-name": "AraEnabled"
+          },
+          "ara-host-provider": {
+            "type": "string",
+            "x-go-name": "AraHostProvider"
+          },
+          "enable-agentic-runtime-authority": {
+            "description": "EnableAra is the documented spelling of AraEnabled. Both set the same\nfield; --ara-enabled shipped first and stays as an undocumented alias\nso existing scripts and the Terraform provider keep working.",
+            "nullable": true,
+            "type": "boolean",
+            "x-go-name": "EnableAra"
+          },
+          "enable-ai-quorum": {
+            "description": "Turns on AI Quorum checks for this item.",
+            "nullable": true,
+            "type": "boolean",
+            "x-go-name": "EnableAiQuorum"
+          },
+          "input-rule": {
+            "description": "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "InputRules"
+          },
+          "json": {
+            "default": false,
+            "description": "Set output format to JSON",
+            "type": "boolean",
+            "x-go-name": "Json"
+          },
+          "name": {
+            "description": "Name of the item to add as an AI connector",
+            "type": "string",
+            "x-go-name": "ItemName"
+          },
+          "output-rule": {
+            "description": "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "OutputRules"
+          },
+          "token": {
+            "description": "Authentication token (see `/auth` and `/configure`)",
+            "type": "string",
+            "x-go-name": "Profile"
+          },
+          "uid-token": {
+            "description": "The universal identity token, Required only for universal_identity authentication",
+            "type": "string",
+            "x-go-name": "UIDToken"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "aiConnectorAdd marks an existing item as an AI connector.",
+        "type": "object",
+        "x-go-package": "akeyless.io/akeyless-main-repo/go/src/client/commands"
+      }
+    },
+    {
+      "location": "/components/schemas/ARAAllowedHosts",
+      "kind": "schema_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "The three field groups have different lifetimes, and a client that saves back\nwhat it read must get the same stored result:\nStored: HostProviderType always, Hosts in explicit mode, TargetIDs in\ntarget mode. Nothing else reaches the DB.\nRequest only: Targets, the linked-target names in target mode. TargetIDs\nsent by a client is ignored and overwritten from the resolved names.\nReply only (describe-item): Targets, and in target mode Hosts and\nTargetHosts expanded from the linked targets.",
+        "example": {
+          "host_provider_type": "host_provider_type",
+          "hosts": [
+            "hosts",
+            "hosts"
+          ],
+          "target_hosts": [
+            {
+              "hosts": [
+                "hosts",
+                "hosts"
+              ],
+              "target_name": "target_name"
+            },
+            {
+              "hosts": [
+                "hosts",
+                "hosts"
+              ],
+              "target_name": "target_name"
+            }
+          ],
+          "target_ids": [
+            7,
+            7
+          ],
+          "targets": [
+            "targets",
+            "targets"
+          ]
+        },
+        "properties": {
+          "host_provider_type": {
+            "type": "string",
+            "x-go-package": "akeyless.io/akeyless-main-repo/go/src/infra/types"
+          },
+          "hosts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "Hosts"
+          },
+          "target_hosts": {
+            "items": {
+              "$ref": "#/components/schemas/TargetNameWithHosts"
+            },
+            "type": "array",
+            "x-go-name": "TargetHosts"
+          },
+          "target_ids": {
+            "items": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "array",
+            "x-go-name": "TargetIDs"
+          },
+          "targets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "Targets"
+          }
+        },
+        "title": "ARAAllowedHosts is the set of hosts an ARA command may run against, either\nlisted explicitly or taken from linked targets.",
+        "type": "object",
+        "x-go-package": "akeyless.io/akeyless-main-repo/go/src/infra/types"
+      }
+    },
+    {
+      "location": "/components/schemas/aiConnectorList",
+      "kind": "schema_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "properties": {
+          "auto-pagination": {
+            "default": "enabled",
+            "description": "Retrieve all items using pagination, when disabled retrieving only first 1000 items",
+            "type": "string",
+            "x-go-name": "AutoPagination"
+          },
+          "filter": {
+            "description": "Filter by item name or part of it",
+            "type": "string",
+            "x-go-name": "Filter"
+          },
+          "json": {
+            "default": false,
+            "description": "Set output format to JSON",
+            "type": "boolean",
+            "x-go-name": "Json"
+          },
+          "pagination-token": {
+            "description": "Next page reference",
+            "type": "string",
+            "x-go-name": "PaginationToken"
+          },
+          "path": {
+            "description": "Path to folder",
+            "type": "string",
+            "x-go-name": "Path"
+          },
+          "tag": {
+            "description": "Filter by item tag",
+            "type": "string",
+            "x-go-name": "Tag"
+          },
+          "token": {
+            "description": "Authentication token (see `/auth` and `/configure`)",
+            "type": "string",
+            "x-go-name": "Profile"
+          },
+          "uid-token": {
+            "description": "The universal identity token, Required only for universal_identity authentication",
+            "type": "string",
+            "x-go-name": "UIDToken"
+          }
+        },
+        "title": "aiConnectorList lists the items that are AI connectors.",
+        "type": "object",
+        "x-go-package": "akeyless.io/akeyless-main-repo/go/src/client/commands"
+      }
+    },
+    {
+      "location": "/components/schemas/AIConnectorOutput",
+      "kind": "schema_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "example": {
+          "name": "name"
+        },
+        "properties": {
+          "name": {
+            "type": "string",
+            "x-go-name": "Name"
+          }
+        },
+        "type": "object",
+        "x-go-package": "akeyless.io/akeyless-main-repo/go/src/client/commands"
+      }
+    },
+    {
+      "location": "/components/schemas/aiConnectorRemove",
+      "kind": "schema_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "properties": {
+          "json": {
+            "default": false,
+            "description": "Set output format to JSON",
+            "type": "boolean",
+            "x-go-name": "Json"
+          },
+          "name": {
+            "description": "Name of the item to remove from the AI connectors",
+            "type": "string",
+            "x-go-name": "ItemName"
+          },
+          "token": {
+            "description": "Authentication token (see `/auth` and `/configure`)",
+            "type": "string",
+            "x-go-name": "Profile"
+          },
+          "uid-token": {
+            "description": "The universal identity token, Required only for universal_identity authentication",
+            "type": "string",
+            "x-go-name": "UIDToken"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "aiConnectorRemove clears the AI connector marker from an item.",
+        "type": "object",
+        "x-go-package": "akeyless.io/akeyless-main-repo/go/src/client/commands"
+      }
+    },
+    {
+      "location": "/components/schemas/OracleStandbyDetails",
+      "kind": "schema_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "example": {
+          "failover_timeout": 9,
+          "host": "host",
+          "port": "port",
+          "service_name": "service_name"
+        },
+        "properties": {
+          "failover_timeout": {
+            "description": "Connection timeout in seconds (1-60) applied to each host attempt, defaults to 3 when empty",
+            "format": "int64",
+            "type": "integer",
+            "x-go-name": "FailoverTimeout"
+          },
+          "host": {
+            "description": "Standby DB hostname, required in Primary + Standby mode",
+            "type": "string",
+            "x-go-name": "Host"
+          },
+          "port": {
+            "description": "Standby DB port, defaults to the primary port when empty",
+            "type": "string",
+            "x-go-name": "Port"
+          },
+          "service_name": {
+            "description": "Standby service name, defaults to the primary service name when empty",
+            "type": "string",
+            "x-go-name": "ServiceName"
+          }
+        },
+        "title": "StandbyDetails (optional) configures Primary + Standby mode. When Host is empty the target is a Single Host target.",
+        "type": "object",
+        "x-go-name": "StandbyDetails",
+        "x-go-package": "akeyless.io/akeyless-main-repo/go/src/infra/types/oracle"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateGenericACME",
+      "kind": "schema_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "targetCreateGenericACME is a command that creates a new generic ACME target",
+        "properties": {
+          "acme-ca-certificate": {
+            "description": "Base64-encoded PEM CA certificate(s) used to verify a private or self-hosted ACME server. When set, it replaces the system trust store",
+            "type": "string",
+            "x-go-name": "CACertificate"
+          },
+          "acme-challenge": {
+            "default": "dns",
+            "description": "ACME challenge type. Options: [dns/http/none]",
+            "type": "string",
+            "x-go-name": "ChallengeType"
+          },
+          "acme-url": {
+            "description": "ACME directory URL (https)",
+            "type": "string",
+            "x-go-name": "ACMEURL"
+          },
+          "delete_protection": {
+            "description": "Protection from accidental deletion of this object [true/false]",
+            "type": "string",
+            "x-go-name": "ObjectProtected"
+          },
+          "description": {
+            "description": "Description of the object",
+            "type": "string",
+            "x-go-name": "Description"
+          },
+          "dns-propagation-wait": {
+            "description": "Fixed wait after TXT publish (e.g. 30s, 2m). If omitted with pre-check on, no extra sleep (polling only). If omitted with --dns-skip-precheck, gateway uses 30s. DNS challenge only",
+            "type": "string",
+            "x-go-name": "DNSPropagationWait"
+          },
+          "dns-resolvers": {
+            "description": "Custom DNS resolvers (ip:port) for DNS-01. Repeat for multiple. If omitted, Lego uses /etc/resolv.conf or Google Public DNS. DNS challenge only",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "DNSResolvers"
+          },
+          "dns-skip-precheck": {
+            "description": "Skip DNS TXT pre-check before CA validation. If --dns-propagation-wait is omitted and this flag is set, gateway waits 30s before CA validation. DNS challenge only",
+            "type": "boolean",
+            "x-go-name": "DNSSkipPrecheck"
+          },
+          "dns-target-creds": {
+            "description": "Name of existing cloud target for DNS credentials. Required when challenge type is dns. Supported providers: AWS, Azure, GCP, Cloudflare, custom-dns",
+            "type": "string",
+            "x-go-name": "DNSTargetName"
+          },
+          "dns-timeout": {
+            "description": "Per-query DNS lookup timeout during pre-check (e.g. 10s), not total poll time. If omitted with pre-check on, Lego library default applies (10s per query on Linux). Ignored when --dns-skip-precheck is set. DNS challenge only",
+            "type": "string",
+            "x-go-name": "DNSTimeout"
+          },
+          "dns-zone": {
+            "description": "Cloudflare DNS zone identifier.\nRequired when DNS credentials target is Cloudflare",
+            "type": "string",
+            "x-go-name": "DNSZone"
+          },
+          "eab-hmac-key": {
+            "description": "External Account Binding HMAC key (base64url)",
+            "type": "string",
+            "x-go-name": "EABHMACKey"
+          },
+          "eab-key-id": {
+            "description": "External Account Binding key identifier",
+            "type": "string",
+            "x-go-name": "EABKeyID"
+          },
+          "email": {
+            "description": "Email address for ACME account registration",
+            "type": "string",
+            "x-go-name": "Email"
+          },
+          "gcp-project": {
+            "description": "GCP Cloud DNS project ID. Optional and can be derived from service account",
+            "type": "string",
+            "x-go-name": "GCPProject"
+          },
+          "hosted-zone": {
+            "description": "AWS Route53 hosted zone ID.\nRequired when DNS credentials target is AWS",
+            "type": "string",
+            "x-go-name": "HostedZone"
+          },
+          "json": {
+            "default": false,
+            "description": "Set output format to JSON",
+            "type": "boolean",
+            "x-go-name": "Json"
+          },
+          "key": {
+            "description": "The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)",
+            "type": "string",
+            "x-go-name": "ProtectionKey"
+          },
+          "lock-on-read": {
+            "description": "Lock this secret after each successful value read",
+            "type": "string",
+            "x-go-name": "LockOnRead"
+          },
+          "lock-ttl": {
+            "description": "Lock TTL in minutes",
+            "type": "string",
+            "x-go-name": "LockTTL"
+          },
+          "max-versions": {
+            "description": "Set the maximum number of versions, limited by the account settings defaults.",
+            "type": "string",
+            "x-go-name": "MaxVersions"
+          },
+          "name": {
+            "description": "Target name",
+            "type": "string",
+            "x-go-name": "TargetName"
+          },
+          "resource-group": {
+            "description": "Azure resource group name. Required when DNS credentials target is Azure",
+            "type": "string",
+            "x-go-name": "ResourceGroup"
+          },
+          "rotate-on-unlock": {
+            "description": "Rotate this secret after it is unlocked",
+            "type": "string",
+            "x-go-name": "RotateOnUnlock"
+          },
+          "token": {
+            "description": "Authentication token (see `/auth` and `/configure`)",
+            "type": "string",
+            "x-go-name": "Profile"
+          },
+          "uid-token": {
+            "description": "The universal identity token, Required only for universal_identity authentication",
+            "type": "string",
+            "x-go-name": "UIDToken"
+          }
+        },
+        "required": [
+          "acme-url",
+          "email",
+          "name"
+        ],
+        "type": "object",
+        "x-go-package": "akeyless.io/akeyless-main-repo/go/src/client/commands"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateGenericACME",
+      "kind": "schema_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "targetUpdateGenericACME is a command that updates an existing generic ACME target",
+        "properties": {
+          "acme-ca-certificate": {
+            "description": "Base64-encoded PEM CA certificate(s) used to verify a private or self-hosted ACME server. When set, it replaces the system trust store",
+            "type": "string",
+            "x-go-name": "CACertificate"
+          },
+          "acme-challenge": {
+            "description": "ACME challenge type. Options: [dns/http/none]",
+            "type": "string",
+            "x-go-name": "ChallengeType"
+          },
+          "acme-url": {
+            "description": "ACME directory URL (https). Cannot be updated: when given it must equal the stored value",
+            "type": "string",
+            "x-go-name": "ACMEURL"
+          },
+          "delete_protection": {
+            "description": "Protection from accidental deletion of this object [true/false]",
+            "type": "string",
+            "x-go-name": "ObjectProtected"
+          },
+          "description": {
+            "description": "Description of the object",
+            "type": "string",
+            "x-go-name": "Description"
+          },
+          "dns-propagation-wait": {
+            "description": "Fixed wait after TXT publish (e.g. 30s, 2m). If omitted with pre-check on, no extra sleep (polling only). If omitted with --dns-skip-precheck, gateway uses 30s. DNS challenge only",
+            "type": "string",
+            "x-go-name": "DNSPropagationWait"
+          },
+          "dns-resolvers": {
+            "description": "Custom DNS resolvers (ip:port) for DNS-01. Repeat for multiple. If omitted, Lego uses /etc/resolv.conf or Google Public DNS. DNS challenge only",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "DNSResolvers"
+          },
+          "dns-skip-precheck": {
+            "description": "Skip DNS TXT pre-check before CA validation. If --dns-propagation-wait is omitted and this flag is set, gateway waits 30s before CA validation. DNS challenge only",
+            "type": "boolean",
+            "x-go-name": "DNSSkipPrecheck"
+          },
+          "dns-target-creds": {
+            "description": "Name of existing cloud target for DNS credentials. Required when challenge type is dns. Supported providers: AWS, Azure, GCP, Cloudflare, custom-dns",
+            "type": "string",
+            "x-go-name": "DNSTargetName"
+          },
+          "dns-timeout": {
+            "description": "Per-query DNS lookup timeout during pre-check (e.g. 10s), not total poll time. If omitted with pre-check on, Lego library default applies (10s per query on Linux). Ignored when --dns-skip-precheck is set. DNS challenge only",
+            "type": "string",
+            "x-go-name": "DNSTimeout"
+          },
+          "dns-zone": {
+            "description": "Cloudflare DNS zone identifier.\nRequired when DNS credentials target is Cloudflare",
+            "type": "string",
+            "x-go-name": "DNSZone"
+          },
+          "eab-hmac-key": {
+            "description": "External Account Binding HMAC key (base64url)",
+            "type": "string",
+            "x-go-name": "EABHMACKey"
+          },
+          "eab-key-id": {
+            "description": "External Account Binding key identifier",
+            "type": "string",
+            "x-go-name": "EABKeyID"
+          },
+          "email": {
+            "description": "Email address for ACME account registration",
+            "type": "string",
+            "x-go-name": "Email"
+          },
+          "gcp-project": {
+            "description": "GCP Cloud DNS project ID. Optional and can be derived from service account",
+            "type": "string",
+            "x-go-name": "GCPProject"
+          },
+          "hosted-zone": {
+            "description": "AWS Route53 hosted zone ID.\nRequired when DNS credentials target is AWS",
+            "type": "string",
+            "x-go-name": "HostedZone"
+          },
+          "json": {
+            "default": false,
+            "description": "Set output format to JSON",
+            "type": "boolean",
+            "x-go-name": "Json"
+          },
+          "keep-prev-version": {
+            "description": "Whether to keep previous version [true/false]. If not set, use default according to account settings",
+            "type": "string",
+            "x-go-name": "KeepPrevVersion"
+          },
+          "key": {
+            "description": "The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)",
+            "type": "string",
+            "x-go-name": "ProtectionKey"
+          },
+          "lock-on-read": {
+            "description": "Lock this secret after each successful value read",
+            "type": "string",
+            "x-go-name": "LockOnRead"
+          },
+          "lock-ttl": {
+            "description": "Lock TTL in minutes",
+            "type": "string",
+            "x-go-name": "LockTTL"
+          },
+          "max-versions": {
+            "description": "Set the maximum number of versions, limited by the account settings defaults.",
+            "type": "string",
+            "x-go-name": "MaxVersions"
+          },
+          "name": {
+            "description": "Target name",
+            "type": "string",
+            "x-go-name": "TargetName"
+          },
+          "new-name": {
+            "description": "New target name",
+            "type": "string",
+            "x-go-name": "NewTargetName"
+          },
+          "resource-group": {
+            "description": "Azure resource group name. Required when DNS credentials target is Azure",
+            "type": "string",
+            "x-go-name": "ResourceGroup"
+          },
+          "rotate-on-unlock": {
+            "description": "Rotate this secret after it is unlocked",
+            "type": "string",
+            "x-go-name": "RotateOnUnlock"
+          },
+          "token": {
+            "description": "Authentication token (see `/auth` and `/configure`)",
+            "type": "string",
+            "x-go-name": "Profile"
+          },
+          "uid-token": {
+            "description": "The universal identity token, Required only for universal_identity authentication",
+            "type": "string",
+            "x-go-name": "UIDToken"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "x-go-package": "akeyless.io/akeyless-main-repo/go/src/client/commands"
+      }
+    },
+    {
+      "location": "/components/schemas/GenericACMETargetDetails",
+      "kind": "schema_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "example": {
+          "account_key_pem": "account_key_pem",
+          "account_url": "account_url",
+          "acme_url": "acme_url",
+          "ca_certificate": "ca_certificate",
+          "challenge_type": "challenge_type",
+          "dns_propagation_wait": 5,
+          "dns_resolvers": [
+            "dns_resolvers",
+            "dns_resolvers"
+          ],
+          "dns_skip_precheck": true,
+          "dns_target_name": "dns_target_name",
+          "dns_target_type": "dns_target_type",
+          "dns_timeout": 5,
+          "dns_zone": "dns_zone",
+          "eab_hmac_key": "eab_hmac_key",
+          "eab_key_id": "eab_key_id",
+          "email": "email",
+          "expected_account": "expected_account",
+          "gcp_project": "gcp_project",
+          "hosted_zone": "hosted_zone",
+          "resource_group": "resource_group"
+        },
+        "properties": {
+          "account_key_pem": {
+            "description": "ACME Account Private Key (PEM-encoded)\nGenerated and stored by the gateway on first certificate issuance\nStored encrypted, required for certificate operations and revocation",
+            "type": "string",
+            "x-go-name": "AccountKeyPEM"
+          },
+          "account_url": {
+            "description": "ACME Account URL (returned after registration with the ACME server)\nUsed to retrieve existing account instead of re-registering",
+            "type": "string",
+            "x-go-name": "AccountURL"
+          },
+          "acme_url": {
+            "description": "ACME directory URL (https only)\nRequired, cannot be updated",
+            "type": "string",
+            "x-go-name": "ACMEURL"
+          },
+          "ca_certificate": {
+            "description": "PEM CA certificate(s) used to verify the ACME server. When set, it replaces the system trust store\nOptional",
+            "type": "string",
+            "x-go-name": "CACertificate"
+          },
+          "challenge_type": {
+            "description": "ACMEChallengeType defines ACME challenge type for Let's Encrypt",
+            "type": "string",
+            "x-go-package": "akeyless.io/akeyless-main-repo/go/src/infra/types"
+          },
+          "dns_propagation_wait": {
+            "description": "A Duration represents the elapsed time between two instants\nas an int64 nanosecond count. The representation limits the\nlargest representable duration to approximately 290 years.",
+            "format": "int64",
+            "type": "integer",
+            "x-go-package": "time"
+          },
+          "dns_resolvers": {
+            "description": "Custom recursive DNS resolvers (ip:port) for propagation checks.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "DNSResolvers"
+          },
+          "dns_skip_precheck": {
+            "description": "Skip authoritative nameserver propagation pre-check.",
+            "type": "boolean",
+            "x-go-name": "DNSSkipPrecheck"
+          },
+          "dns_target_name": {
+            "description": "Name of DNS target (transient field - not stored in DB)\nUsed by CLI to pass DNS target name to SDK for creating target_object_assoc\nRetrieved from target_object_assoc when reading target\nRequired when ChallengeType is \"dns\"",
+            "type": "string",
+            "x-go-name": "DNSTargetName"
+          },
+          "dns_target_type": {
+            "title": "TargetType ..",
+            "type": "string",
+            "x-go-package": "akeyless.io/akeyless-main-repo/go/src/infra/types"
+          },
+          "dns_timeout": {
+            "description": "A Duration represents the elapsed time between two instants\nas an int64 nanosecond count. The representation limits the\nlargest representable duration to approximately 290 years.",
+            "format": "int64",
+            "type": "integer",
+            "x-go-package": "time"
+          },
+          "dns_zone": {
+            "description": "Cloudflare zone identifier\nRequired when DNSTargetType is Cloudflare",
+            "type": "string",
+            "x-go-name": "DNSZone"
+          },
+          "eab_hmac_key": {
+            "description": "External Account Binding HMAC key (base64url)\nRequired with challenge none until the ACME account is registered on first issuance\nCleared once the gateway stores the ACME account",
+            "type": "string",
+            "x-go-name": "EABHMACKey"
+          },
+          "eab_key_id": {
+            "description": "External Account Binding key identifier\nRequired with challenge none until the ACME account is registered on first issuance\nCleared once the gateway stores the ACME account",
+            "type": "string",
+            "x-go-name": "EABKeyID"
+          },
+          "email": {
+            "description": "Email address for ACME account registration\nRequired",
+            "type": "string",
+            "x-go-name": "Email"
+          },
+          "expected_account": {
+            "description": "Request-only, never stored: the account fingerprint that these details were read with, set by a client that\nsaves them whole from an earlier copy (the Console, through the Gateway). The SDK sends it to UAM as the\nACMETargetExpectedAccountAttr attribute and removes it before the details are encrypted. Nil when the client\ndid not read the details first; empty means no account was stored.",
+            "type": "string",
+            "x-go-name": "ExpectedAccount"
+          },
+          "gcp_project": {
+            "description": "GCP Cloud DNS: Project ID\nOptional - can be derived from service account",
+            "type": "string",
+            "x-go-name": "GCPProject"
+          },
+          "hosted_zone": {
+            "description": "AWS Route53: Hosted zone ID\nRequired when DNSTargetType is AWS",
+            "type": "string",
+            "x-go-name": "HostedZone"
+          },
+          "resource_group": {
+            "description": "Azure DNS: Resource group name\nRequired when DNSTargetType is Azure",
+            "type": "string",
+            "x-go-name": "ResourceGroup"
+          }
+        },
+        "title": "GenericACMETargetDetails defines configuration for a generic ACME (RFC 8555) CA target.",
+        "type": "object",
+        "x-go-package": "akeyless.io/akeyless-main-repo/go/src/infra/types"
+      }
+    },
+    {
+      "location": "/components/schemas/AWSPayload/properties/aws_target_id",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "format": "int64",
+        "type": "integer",
+        "x-go-name": "AWSTargetID"
+      }
+    },
+    {
+      "location": "/components/schemas/AWSPayload/properties/session_token",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "SessionToken is filled only at run time, from the target; a request\nthat sets it is refused",
+        "type": "string",
+        "x-go-name": "SessionToken"
+      }
+    },
+    {
+      "location": "/components/schemas/GCPPayload/properties/gcp_target_id",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "format": "int64",
+        "type": "integer",
+        "x-go-name": "GCPTargetID"
+      }
+    },
+    {
+      "location": "/components/schemas/K8SPayload/properties/k8s_target_id",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "format": "int64",
+        "type": "integer",
+        "x-go-name": "K8STargetID"
+      }
+    },
+    {
+      "location": "/components/schemas/AgenticRules/properties/allowed_hosts",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "$ref": "#/components/schemas/ARAAllowedHosts"
+      }
+    },
+    {
+      "location": "/components/schemas/SshBastionConf/properties/mask_secrets",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Redact values that match known secret formats in SSH session logs, replacing them with [masked] (default true)",
+        "type": "boolean",
+        "x-go-name": "MaskSecrets"
+      }
+    },
+    {
+      "location": "/components/schemas/listItems/properties/ai-connector-only",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "default": false,
+        "description": "Filter by items that are AI connectors. Folders under the path are still\nlisted. An older gateway or SaaS ignores it and returns the unfiltered\nlist, which --minimal-view cannot reveal because it omits the marker.",
+        "type": "boolean",
+        "x-go-name": "AIConnectorOnly"
+      }
+    },
+    {
+      "location": "/components/schemas/AzurePayload/properties/azure_target_id",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "format": "int64",
+        "type": "integer",
+        "x-go-name": "AzureTargetID"
+      }
+    },
+    {
+      "location": "/components/schemas/ItemGeneralInfo/properties/ai_connector",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "type": "boolean",
+        "x-go-name": "AIConnector"
+      }
+    },
+    {
+      "location": "/components/schemas/SshBastionConf/properties/mask_patterns",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Additional RE2 regular expressions for redacting values from SSH session logs",
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "x-go-name": "MaskPatterns"
+      }
+    },
+    {
+      "location": "/components/schemas/createAWSTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/createSSHTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/createWebTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateAws/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateSsh/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateWeb/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateAws/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateSsh/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateWeb/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/updateAWSTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/updateSSHTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/updateWebTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/SshBastionConf/properties/capture_output",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Include the target's terminal output in SSH session logs. When set to false, only executed commands are recorded (default true)",
+        "type": "boolean",
+        "x-go-name": "CaptureOutput"
+      }
+    },
+    {
+      "location": "/components/schemas/createLdapTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateLdap/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateOkta/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateLdap/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateOkta/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/updateLdapTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/AWSTargetDetails/properties/custom_fields",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/SSHTargetDetails/properties/custom_fields",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/WebTargetDetails/properties/custom_fields",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/createAzureTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateAzure/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateAzure/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/updateAzureTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/DSProducerDetails/properties/custom_fields",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/LdapTargetDetails/properties/custom_fields",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/OktaTargetDetails/properties/custom_fields",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/SshBastionConf/properties/recording_locked",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Recording settings fixed by a bastion's deployment configuration, shown read only. Ignored on update",
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "x-go-name": "RecordingLocked"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateSplunk/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/AzureTargetDetails/properties/custom_fields",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/createF5BigIpTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/createWindowsTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateF5BigIp/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateWindows/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateF5BigIp/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateWindows/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/updateF5BigIpTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/updateWindowsTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/Item/properties/cert_issuer_scep_ra_key_name",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "type": "string",
+        "x-go-name": "CertIssuerScepRAKeyName"
+      }
+    },
+    {
+      "location": "/components/schemas/SplunkTargetDetails/properties/custom_fields",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/SshBastionConf/properties/capture_keystrokes",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts (default false)",
+        "type": "boolean",
+        "x-go-name": "CaptureKeystrokes"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateAliCloud/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateAliCloud/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/F5BigIpTargetDetails/properties/custom_fields",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/WindowsTargetDetails/properties/custom_fields",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/createDBTarget/properties/oracle-standby-host",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.",
+        "type": "string",
+        "x-go-name": "OracleStandbyHost"
+      }
+    },
+    {
+      "location": "/components/schemas/createDBTarget/properties/oracle-standby-port",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "default": "the primary port). Requires --oracle-standby-host.",
+        "type": "string",
+        "x-go-name": "OracleStandbyPort"
+      }
+    },
+    {
+      "location": "/components/schemas/createDockerhubTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateDB/properties/oracle-standby-host",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.",
+        "type": "string",
+        "x-go-name": "OracleStandbyHost"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateDB/properties/oracle-standby-port",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "default": "the primary port). Requires --oracle-standby-host.",
+        "type": "string",
+        "x-go-name": "OracleStandbyPort"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateDockerhub/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateDB/properties/oracle-standby-host",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.",
+        "type": "string",
+        "x-go-name": "OracleStandbyHost"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateDB/properties/oracle-standby-port",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "default": "the primary port). Requires --oracle-standby-host.",
+        "type": "string",
+        "x-go-name": "OracleStandbyPort"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateDockerhub/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/updateDBTarget/properties/oracle-standby-host",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.",
+        "type": "string",
+        "x-go-name": "OracleStandbyHost"
+      }
+    },
+    {
+      "location": "/components/schemas/updateDBTarget/properties/oracle-standby-port",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "default": "the primary port). Requires --oracle-standby-host.",
+        "type": "string",
+        "x-go-name": "OracleStandbyPort"
+      }
+    },
+    {
+      "location": "/components/schemas/updateDockerhubTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/AliCloudTargetDetails/properties/custom_fields",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/ListItemsOutput/properties/key_details_partial",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "KeyDetailsPartial is set when the key details of some keys of this\npage could not be read: those keys are listed without them.",
+        "type": "boolean",
+        "x-go-name": "KeyDetailsPartial"
+      }
+    },
+    {
+      "location": "/components/schemas/createHashiVaultTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateAws/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateGcp/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateSsh/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateAws/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateGcp/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateSsh/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateHashiVault/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateHashiVault/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/updateHashiVaultTarget/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/BastionGlobalConf/properties/allowed_access_ids",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Access IDs allowed to open a Remote Access session. An empty list allows every caller that passes RBAC",
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "x-go-name": "AllowedAccessIDs"
+      }
+    },
+    {
+      "location": "/components/schemas/BastionGlobalConf/properties/blocked_access_ids",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Access IDs refused a Remote Access session, even when allowed",
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "x-go-name": "BlockedAccessIDs"
+      }
+    },
+    {
+      "location": "/components/schemas/CreatePKICertIssuer/properties/scep-ra-key-name",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "SCEP RA key name (intune mode only)",
+        "type": "string",
+        "x-go-name": "ScepRAKeyName"
+      }
+    },
+    {
+      "location": "/components/schemas/DockerhubTargetDetails/properties/custom_fields",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/ListItemsOutput/properties/key_details_included",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "KeyDetailsIncluded is set when WithKeyDetails was asked for and served;\na server without the option leaves it false.",
+        "type": "boolean",
+        "x-go-name": "KeyDetailsIncluded"
+      }
+    },
+    {
+      "location": "/components/schemas/SshBastionConf/properties/allow_port_forwarding",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Allow SSH port forwarding through the bastion (default false)",
+        "type": "boolean",
+        "x-go-name": "AllowPortForwarding"
+      }
+    },
+    {
+      "location": "/components/schemas/UpdatePKICertIssuer/properties/scep-ra-key-name",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "SCEP RA key name (intune mode only)",
+        "type": "string",
+        "x-go-name": "ScepRAKeyName"
+      }
+    },
+    {
+      "location": "/components/schemas/createDBTarget/properties/oracle-standby-remove",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Remove the standby and return the target to Single Host mode (update only).",
+        "type": "boolean",
+        "x-go-name": "OracleStandbyRemove"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateLdap/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateOkta/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateLdap/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateOkta/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateAnthropic/properties/compliance-key",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity",
+        "type": "string",
+        "x-go-name": "ComplianceKey"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateDB/properties/oracle-standby-remove",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Remove the standby and return the target to Single Host mode (update only).",
+        "type": "boolean",
+        "x-go-name": "OracleStandbyRemove"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateAnthropic/properties/compliance-key",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity",
+        "type": "string",
+        "x-go-name": "ComplianceKey"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateDB/properties/oracle-standby-remove",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Remove the standby and return the target to Single Host mode (update only).",
+        "type": "boolean",
+        "x-go-name": "OracleStandbyRemove"
+      }
+    },
+    {
+      "location": "/components/schemas/updateDBTarget/properties/oracle-standby-remove",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Remove the standby and return the target to Single Host mode (update only).",
+        "type": "boolean",
+        "x-go-name": "OracleStandbyRemove"
+      }
+    },
+    {
+      "location": "/components/schemas/AnthropicTargetDetails/properties/compliance_key",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "ComplianceKey is an optional Compliance key (sk-ant-api01-...) created\nin claude.ai > Organization settings > API. It is a second credential\nnext to the API key or the Gateway Cloud Identity, never a replacement:\nthe ISI scanner reads the Compliance API with it. Allowed in both\ncredential modes.",
+        "type": "string",
+        "x-go-name": "ComplianceKey"
+      }
+    },
+    {
+      "location": "/components/schemas/CreatePKICertIssuer/properties/scep-azure-target",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Existing Azure target to associate in dynamic mode",
+        "type": "string",
+        "x-go-name": "ScepAzureTarget"
+      }
+    },
+    {
+      "location": "/components/schemas/HashiVaultTargetDetails/properties/custom_fields",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/SshBastionConf/properties/allow_agent_forwarding",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts (default false)",
+        "type": "boolean",
+        "x-go-name": "AllowAgentForwarding"
+      }
+    },
+    {
+      "location": "/components/schemas/UpdatePKICertIssuer/properties/scep-azure-target",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Existing Azure target to associate in dynamic mode",
+        "type": "string",
+        "x-go-name": "ScepAzureTarget"
+      }
+    },
+    {
+      "location": "/components/schemas/createDBTarget/properties/oracle-standby-service",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "default": "--oracle-service-name). Requires --oracle-standby-host.",
+        "type": "string",
+        "x-go-name": "OracleStandbyService"
+      }
+    },
+    {
+      "location": "/components/schemas/createPKICertIssuerOutput/properties/ra_key_name",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "type": "string",
+        "x-go-name": "RAKeyName"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateAzure/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateMssql/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateMysql/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateRedis/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateAzure/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateMssql/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateMysql/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateRedis/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateDB/properties/oracle-standby-service",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "default": "--oracle-service-name). Requires --oracle-standby-host.",
+        "type": "string",
+        "x-go-name": "OracleStandbyService"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateDB/properties/oracle-standby-service",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "default": "--oracle-service-name). Requires --oracle-standby-host.",
+        "type": "string",
+        "x-go-name": "OracleStandbyService"
+      }
+    },
+    {
+      "location": "/components/schemas/updateDBTarget/properties/oracle-standby-service",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "default": "--oracle-service-name). Requires --oracle-standby-host.",
+        "type": "string",
+        "x-go-name": "OracleStandbyService"
+      }
+    },
+    {
+      "location": "/components/schemas/DbTargetDetails/properties/oracle_standby_details",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "$ref": "#/components/schemas/OracleStandbyDetails"
+      }
+    },
+    {
+      "location": "/components/schemas/createDBTarget/properties/oracle-failover-timeout",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.",
+        "format": "int64",
+        "type": "integer",
+        "x-go-name": "OracleFailoverTimeout"
+      }
+    },
+    {
+      "location": "/components/schemas/gatewayUpdateRemoteAccess/properties/mask-secrets",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Redact values that match known secret formats in SSH session logs, replacing them with [masked] [true/false]",
+        "type": "string",
+        "x-go-name": "MaskSecrets"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateCustom/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateHanadb/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateOpenAI/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateSplunk/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateCustom/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateHanadb/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateOpenAI/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateSplunk/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/targetCreateDB/properties/oracle-failover-timeout",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.",
+        "format": "int64",
+        "type": "integer",
+        "x-go-name": "OracleFailoverTimeout"
+      }
+    },
+    {
+      "location": "/components/schemas/targetUpdateDB/properties/oracle-failover-timeout",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.",
+        "format": "int64",
+        "type": "integer",
+        "x-go-name": "OracleFailoverTimeout"
+      }
+    },
+    {
+      "location": "/components/schemas/updateDBTarget/properties/oracle-failover-timeout",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.",
+        "format": "int64",
+        "type": "integer",
+        "x-go-name": "OracleFailoverTimeout"
+      }
+    },
+    {
+      "location": "/components/schemas/BastionConfigReplyObj/properties/deployment_locked",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Remote Access settings that a bastion's deployment configuration fixes, as paths in this config, shown read only. Ignored on update",
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "x-go-name": "DeploymentLocked"
+      }
+    },
+    {
+      "location": "/components/schemas/gatewayUpdateRemoteAccess/properties/mask-patterns",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "An additional RE2 regular expression for redacting values from SSH session logs. Repeat the flag to add more patterns, or pass an empty value to remove all custom patterns",
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "x-go-name": "MaskPatterns"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateF5BigIp/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateMongodb/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateWindows/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateMongodb/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateWindows/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/DSProducerDetails/properties/oracle_standby_details",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "$ref": "#/components/schemas/OracleStandbyDetails"
+      }
+    },
+    {
+      "location": "/components/schemas/GenerateIntermediateCA/properties/scep-azure-target",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Existing Azure target to associate for dynamic SCEP mode",
+        "type": "string",
+        "x-go-name": "ScepAzureTarget"
+      }
+    },
+    {
+      "location": "/components/schemas/GenerateIntermediateCAOutput/properties/ra_key_name",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "type": "string",
+        "x-go-name": "RAKeyName"
+      }
+    },
+    {
+      "location": "/components/schemas/gatewayUpdateRemoteAccess/properties/capture-output",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Include the target's terminal output in SSH session logs. When set to false, only executed commands are recorded [true/false]",
+        "type": "string",
+        "x-go-name": "CaptureOutput"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateAliCloud/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateOracledb/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateRedshift/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateAliCloud/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateOracledb/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateRedshift/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateAerospike/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateCassandra/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreateSnowflake/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateAerospike/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateCassandra/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdateSnowflake/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/GenerateIntermediateCA/properties/scep-challenge-type",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "SCEP challenge type. Supported values: static and dynamic",
+        "type": "string",
+        "x-go-name": "ScepChallengeType"
+      }
+    },
+    {
+      "location": "/components/schemas/Item/properties/rotator_target_with_customer_fragment",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "For rotated secrets with rotator type target: whether the protection key of the associated target's\ncurrent version, which protects the rotated credentials, is backed by a customer fragment.\nOlder target versions keep the key they were saved with. The key name is not returned on purpose:\na caller of describe-item may not be allowed to describe the target or its key",
+        "type": "boolean",
+        "x-go-name": "RotatorTargetWithCustomerFragment"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretCreatePostgresql/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/rotatedSecretUpdatePostgresql/properties/custom-field",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+        "type": "object",
+        "x-go-name": "CustomFields"
+      }
+    },
+    {
+      "location": "/components/schemas/ListItemsOutput/properties/protection_key_names_partial",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "ProtectionKeyNamesPartial is set when WithProtectionKeyName was asked\nfor and the protection keys of some secrets of this page could not be\nread: those secrets are listed without the name.",
+        "type": "boolean",
+        "x-go-name": "ProtectionKeyNamesPartial"
+      }
+    },
+    {
+      "location": "/components/schemas/gatewayUpdateRemoteAccess/properties/allowed-access-ids",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Access ID allowed to open Remote Access sessions. Repeat the flag to list several. When the list is not empty, only the listed access IDs can connect. Pass an empty value to clear the list",
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "x-go-name": "AllowedAccessIDs"
+      }
+    },
+    {
+      "location": "/components/schemas/gatewayUpdateRemoteAccess/properties/blocked-access-ids",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Access ID refused Remote Access sessions, even when allowed. Repeat the flag to list several. Pass an empty value to clear the list",
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "x-go-name": "BlockedAccessIDs"
+      }
+    },
+    {
+      "location": "/components/schemas/gatewayUpdateRemoteAccess/properties/capture-keystrokes",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts [true/false]",
+        "type": "string",
+        "x-go-name": "CaptureKeystrokes"
+      }
+    },
+    {
+      "location": "/components/schemas/gatewayUpdateRemoteAccess/properties/allow-port-forwarding",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Allow SSH port forwarding through the bastion [true/false]",
+        "type": "string",
+        "x-go-name": "AllowPortForwarding"
+      }
+    },
+    {
+      "location": "/components/schemas/gatewayUpdateRemoteAccess/properties/allow-agent-forwarding",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "description": "Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts [true/false]",
+        "type": "string",
+        "x-go-name": "AllowAgentForwarding"
+      }
+    },
+    {
+      "location": "/components/schemas/TargetTypeDetailsInput/properties/generic_acme_target_details",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-11",
+      "value": {
+        "$ref": "#/components/schemas/GenericACMETargetDetails"
+      }
+    }
+  ]
 }

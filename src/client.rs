@@ -302,30 +302,6 @@ impl AkeylessMcpClient {
         self.post("/account-custom-field-update", req).await
     }
 
-    /// POST /ai-connector-add
-    pub async fn ai_connector_add(
-        &self,
-        req: &AiConnectorAdd,
-    ) -> Result<AiConnectorOutput> {
-        self.post("/ai-connector-add", req).await
-    }
-
-    /// POST /ai-connector-list
-    pub async fn ai_connector_list(
-        &self,
-        req: &AiConnectorList,
-    ) -> Result<ListItemsInPathOutput> {
-        self.post("/ai-connector-list", req).await
-    }
-
-    /// POST /ai-connector-remove
-    pub async fn ai_connector_remove(
-        &self,
-        req: &AiConnectorRemove,
-    ) -> Result<AiConnectorOutput> {
-        self.post("/ai-connector-remove", req).await
-    }
-
     /// POST /alias-details
     pub async fn alias_details(
         &self,
@@ -4261,14 +4237,6 @@ impl AkeylessMcpClient {
         self.post("/static-secret-sync", req).await
     }
 
-    /// POST /target-create-acme
-    pub async fn target_create_generic_acme(
-        &self,
-        req: &TargetCreateGenericAcme,
-    ) -> Result<TargetCreateOutput> {
-        self.post("/target-create-acme", req).await
-    }
-
     /// POST /target-create-aerospike
     pub async fn target_create_aerospike(
         &self,
@@ -4643,14 +4611,6 @@ impl AkeylessMcpClient {
         req: &TargetList,
     ) -> Result<ListTargetsOutput> {
         self.post("/target-list", req).await
-    }
-
-    /// POST /target-update-acme
-    pub async fn target_update_generic_acme(
-        &self,
-        req: &TargetUpdateGenericAcme,
-    ) -> Result<TargetUpdateOutput> {
-        self.post("/target-update-acme", req).await
     }
 
     /// POST /target-update-aerospike

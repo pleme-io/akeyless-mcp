@@ -10,12 +10,11 @@ pub struct AcmeChallengeType {
 pub struct AcmeEnvironment {
 }
 
+/// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AiConnectorOutput {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(flatten)]
-    pub extra: serde_json::Value,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -37,7 +36,7 @@ pub struct TargetNameWithHosts {
     pub target_name: Option<String>,
 }
 
-/// The three field groups have different lifetimes, and a client that saves back
+/// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. The three field groups have different lifetimes, and a client that saves back
 /// what it read must get the same stored result:
 /// Stored: HostProviderType always, Hosts in explicit mode, TargetIDs in
 /// target mode. Nothing else reaches the DB.
@@ -106,7 +105,8 @@ pub struct AwsiamAccessRules {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AwsPayload {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub aws_target_id: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
@@ -114,9 +114,9 @@ pub struct AwsPayload {
     pub region: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub secret: Option<String>,
-    /// SessionToken is filled only at run time, from the target; a request
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. SessionToken is filled only at run time, from the target; a request
     /// that sets it is refused
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip)]
     pub session_token: Option<String>,
 }
 
@@ -166,7 +166,8 @@ pub struct AwsTargetDetails {
     pub aws_session_token: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub aws_user_name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub custom_fields: Option<serde_json::Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gw_cloud_identity_external_id_opt: Option<AwsGatewayCloudIdentityExternalIdOpt>,
@@ -741,7 +742,8 @@ pub struct AgenticRule {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AgenticRules {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub allowed_hosts: Option<AraAllowedHosts>,
     /// Enabled is a pointer so rules persisted before this field existed
     /// (nil) keep enforcing, rather than silently switching off.
@@ -1334,7 +1336,8 @@ pub struct GatewayMessageQueueInfo {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AzurePayload {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub azure_target_id: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub client: Option<String>,
@@ -1415,7 +1418,8 @@ pub struct ConjurMigration {
 pub struct GcpPayload {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gcp_credentials_json: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub gcp_target_id: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub project_id: Option<String>,
@@ -1467,7 +1471,8 @@ pub struct K8sPayload {
     pub client_cert: Option<Vec<i64>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub client_key: Option<Vec<i64>>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub k8s_target_id: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub namespace: Option<String>,
@@ -1745,7 +1750,8 @@ pub struct AliCloudTargetDetails {
     pub access_key: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub access_key_id: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub custom_fields: Option<serde_json::Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gw_cloud_identity_external_id_opt: Option<AwsGatewayCloudIdentityExternalIdOpt>,
@@ -1855,12 +1861,12 @@ pub struct AnthropicTargetDetails {
     pub anthropic_url: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub api_key: Option<String>,
-    /// ComplianceKey is an optional Compliance key (sk-ant-api01-...) created
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. ComplianceKey is an optional Compliance key (sk-ant-api01-...) created
     /// in claude.ai > Organization settings > API. It is a second credential
     /// next to the API key or the Gateway Cloud Identity, never a replacement:
     /// the ISI scanner reads the Compliance API with it. Allowed in both
     /// credential modes.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip)]
     pub compliance_key: Option<String>,
     /// UseGatewayCloudIdentity authenticates with Anthropic Workload Identity
     /// Federation instead of ApiKey: the Gateway exchanges its own identity
@@ -1877,10 +1883,9 @@ pub struct AnthropicTargetDetails {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub wif_federation_rule_id: Option<String>,
     /// WIFIdentityTokenSource selects where the Gateway takes its identity
-    /// token: file (default, projected Kubernetes or SPIFFE token), kubernetes
-    /// (TokenRequest for the Gateway's own service account), gcp (Google Cloud
-    /// metadata server), aws (STS web identity token) or azure (Microsoft
-    /// Entra ID).
+    /// token: file (default, projected Kubernetes or SPIFFE token), gcp
+    /// (Google Cloud metadata server), aws (STS web identity token) or azure
+    /// (Microsoft Entra ID).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub wif_identity_token_source: Option<String>,
     /// WIFOrganizationID is the UUID of the Anthropic organization.
@@ -2853,7 +2858,8 @@ pub struct AzureTargetDetails {
     pub azure_username: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub connection_type: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub custom_fields: Option<serde_json::Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub expiration_date: Option<String>,
@@ -2875,15 +2881,15 @@ pub struct SraDesktopAppConf {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BastionGlobalConf {
-    /// Access IDs allowed to open a Remote Access session. An empty list allows every caller that passes RBAC
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Access IDs allowed to open a Remote Access session. An empty list allows every caller that passes RBAC
+    #[serde(skip)]
     pub allowed_access_ids: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allowed_bastion_urls: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allowed_ssh_url: Option<String>,
-    /// Access IDs refused a Remote Access session, even when allowed
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Access IDs refused a Remote Access session, even when allowed
+    #[serde(skip)]
     pub blocked_access_ids: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub default_session_ttl_minutes: Option<i64>,
@@ -2911,17 +2917,17 @@ pub struct SshBastionSessionTermination {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SshBastionConf {
-    /// Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts (default false)
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts (default false)
+    #[serde(skip)]
     pub allow_agent_forwarding: Option<bool>,
-    /// Allow SSH port forwarding through the bastion (default false)
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Allow SSH port forwarding through the bastion (default false)
+    #[serde(skip)]
     pub allow_port_forwarding: Option<bool>,
-    /// Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts (default false)
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts (default false)
+    #[serde(skip)]
     pub capture_keystrokes: Option<bool>,
-    /// Include the target's terminal output in SSH session logs. When set to false, only executed commands are recorded (default true)
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Include the target's terminal output in SSH session logs. When set to false, only executed commands are recorded (default true)
+    #[serde(skip)]
     pub capture_output: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hide_session_recording: Option<bool>,
@@ -2929,14 +2935,14 @@ pub struct SshBastionConf {
     pub kexalgs: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub log_forwarding: Option<LogForwardingConfigPart>,
-    /// Additional RE2 regular expressions for redacting values from SSH session logs
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional RE2 regular expressions for redacting values from SSH session logs
+    #[serde(skip)]
     pub mask_patterns: Option<Vec<String>>,
-    /// Redact values that match known secret formats in SSH session logs, replacing them with [masked] (default true)
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Redact values that match known secret formats in SSH session logs, replacing them with [masked] (default true)
+    #[serde(skip)]
     pub mask_secrets: Option<bool>,
-    /// Recording settings fixed by a bastion's deployment configuration, shown read only. Ignored on update
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Recording settings fixed by a bastion's deployment configuration, shown read only. Ignored on update
+    #[serde(skip)]
     pub recording_locked: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub session_termination: Option<SshBastionSessionTermination>,
@@ -2996,8 +3002,8 @@ pub struct WebBastionConf {
 pub struct BastionConfigReplyObj {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cluster_id: Option<String>,
-    /// Remote Access settings that a bastion's deployment configuration fixes, as paths in this config, shown read only. Ignored on update
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Remote Access settings that a bastion's deployment configuration fixes, as paths in this config, shown read only. Ignored on update
+    #[serde(skip)]
     pub deployment_locked: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub desktop_app: Option<SraDesktopAppConf>,
@@ -4185,7 +4191,7 @@ pub struct CreatePkiCertIssuer {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// A path in which to save generated certificates. SCEP-issued certificates are never stored.
+    /// A path in which to save generated certificates
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub destination_path: Option<String>,
     /// If set, generation of wildcard certificates will be disabled.
@@ -4253,17 +4259,17 @@ pub struct CreatePkiCertIssuer {
     /// A comma-separated list of provinces that will be set in the issued certificate
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub province: Option<String>,
-    /// Existing Azure target to associate in dynamic mode
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Existing Azure target to associate in dynamic mode
+    #[serde(skip)]
     pub scep_azure_target: Option<String>,
-    /// SCEP challenge type. Supported values: static and dynamic
+    /// SCEP challenge type. Only static is supported in this stage
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scep_challenge_type: Option<String>,
     /// SCEP static challenge password. Request-only; never returned by Describe
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scep_password: Option<String>,
-    /// SCEP RA key name (intune mode only)
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. SCEP RA key name (intune mode only)
+    #[serde(skip)]
     pub scep_ra_key_name: Option<String>,
     /// Number of days before expiration to renew certificates
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -4574,6 +4580,7 @@ pub struct ItemTargetAssociation {
     pub target_type: Option<String>,
 }
 
+/// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct OracleStandbyDetails {
     /// Connection timeout in seconds (1-60) applied to each host attempt, defaults to 3 when empty
@@ -4899,7 +4906,8 @@ pub struct DsProducerDetails {
     pub connection_type: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub create_sync_url: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub custom_fields: Option<serde_json::Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub db_client_id: Option<String>,
@@ -5234,7 +5242,8 @@ pub struct DsProducerDetails {
     pub oracle_creation_statements: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub oracle_revocation_statements: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub oracle_standby_details: Option<OracleStandbyDetails>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub oracle_wallet_details: Option<WalletDetails>,
@@ -5447,7 +5456,8 @@ pub struct DbTargetDetails {
     /// (Optional) EnableMTLS defines if mutual TLS will be used to connect to DB
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_mtls: Option<bool>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub oracle_standby_details: Option<OracleStandbyDetails>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub oracle_wallet_details: Option<WalletDetails>,
@@ -5652,7 +5662,8 @@ pub type DiscoveryTypes = Vec<DiscoveryType>;
 /// DockerhubTargetDetails
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DockerhubTargetDetails {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub custom_fields: Option<serde_json::Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub password: Option<String>,
@@ -5949,7 +5960,8 @@ pub struct ExportClassicKeyOutput {
 /// F5BigIpTargetDetails defines details related to connecting to an F5 BIG-IP appliance
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct F5BigIpTargetDetails {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub custom_fields: Option<serde_json::Value>,
     /// F5 password
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -6460,12 +6472,10 @@ pub struct GenerateIntermediateCa {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Optional destination path, used only when SCEP is provisioned, for certificates issued by the new
-    /// issuer through regular PKI issuance. SCEP-issued certificates are never stored. Not derived from
-    /// the CA certificate item path.
+    /// Destination path for SCEP-issued leaf certificates. Not derived from the CA certificate item path.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub destination_path: Option<String>,
-    /// Enable SCEP issuance for static or dynamic challenge type
+    /// Enable the fixed SCEP Stage 1 profile
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_scep: Option<bool>,
     /// Extended key usage for future leaf issuance (serverauth / clientauth / codesigning)
@@ -6482,13 +6492,13 @@ pub struct GenerateIntermediateCa {
     /// Parent PKI certificate issuer name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub parent_ca_name: Option<String>,
-    /// Existing Azure target to associate for dynamic SCEP mode
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Existing Azure target to associate for dynamic SCEP mode
+    #[serde(skip)]
     pub scep_azure_target: Option<String>,
-    /// SCEP challenge type. Supported values: static and dynamic
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. SCEP challenge type. Supported values: static and dynamic
+    #[serde(skip)]
     pub scep_challenge_type: Option<String>,
-    /// SCEP static challenge password. Request-only; never returned. Not allowed for intune.
+    /// SCEP static challenge password. Request-only; never returned
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scep_password: Option<String>,
     /// The number of fragments that the DFC key will be split into
@@ -6505,21 +6515,26 @@ pub struct GenerateIntermediateCa {
     pub uid_token: Option<String>,
 }
 
-/// The SCEP URL is not returned: build it as <device-reachable Gateway URL>/scep/<issuer_display_id>.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GenerateIntermediateCaOutput {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub certificate_name: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub issuer_display_id: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub issuer_name: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub key_name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub ra_key_name: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scep_url: Option<String>,
     #[serde(flatten)]
     pub extra: serde_json::Value,
 }
 
+/// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GenericAcmeTargetDetails {
     /// ACME Account Private Key (PEM-encoded)
@@ -7170,7 +7185,8 @@ pub struct GrokTargetDetails {
 /// HashiVaultTargetDetails
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct HashiVaultTargetDetails {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub custom_fields: Option<serde_json::Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub vault_namespaces: Option<String>,
@@ -7196,7 +7212,8 @@ pub struct KeycloakTargetDetails {
 /// LdapTargetDetails
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct LdapTargetDetails {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub custom_fields: Option<serde_json::Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub implementation_type: Option<String>,
@@ -7347,7 +7364,8 @@ pub struct NativeK8sTargetDetails {
 /// OktaTargetDetails defines details for an Okta target
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct OktaTargetDetails {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub custom_fields: Option<serde_json::Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub okta_api_token: Option<String>,
@@ -7499,7 +7517,8 @@ pub struct SplunkTargetDetails {
     /// Authentication mode: "username" or "token"
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auth_mode: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub custom_fields: Option<serde_json::Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub password: Option<String>,
@@ -7528,7 +7547,8 @@ pub struct SshTargetDetails {
     /// for list responses; this field may be populated on get-target-details for convenience.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auth_type: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub custom_fields: Option<serde_json::Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host: Option<String>,
@@ -7570,7 +7590,8 @@ pub struct VenafiTargetDetails {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct WebTargetDetails {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub custom_fields: Option<serde_json::Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -7583,7 +7604,8 @@ pub struct WindowsTargetDetails {
     pub certificate: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub connection_type: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub custom_fields: Option<serde_json::Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub domain_name: Option<String>,
@@ -7663,7 +7685,8 @@ pub struct TargetTypeDetailsInput {
     pub gcp_target_details: Option<GcpTargetDetails>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gemini_target_details: Option<GeminiTargetDetails>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub generic_acme_target_details: Option<GenericAcmeTargetDetails>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub github_target_details: Option<GithubTargetDetails>,
@@ -8114,7 +8137,8 @@ pub struct TokenizerInfo {
 pub struct ItemGeneralInfo {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub agentic_rules: Option<AgenticRules>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub ai_connector: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cert_issue_details: Option<CertificateIssueInfo>,
@@ -8254,7 +8278,8 @@ pub struct Item {
     pub auto_rotate: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub bastion_details: Option<BastionsList>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub cert_issuer_scep_ra_key_name: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cert_issuer_signer_key_name: Option<String>,
@@ -8331,11 +8356,11 @@ pub struct Item {
     pub public_value: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotation_interval: Option<i64>,
-    /// For rotated secrets with rotator type target: whether the protection key of the associated target's
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. For rotated secrets with rotator type target: whether the protection key of the associated target's
     /// current version, which protects the rotated credentials, is backed by a customer fragment.
     /// Older target versions keep the key they were saved with. The key name is not returned on purpose:
     /// a caller of describe-item may not be allowed to describe the target or its key
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip)]
     pub rotator_target_with_customer_fragment: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub shared_by: Option<RuleAssigner>,
@@ -8614,20 +8639,20 @@ pub struct ListItemsOutput {
     pub has_next: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub items: Option<Vec<Item>>,
-    /// KeyDetailsIncluded is set when WithKeyDetails was asked for and served;
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. KeyDetailsIncluded is set when WithKeyDetails was asked for and served;
     /// a server without the option leaves it false.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip)]
     pub key_details_included: Option<bool>,
-    /// KeyDetailsPartial is set when the key details of some keys of this
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. KeyDetailsPartial is set when the key details of some keys of this
     /// page could not be read: those keys are listed without them.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip)]
     pub key_details_partial: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub next_page: Option<String>,
-    /// ProtectionKeyNamesPartial is set when WithProtectionKeyName was asked
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. ProtectionKeyNamesPartial is set when WithProtectionKeyName was asked
     /// for and the protection keys of some secrets of this page could not be
     /// read: those secrets are listed without the name.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip)]
     pub protection_key_names_partial: Option<bool>,
     #[serde(flatten)]
     pub extra: serde_json::Value,
@@ -9453,6 +9478,13 @@ pub struct StaticSecretDeleteSyncOutput {
 pub struct StaticSecretFormat {
 }
 
+/// StringOrBool accepts JSON strings, booleans, and numbers for backward
+/// compatibility with older SDK versions that send boolean values for
+/// rotate-after-disconnect.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct StringOrBool {
+}
+
 pub type SubClaimsDelimiters = Vec<String>;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -9686,7 +9718,7 @@ pub struct UpdatePkiCertIssuer {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// A path in which to save generated certificates. SCEP-issued certificates are never stored.
+    /// A path in which to save generated certificates
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub destination_path: Option<String>,
     /// If set, generation of wildcard certificates will be disabled.
@@ -9760,17 +9792,17 @@ pub struct UpdatePkiCertIssuer {
     /// List of the existent tags that will be removed from this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Existing Azure target to associate in dynamic mode
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Existing Azure target to associate in dynamic mode
+    #[serde(skip)]
     pub scep_azure_target: Option<String>,
-    /// SCEP challenge type. Supported values: static and dynamic
+    /// SCEP challenge type. Only static is supported in this stage
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scep_challenge_type: Option<String>,
     /// SCEP static challenge password. Request-only; never returned by Describe
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scep_password: Option<String>,
-    /// SCEP RA key name (intune mode only)
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. SCEP RA key name (intune mode only)
+    #[serde(skip)]
     pub scep_ra_key_name: Option<String>,
     /// Number of days before expiration to renew certificates
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -10093,6 +10125,7 @@ pub struct AddGatewayAllowedAccessId {
 pub struct AddGatewayAllowedAccessIdOutput {
 }
 
+/// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AiConnectorAdd {
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -10137,6 +10170,7 @@ pub struct AiConnectorAdd {
     pub uid_token: Option<String>,
 }
 
+/// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AiConnectorList {
     /// Retrieve all items using pagination, when disabled retrieving only first 1000 items
@@ -10165,6 +10199,7 @@ pub struct AiConnectorList {
     pub uid_token: Option<String>,
 }
 
+/// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AiConnectorRemove {
     /// Set output format to JSON
@@ -13101,8 +13136,8 @@ pub struct CreateAwsTarget {
     /// Deprecated - use description
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -14446,8 +14481,8 @@ pub struct CreateAzureTarget {
     /// Type of connection [credentials/cloud-identity]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub connection_type: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -14641,21 +14676,23 @@ pub struct CreateDbTarget {
     pub mongodb_uri_options: Option<String>,
     /// Target name
     pub name: String,
-    /// Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.
+    #[serde(skip)]
     pub oracle_failover_timeout: Option<i64>,
     /// Oracle db service name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub oracle_service_name: Option<String>,
-    /// Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.
+    #[serde(skip)]
     pub oracle_standby_host: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub oracle_standby_port: Option<String>,
-    /// Remove the standby and return the target to Single Host mode (update only).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Remove the standby and return the target to Single Host mode (update only).
+    #[serde(skip)]
     pub oracle_standby_remove: Option<bool>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub oracle_standby_service: Option<String>,
     /// Oracle Wallet login type (password/mtls)
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -14809,8 +14846,8 @@ pub struct CreateDockerhubTarget {
     /// Deprecated - use description
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -14989,7 +15026,7 @@ pub struct CreateEventForwarder {
     /// Event Source type [item, target, auth_method, gateway]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub event_source_type: Option<String>,
-    /// List of event types to notify about [request-access, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, certificate-renewal-success, certificate-renewal-failure]
+    /// List of event types to notify about [request-access, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub event_types: Option<Vec<String>>,
     /// Rate of periodic runner repetition in hours
@@ -15033,8 +15070,8 @@ pub struct CreateF5BigIpTarget {
     /// Deprecated - use description
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -15508,8 +15545,8 @@ pub struct CreateGroup {
 /// createHashiVaultTarget is a command that creates a new hashi-vault target. [Deprecated: Use target-create-hashi-vault command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CreateHashiVaultTarget {
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -15650,8 +15687,8 @@ pub struct CreateLdapTarget {
     /// Deprecated - use description
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -16082,7 +16119,8 @@ pub struct CreateOidcApp {
 pub struct CreatePkiCertIssuerOutput {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub ra_key_name: Option<String>,
     #[serde(flatten)]
     pub extra: serde_json::Value,
@@ -16356,7 +16394,9 @@ pub struct CreateRotatedSecret {
     /// The length of the password to be generated
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -16569,8 +16609,8 @@ pub struct CreateSshTarget {
     /// Deprecated - use description
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -16708,13 +16748,19 @@ pub struct CreateSecret {
     /// for personal password manager
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub accessibility: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Trigger an event when a secret value changed [true/false] (Relevant only for Static Secret)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub change_event: Option<String>,
-    /// Additional fields, for type 'password' or for a json/key-value format secret
+    /// For Password Management use, additional fields
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
@@ -16723,10 +16769,12 @@ pub struct CreateSecret {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Secret format [text/json/key-value] (relevant only for type 'generic')
@@ -16738,7 +16786,7 @@ pub struct CreateSecret {
     /// For Password Management use, reflect the website context
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub inject_url: Option<Vec<String>>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -16767,7 +16815,7 @@ pub struct CreateSecret {
     pub multiline_value: Option<bool>,
     /// Secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// For Password Management use, additional fields
@@ -16942,8 +16990,8 @@ pub struct CreateWebTarget {
     /// Deprecated - use description
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -16996,8 +17044,8 @@ pub struct CreateWindowsTarget {
     /// Type of connection to Windows Server [credentials/parent-target]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub connection_type: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -17844,7 +17892,8 @@ pub struct DetokenizeOutput {
 pub struct DynamicSecretCreateAerospike {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub aerospike_roles: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -17856,13 +17905,16 @@ pub struct DynamicSecretCreateAerospike {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -17873,7 +17925,7 @@ pub struct DynamicSecretCreateAerospike {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -17950,7 +18002,8 @@ pub struct DynamicSecretCreateAliCloud {
     /// Enable AliCloud RAM user programmatic access (relevant only for ram_user mode)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub alicloud_user_programmatic_access: Option<bool>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -17962,13 +18015,16 @@ pub struct DynamicSecretCreateAliCloud {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -17979,7 +18035,7 @@ pub struct DynamicSecretCreateAliCloud {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -18022,7 +18078,8 @@ pub struct DynamicSecretCreateAliCloud {
 /// dynamicSecretCreateArtifactory is a command that creates artifactory dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateArtifactory {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Artifactory Admin Name
@@ -18047,13 +18104,16 @@ pub struct DynamicSecretCreateArtifactory {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -18064,7 +18124,7 @@ pub struct DynamicSecretCreateArtifactory {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -18095,7 +18155,8 @@ pub struct DynamicSecretCreateArtifactory {
 pub struct DynamicSecretCreateAws {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub access_mode: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Access Key ID
@@ -18131,13 +18192,16 @@ pub struct DynamicSecretCreateAws {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -18148,7 +18212,7 @@ pub struct DynamicSecretCreateAws {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -18230,7 +18294,8 @@ pub struct DynamicSecretCreateAzure {
     /// Azure App Object Id
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub app_obj_id: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Azure AD administrative unit (relevant only when azure-user-portal-access=true)
@@ -18254,10 +18319,11 @@ pub struct DynamicSecretCreateAzure {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// FixedUserClaimKeyname
@@ -18266,7 +18332,9 @@ pub struct DynamicSecretCreateAzure {
     /// Fixed user
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fixed_user_only: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -18277,7 +18345,7 @@ pub struct DynamicSecretCreateAzure {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -18350,7 +18418,8 @@ pub struct DynamicSecretCreateAzure {
 /// dynamicSecretCreateCassandra is a command that creates a Cassandra dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateCassandra {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Cassandra creation statements
@@ -18377,13 +18446,16 @@ pub struct DynamicSecretCreateCassandra {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -18394,7 +18466,7 @@ pub struct DynamicSecretCreateCassandra {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -18443,7 +18515,8 @@ pub struct DynamicSecretCreateCassandra {
 /// dynamicSecretCreateChef is a command that creates chef dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateChef {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Organizations
@@ -18467,13 +18540,16 @@ pub struct DynamicSecretCreateChef {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -18484,7 +18560,7 @@ pub struct DynamicSecretCreateChef {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -18532,7 +18608,8 @@ pub struct DynamicSecretCreateCustom {
     /// Define rotation interval in days
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub admin_rotation_interval_days: Option<i64>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// URL of an endpoint that implements /sync/create method, for example
@@ -18547,13 +18624,16 @@ pub struct DynamicSecretCreateCustom {
     /// Should admin credentials be rotated
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_admin_rotation: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -18564,7 +18644,7 @@ pub struct DynamicSecretCreateCustom {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Secret payload to be sent with each create/revoke webhook request
@@ -18603,7 +18683,8 @@ pub struct DynamicSecretCreateCustom {
 /// dynamicSecretCreateDockerhub is a command that creates a DOCKERHUB dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateDockerhub {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -18622,13 +18703,16 @@ pub struct DynamicSecretCreateDockerhub {
     /// DockerhubUsername is the name of the user in dockerhub
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dockerhub_username: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -18639,7 +18723,7 @@ pub struct DynamicSecretCreateDockerhub {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -18668,7 +18752,8 @@ pub struct DynamicSecretCreateDockerhub {
 /// dynamicSecretCreateEks is a command that creates eks dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateEks {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -18698,13 +18783,16 @@ pub struct DynamicSecretCreateEks {
     /// Secret Access Key
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub eks_secret_access_key: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -18715,7 +18803,7 @@ pub struct DynamicSecretCreateEks {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -18771,7 +18859,8 @@ pub struct DynamicSecretCreateEks {
 pub struct DynamicSecretCreateGcp {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub access_type: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -18783,10 +18872,11 @@ pub struct DynamicSecretCreateGcp {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// For externally provided users, denotes the key-name of IdP claim to extract the username from (Relevant only when --access-type=external)
@@ -18809,7 +18899,9 @@ pub struct DynamicSecretCreateGcp {
     /// Access token scopes list, e.g. scope1,scope2 (Relevant only when --access-type=sa; required when --gcp-cred-type=token)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gcp_token_scopes: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -18820,7 +18912,7 @@ pub struct DynamicSecretCreateGcp {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -18873,7 +18965,8 @@ pub struct DynamicSecretCreateGcp {
 /// dynamicSecretCreateGithub is a command that creates github dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateGithub {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -18882,10 +18975,11 @@ pub struct DynamicSecretCreateGithub {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Github app id
@@ -18897,7 +18991,9 @@ pub struct DynamicSecretCreateGithub {
     /// Base URL
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub github_base_url: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// GitHub application installation id
@@ -18917,7 +19013,7 @@ pub struct DynamicSecretCreateGithub {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// If set, dry-run will be skipped [true/false]
@@ -18949,7 +19045,8 @@ pub struct DynamicSecretCreateGithub {
 /// dynamicSecretCreateGitlab is a command that creates gitlab dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateGitlab {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -18958,10 +19055,11 @@ pub struct DynamicSecretCreateGitlab {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Gitlab access token
@@ -18983,7 +19081,9 @@ pub struct DynamicSecretCreateGitlab {
     /// Gitlab group name, required for access-type=group
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub group_name: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Gitlab project name, required for access-type=project
@@ -18997,7 +19097,7 @@ pub struct DynamicSecretCreateGitlab {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// If set, dry-run will be skipped [true/false]
@@ -19023,7 +19123,8 @@ pub struct DynamicSecretCreateGitlab {
 /// dynamicSecretCreateGke is a command that creates gke dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateGke {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -19032,10 +19133,11 @@ pub struct DynamicSecretCreateGke {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// GKE Service Account key file path
@@ -19053,7 +19155,9 @@ pub struct DynamicSecretCreateGke {
     /// GKE service account email
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gke_service_account_email: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -19064,7 +19168,7 @@ pub struct DynamicSecretCreateGke {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -19121,7 +19225,8 @@ pub struct DynamicSecretCreateGoogleWorkspace {
     pub access_mode: String,
     /// Admin user email
     pub admin_email: String,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -19130,10 +19235,11 @@ pub struct DynamicSecretCreateGoogleWorkspace {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// For externally provided users, denotes the key-name of IdP claim to extract the username from
@@ -19147,7 +19253,9 @@ pub struct DynamicSecretCreateGoogleWorkspace {
     pub group_email: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub group_role: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -19158,7 +19266,7 @@ pub struct DynamicSecretCreateGoogleWorkspace {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -19210,7 +19318,8 @@ pub struct DynamicSecretCreateGoogleWorkspace {
 /// dynamicSecretCreateHanaDb is a command that creates hanadb dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateHanaDb {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -19222,10 +19331,11 @@ pub struct DynamicSecretCreateHanaDb {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// HanaDb Name
@@ -19249,7 +19359,9 @@ pub struct DynamicSecretCreateHanaDb {
     /// HanaDb Username
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hanadb_username: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -19260,7 +19372,7 @@ pub struct DynamicSecretCreateHanaDb {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -19324,7 +19436,8 @@ pub struct DynamicSecretCreateHanaDb {
 /// dynamicSecretCreateK8s is a command that creates k8s dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateK8s {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -19336,13 +19449,16 @@ pub struct DynamicSecretCreateK8s {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -19389,7 +19505,7 @@ pub struct DynamicSecretCreateK8s {
     pub k8s_service_account_type: Option<String>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -19458,7 +19574,8 @@ pub struct DynamicSecretCreateK8s {
 pub struct DynamicSecretCreateLdap {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub provider_type: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Bind DN
@@ -19476,10 +19593,11 @@ pub struct DynamicSecretCreateLdap {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Externally provided username [true/false]
@@ -19494,7 +19612,9 @@ pub struct DynamicSecretCreateLdap {
     /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -19511,7 +19631,7 @@ pub struct DynamicSecretCreateLdap {
     pub ldap_url: Option<String>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -19590,7 +19710,8 @@ pub struct DynamicSecretCreateLdap {
 /// dynamicSecretCreateMongoDb is a command that creates either mongodb  dynamic secret or mongodb atlas dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateMongoDb {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -19602,13 +19723,16 @@ pub struct DynamicSecretCreateMongoDb {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -19658,7 +19782,7 @@ pub struct DynamicSecretCreateMongoDb {
     pub mongodb_username: Option<String>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -19722,7 +19846,8 @@ pub struct DynamicSecretCreateMongoDb {
 /// dynamicSecretCreateMsSql is a command that creates mssql dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateMsSql {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -19734,13 +19859,16 @@ pub struct DynamicSecretCreateMsSql {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -19776,7 +19904,7 @@ pub struct DynamicSecretCreateMsSql {
     pub mssql_username: Option<String>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -19843,7 +19971,8 @@ pub struct DynamicSecretCreateMsSql {
 /// dynamicSecretCreateMySql is a command that creates mysql dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateMySql {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -19861,13 +19990,16 @@ pub struct DynamicSecretCreateMySql {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -19899,7 +20031,7 @@ pub struct DynamicSecretCreateMySql {
     pub mysql_username: Option<String>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -19969,7 +20101,8 @@ pub struct DynamicSecretCreateMySql {
 /// dynamicSecretCreateOpenAI is a command that creates OpenAI dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateOpenAi {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -19981,13 +20114,16 @@ pub struct DynamicSecretCreateOpenAi {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -19998,7 +20134,7 @@ pub struct DynamicSecretCreateOpenAi {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -20030,7 +20166,8 @@ pub struct DynamicSecretCreateOpenAi {
 /// dynamicSecretCreateOracleDb is a command that creates oracle db dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateOracleDb {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -20048,13 +20185,16 @@ pub struct DynamicSecretCreateOracleDb {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -20086,7 +20226,7 @@ pub struct DynamicSecretCreateOracleDb {
     /// Oracle Username
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub oracle_username: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -20152,7 +20292,8 @@ pub struct DynamicSecretCreateOutput {
 /// dynamicSecretCreatePing is a command that creates ping dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreatePing {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -20161,13 +20302,16 @@ pub struct DynamicSecretCreatePing {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -20178,7 +20322,7 @@ pub struct DynamicSecretCreatePing {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Ping Federate administrative port
@@ -20255,7 +20399,8 @@ pub struct DynamicSecretCreatePing {
 /// dynamicSecretCreatePostgreSql is a command that creates postgresql dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreatePostgreSql {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// PostgreSQL Creation statements
@@ -20270,13 +20415,16 @@ pub struct DynamicSecretCreatePostgreSql {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -20287,7 +20435,7 @@ pub struct DynamicSecretCreatePostgreSql {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -20375,7 +20523,8 @@ pub struct DynamicSecretCreatePostgreSql {
 /// dynamicSecretCreateRabbitMq is a command that creates rabbitmq dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateRabbitMq {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -20384,13 +20533,16 @@ pub struct DynamicSecretCreateRabbitMq {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -20401,7 +20553,7 @@ pub struct DynamicSecretCreateRabbitMq {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -20489,7 +20641,8 @@ pub struct DynamicSecretCreateRdp {
     /// AllowUserExtendSession
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allow_user_extend_session: Option<i64>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Block access to the parent target when using a linked target [true/false]. Empty keeps the existing value on update
@@ -20504,10 +20657,11 @@ pub struct DynamicSecretCreateRdp {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for fixed-user-only=true)
@@ -20519,7 +20673,9 @@ pub struct DynamicSecretCreateRdp {
     /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -20530,7 +20686,7 @@ pub struct DynamicSecretCreateRdp {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -20628,7 +20784,8 @@ pub struct DynamicSecretCreateRedis {
     /// By default the user will have permissions to read all keys '["~*", "+@read"]'
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub acl_rules: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -20640,16 +20797,19 @@ pub struct DynamicSecretCreateRedis {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Redis Host
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -20660,7 +20820,7 @@ pub struct DynamicSecretCreateRedis {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Redis Password
@@ -20718,7 +20878,8 @@ pub struct DynamicSecretCreateRedis {
 /// dynamicSecretCreateRedshift is a command that creates redshift dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretCreateRedshift {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Redshift Creation statements
@@ -20733,13 +20894,16 @@ pub struct DynamicSecretCreateRedshift {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -20750,7 +20914,7 @@ pub struct DynamicSecretCreateRedshift {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -20826,7 +20990,8 @@ pub struct DynamicSecretCreateSnowflake {
     /// Database Username
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub account_username: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The authentication mode for the temporary user [password/key]
@@ -20844,13 +21009,16 @@ pub struct DynamicSecretCreateSnowflake {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -20863,7 +21031,7 @@ pub struct DynamicSecretCreateSnowflake {
     pub key_algo: Option<String>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -20926,7 +21094,8 @@ pub struct DynamicSecretCreateVenafi {
     /// Allowed domains
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allowed_domains: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Auto generated folder
@@ -20941,13 +21110,16 @@ pub struct DynamicSecretCreateVenafi {
     /// Automatic admin credentials rotation
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_admin_rotation: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -20958,7 +21130,7 @@ pub struct DynamicSecretCreateVenafi {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -21107,19 +21279,23 @@ pub struct DynamicSecretList {
 /// dynamicSecretTmpCredsDelete is a command that deletes dynamic secret temp creds
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretTmpCredsDelete {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Host
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Set output format to JSON
@@ -21127,7 +21303,7 @@ pub struct DynamicSecretTmpCredsDelete {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Revoke All Temp Creds
@@ -21153,16 +21329,20 @@ pub struct DynamicSecretTmpCredsDelete {
 /// dynamicSecretTmpCredsGet is a command that returns dynamic secret temp creds
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretTmpCredsGet {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Set output format to JSON
@@ -21170,7 +21350,7 @@ pub struct DynamicSecretTmpCredsGet {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// If set, dry-run will be skipped [true/false]
@@ -21187,18 +21367,22 @@ pub struct DynamicSecretTmpCredsGet {
 /// dynamicSecretTmpCredsUpdate is a command that updates dynamic secret temp creds
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretTmpCredsUpdate {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Host
     pub host: String,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Set output format to JSON
@@ -21208,7 +21392,7 @@ pub struct DynamicSecretTmpCredsUpdate {
     pub name: String,
     /// New TTL in Minutes
     pub new_ttl_min: i64,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// If set, dry-run will be skipped [true/false]
@@ -21229,7 +21413,8 @@ pub struct DynamicSecretTmpCredsUpdate {
 pub struct DynamicSecretUpdateAerospike {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub aerospike_roles: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -21241,13 +21426,16 @@ pub struct DynamicSecretUpdateAerospike {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -21261,7 +21449,7 @@ pub struct DynamicSecretUpdateAerospike {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -21338,7 +21526,8 @@ pub struct DynamicSecretUpdateAliCloud {
     /// Enable AliCloud RAM user programmatic access (relevant only for ram_user mode)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub alicloud_user_programmatic_access: Option<bool>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -21350,13 +21539,16 @@ pub struct DynamicSecretUpdateAliCloud {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -21370,7 +21562,7 @@ pub struct DynamicSecretUpdateAliCloud {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -21413,7 +21605,8 @@ pub struct DynamicSecretUpdateAliCloud {
 /// dynamicSecretUpdateArtifactory is a command that updates artifactory dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateArtifactory {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Artifactory Admin Name
@@ -21438,13 +21631,16 @@ pub struct DynamicSecretUpdateArtifactory {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -21458,7 +21654,7 @@ pub struct DynamicSecretUpdateArtifactory {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -21489,7 +21685,8 @@ pub struct DynamicSecretUpdateArtifactory {
 pub struct DynamicSecretUpdateAws {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub access_mode: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Access Key ID
@@ -21525,13 +21722,16 @@ pub struct DynamicSecretUpdateAws {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -21545,7 +21745,7 @@ pub struct DynamicSecretUpdateAws {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -21627,7 +21827,8 @@ pub struct DynamicSecretUpdateAzure {
     /// Azure App Object Id
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub app_obj_id: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Azure AD administrative unit (relevant only when azure-user-portal-access=true)
@@ -21651,10 +21852,11 @@ pub struct DynamicSecretUpdateAzure {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// FixedUserClaimKeyname
@@ -21663,7 +21865,9 @@ pub struct DynamicSecretUpdateAzure {
     /// Fixed user
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fixed_user_only: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -21677,7 +21881,7 @@ pub struct DynamicSecretUpdateAzure {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -21750,7 +21954,8 @@ pub struct DynamicSecretUpdateAzure {
 /// dynamicSecretUpdateCassandra is a command that updates a Cassandra dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateCassandra {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Cassandra creation statements
@@ -21777,13 +21982,16 @@ pub struct DynamicSecretUpdateCassandra {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -21797,7 +22005,7 @@ pub struct DynamicSecretUpdateCassandra {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -21846,7 +22054,8 @@ pub struct DynamicSecretUpdateCassandra {
 /// dynamicSecretUpdateChef is a command that updates chef dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateChef {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Organizations
@@ -21870,13 +22079,16 @@ pub struct DynamicSecretUpdateChef {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -21890,7 +22102,7 @@ pub struct DynamicSecretUpdateChef {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -21938,7 +22150,8 @@ pub struct DynamicSecretUpdateCustom {
     /// Define rotation interval in days
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub admin_rotation_interval_days: Option<i64>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// URL of an endpoint that implements /sync/create method, for example
@@ -21953,13 +22166,16 @@ pub struct DynamicSecretUpdateCustom {
     /// Should admin credentials be rotated
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_admin_rotation: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -21973,7 +22189,7 @@ pub struct DynamicSecretUpdateCustom {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Secret payload to be sent with each create/revoke webhook request
@@ -22012,7 +22228,8 @@ pub struct DynamicSecretUpdateCustom {
 /// dynamicSecretUpdateDockerhub is a command that updates a DOCKERHUB dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateDockerhub {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -22031,13 +22248,16 @@ pub struct DynamicSecretUpdateDockerhub {
     /// DockerhubUsername is the name of the user in dockerhub
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dockerhub_username: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -22051,7 +22271,7 @@ pub struct DynamicSecretUpdateDockerhub {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -22077,9 +22297,11 @@ pub struct DynamicSecretUpdateDockerhub {
     pub user_ttl: Option<String>,
 }
 
+/// dynamicSecretUpdateEks is a command that updates eks dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateEks {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -22109,13 +22331,16 @@ pub struct DynamicSecretUpdateEks {
     /// Secret Access Key
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub eks_secret_access_key: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -22129,7 +22354,7 @@ pub struct DynamicSecretUpdateEks {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -22185,7 +22410,8 @@ pub struct DynamicSecretUpdateEks {
 pub struct DynamicSecretUpdateGcp {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub access_type: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -22197,10 +22423,11 @@ pub struct DynamicSecretUpdateGcp {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// For externally provided users, denotes the key-name of IdP claim to extract the username from (Relevant only when --access-type=external)
@@ -22223,7 +22450,9 @@ pub struct DynamicSecretUpdateGcp {
     /// Access token scopes list, e.g. scope1,scope2 (Relevant only when --access-type=sa; required when --gcp-cred-type=token)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gcp_token_scopes: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -22237,7 +22466,7 @@ pub struct DynamicSecretUpdateGcp {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -22290,7 +22519,8 @@ pub struct DynamicSecretUpdateGcp {
 /// dynamicSecretUpdateGithub is a command that updates github dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateGithub {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -22299,10 +22529,11 @@ pub struct DynamicSecretUpdateGithub {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Github app id
@@ -22314,7 +22545,9 @@ pub struct DynamicSecretUpdateGithub {
     /// Base URL
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub github_base_url: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// GitHub application installation id
@@ -22337,7 +22570,7 @@ pub struct DynamicSecretUpdateGithub {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// If set, dry-run will be skipped [true/false]
@@ -22369,7 +22602,8 @@ pub struct DynamicSecretUpdateGithub {
 /// dynamicSecretUpdateGitlab is a command that updates gitlab dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateGitlab {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -22378,10 +22612,11 @@ pub struct DynamicSecretUpdateGitlab {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Gitlab access token
@@ -22403,7 +22638,9 @@ pub struct DynamicSecretUpdateGitlab {
     /// Gitlab group name, required for access-type=group
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub group_name: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Gitlab project name, required for access-type=project
@@ -22420,7 +22657,7 @@ pub struct DynamicSecretUpdateGitlab {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// If set, dry-run will be skipped [true/false]
@@ -22446,7 +22683,8 @@ pub struct DynamicSecretUpdateGitlab {
 /// dynamicSecretUpdateGke is a command that updates gke dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateGke {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -22455,10 +22693,11 @@ pub struct DynamicSecretUpdateGke {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// GKE Service Account key file path
@@ -22476,7 +22715,9 @@ pub struct DynamicSecretUpdateGke {
     /// GKE service account email
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gke_service_account_email: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -22490,7 +22731,7 @@ pub struct DynamicSecretUpdateGke {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -22547,7 +22788,8 @@ pub struct DynamicSecretUpdateGoogleWorkspace {
     pub access_mode: String,
     /// Admin user email
     pub admin_email: String,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -22556,10 +22798,11 @@ pub struct DynamicSecretUpdateGoogleWorkspace {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// For externally provided users, denotes the key-name of IdP claim to extract the username from
@@ -22573,7 +22816,9 @@ pub struct DynamicSecretUpdateGoogleWorkspace {
     pub group_email: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub group_role: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -22587,7 +22832,7 @@ pub struct DynamicSecretUpdateGoogleWorkspace {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -22639,7 +22884,8 @@ pub struct DynamicSecretUpdateGoogleWorkspace {
 /// dynamicSecretUpdateHanaDb is a command that updates hanadb dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateHanaDb {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -22651,10 +22897,11 @@ pub struct DynamicSecretUpdateHanaDb {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// HanaDb Name
@@ -22678,7 +22925,9 @@ pub struct DynamicSecretUpdateHanaDb {
     /// HanaDb Username
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hanadb_username: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -22692,7 +22941,7 @@ pub struct DynamicSecretUpdateHanaDb {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -22756,7 +23005,8 @@ pub struct DynamicSecretUpdateHanaDb {
 /// dynamicSecretUpdateK8s is a command that updates k8s dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateK8s {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -22768,13 +23018,16 @@ pub struct DynamicSecretUpdateK8s {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -22824,7 +23077,7 @@ pub struct DynamicSecretUpdateK8s {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -22893,7 +23146,8 @@ pub struct DynamicSecretUpdateK8s {
 pub struct DynamicSecretUpdateLdap {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub provider_type: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Bind DN
@@ -22911,10 +23165,11 @@ pub struct DynamicSecretUpdateLdap {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Externally provided username [true/false]
@@ -22929,7 +23184,9 @@ pub struct DynamicSecretUpdateLdap {
     /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -22949,7 +23206,7 @@ pub struct DynamicSecretUpdateLdap {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -23028,7 +23285,8 @@ pub struct DynamicSecretUpdateLdap {
 /// dynamicSecretUpdateMongoDb is a command that updates either mongodb  dynamic secret or mongodb atlas dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateMongoDb {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -23040,13 +23298,16 @@ pub struct DynamicSecretUpdateMongoDb {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -23099,7 +23360,7 @@ pub struct DynamicSecretUpdateMongoDb {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -23163,7 +23424,8 @@ pub struct DynamicSecretUpdateMongoDb {
 /// dynamicSecretUpdateMsSql is a command that updates mssql dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateMsSql {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -23175,13 +23437,16 @@ pub struct DynamicSecretUpdateMsSql {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -23220,7 +23485,7 @@ pub struct DynamicSecretUpdateMsSql {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -23287,7 +23552,8 @@ pub struct DynamicSecretUpdateMsSql {
 /// dynamicSecretUpdateMySql is a command that updates mysql dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateMySql {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -23305,13 +23571,16 @@ pub struct DynamicSecretUpdateMySql {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -23346,7 +23615,7 @@ pub struct DynamicSecretUpdateMySql {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -23416,7 +23685,8 @@ pub struct DynamicSecretUpdateMySql {
 /// dynamicSecretUpdateOpenAI is a command that updates OpenAI dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateOpenAi {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -23428,13 +23698,16 @@ pub struct DynamicSecretUpdateOpenAi {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -23448,7 +23721,7 @@ pub struct DynamicSecretUpdateOpenAi {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -23480,7 +23753,8 @@ pub struct DynamicSecretUpdateOpenAi {
 /// dynamicSecretUpdateOracleDb is a command that updates oracle db dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateOracleDb {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -23498,13 +23772,16 @@ pub struct DynamicSecretUpdateOracleDb {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -23539,7 +23816,7 @@ pub struct DynamicSecretUpdateOracleDb {
     /// Oracle Username
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub oracle_username: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -23605,7 +23882,8 @@ pub struct DynamicSecretUpdateOutput {
 /// dynamicSecretUpdatePing is a command that updates Ping dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdatePing {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -23614,13 +23892,16 @@ pub struct DynamicSecretUpdatePing {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -23634,7 +23915,7 @@ pub struct DynamicSecretUpdatePing {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Ping Federate administrative port
@@ -23711,7 +23992,8 @@ pub struct DynamicSecretUpdatePing {
 /// dynamicSecretUpdatePostgreSql is a command that updates postgresql dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdatePostgreSql {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// PostgreSQL Creation statements
@@ -23726,13 +24008,16 @@ pub struct DynamicSecretUpdatePostgreSql {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -23746,7 +24031,7 @@ pub struct DynamicSecretUpdatePostgreSql {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -23834,7 +24119,8 @@ pub struct DynamicSecretUpdatePostgreSql {
 /// dynamicSecretUpdateRabbitMq is a command that updates rabbitmq dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateRabbitMq {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -23843,13 +24129,16 @@ pub struct DynamicSecretUpdateRabbitMq {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -23863,7 +24152,7 @@ pub struct DynamicSecretUpdateRabbitMq {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -23951,7 +24240,8 @@ pub struct DynamicSecretUpdateRdp {
     /// AllowUserExtendSession
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allow_user_extend_session: Option<i64>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Block access to the parent target when using a linked target [true/false]. Empty keeps the existing value on update
@@ -23966,10 +24256,11 @@ pub struct DynamicSecretUpdateRdp {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for fixed-user-only=true)
@@ -23981,7 +24272,9 @@ pub struct DynamicSecretUpdateRdp {
     /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -23995,7 +24288,7 @@ pub struct DynamicSecretUpdateRdp {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -24093,7 +24386,8 @@ pub struct DynamicSecretUpdateRedis {
     /// By default the user will have permissions to read all keys '["~*", "+@read"]'
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub acl_rules: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -24105,16 +24399,19 @@ pub struct DynamicSecretUpdateRedis {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Redis Host
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -24128,7 +24425,7 @@ pub struct DynamicSecretUpdateRedis {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Redis Password
@@ -24186,7 +24483,8 @@ pub struct DynamicSecretUpdateRedis {
 /// dynamicSecretUpdateRedshift is a command that updates redshift dynamic secret
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateRedshift {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Redshift Creation statements
@@ -24201,13 +24499,16 @@ pub struct DynamicSecretUpdateRedshift {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -24221,7 +24522,7 @@ pub struct DynamicSecretUpdateRedshift {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -24297,7 +24598,8 @@ pub struct DynamicSecretUpdateSnowflake {
     /// Database Username
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub account_username: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The authentication mode for the temporary user [password/key]
@@ -24315,13 +24617,16 @@ pub struct DynamicSecretUpdateSnowflake {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -24337,7 +24642,7 @@ pub struct DynamicSecretUpdateSnowflake {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -24400,7 +24705,8 @@ pub struct DynamicSecretUpdateVenafi {
     /// Allowed domains
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allowed_domains: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Auto generated folder
@@ -24415,13 +24721,16 @@ pub struct DynamicSecretUpdateVenafi {
     /// Automatic admin credentials rotation
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_admin_rotation: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -24435,7 +24744,7 @@ pub struct DynamicSecretUpdateVenafi {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -24788,7 +25097,7 @@ pub struct EventForwarderCreateEmail {
     /// A comma seperated list of email addresses to send event to
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub email_to: Option<String>,
-    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
+    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub event_types: Option<Vec<String>>,
     /// Rate of periodic runner repetition in hours
@@ -24852,7 +25161,7 @@ pub struct EventForwarderCreateServiceNow {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
+    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub event_types: Option<Vec<String>>,
     /// Rate of periodic runner repetition in hours
@@ -24898,7 +25207,7 @@ pub struct EventForwarderCreateSlack {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
+    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub event_types: Option<Vec<String>>,
     /// Rate of periodic runner repetition in hours
@@ -24940,7 +25249,7 @@ pub struct EventForwarderCreateTeams {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
+    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub event_types: Option<Vec<String>>,
     /// Rate of periodic runner repetition in hours
@@ -25001,7 +25310,7 @@ pub struct EventForwarderCreateWebhook {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
+    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub event_types: Option<Vec<String>>,
     /// Rate of periodic runner repetition in hours
@@ -25112,7 +25421,7 @@ pub struct EventForwarderUpdateEmail {
     /// Enable/Disable Event Forwarder [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable: Option<String>,
-    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
+    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub event_types: Option<Vec<String>>,
     /// Event sources
@@ -25181,7 +25490,7 @@ pub struct EventForwarderUpdateServiceNow {
     /// Enable/Disable Event Forwarder [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable: Option<String>,
-    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
+    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub event_types: Option<Vec<String>>,
     /// Event sources
@@ -25232,7 +25541,7 @@ pub struct EventForwarderUpdateSlack {
     /// Enable/Disable Event Forwarder [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable: Option<String>,
-    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
+    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub event_types: Option<Vec<String>>,
     /// Event sources
@@ -25279,7 +25588,7 @@ pub struct EventForwarderUpdateTeams {
     /// Enable/Disable Event Forwarder [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable: Option<String>,
-    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
+    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub event_types: Option<Vec<String>>,
     /// Event sources
@@ -25335,7 +25644,7 @@ pub struct EventForwarderUpdateWebhook {
     /// Enable/Disable Event Forwarder [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable: Option<String>,
-    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
+    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub event_types: Option<Vec<String>>,
     /// Event sources
@@ -25643,7 +25952,7 @@ pub struct GatewayCreateAllowedAccess {
     /// Permissions
     ///
     /// Comma-seperated list of permissions for this allowed access.
-    /// Available permissions: [defaults,classic_keys,automatic_migration,ldap_auth,kerberos_auth,dynamic_secret,k8s_auth,log_forwarding,zero_knowledge_encryption,rotated_secret,caching,event_forwarding,admin,kmip,general,sra_config,hsm,acme,scep,sdr,rotate_secret_value]
+    /// Available permissions: [defaults,targets,classic_keys,automatic_migration,ldap_auth,kerberos_auth,dynamic_secret,k8s_auth,log_forwarding,zero_knowledge_encryption,rotated_secret,caching,event_forwarding,admin,kmip,general,sra_config,hsm,acme,scep,sdr,rotate_secret_value]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub permissions: Option<String>,
     /// Sub claims
@@ -25959,7 +26268,7 @@ pub struct GatewayCreateMigration {
     pub skip_dry_run: Option<String>,
     /// Target location in Akeyless for imported secrets
     pub target_location: String,
-    /// Name of an existing target whose credentials the migration uses instead of typed-in credentials (relevant only for AWS, Azure Key Vault, GCP, HashiCorp Vault and K8s migrations)
+    /// Name of existing target to use to create the migration
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub target_name: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
@@ -25982,7 +26291,8 @@ pub struct GatewayCreateMigration {
 /// gatewayCreateProducerArtifactory is a command that creates artifactory producer [Deprecated: Use dynamic-secret-create-artifactory command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerArtifactory {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Artifactory Admin Name
@@ -26004,13 +26314,16 @@ pub struct GatewayCreateProducerArtifactory {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -26021,7 +26334,7 @@ pub struct GatewayCreateProducerArtifactory {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -26060,7 +26373,8 @@ pub struct GatewayCreateProducerArtifactoryOutput {
 pub struct GatewayCreateProducerAws {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub access_mode: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Access Key ID
@@ -26093,13 +26407,16 @@ pub struct GatewayCreateProducerAws {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -26110,7 +26427,7 @@ pub struct GatewayCreateProducerAws {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -26200,7 +26517,8 @@ pub struct GatewayCreateProducerAzure {
     /// Azure App Object Id
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub app_obj_id: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Azure AD administrative unit (relevant only when azure-user-portal-access=true)
@@ -26221,10 +26539,11 @@ pub struct GatewayCreateProducerAzure {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// FixedUserClaimKeyname
@@ -26233,7 +26552,9 @@ pub struct GatewayCreateProducerAzure {
     /// Fixed user
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fixed_user_only: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -26244,7 +26565,7 @@ pub struct GatewayCreateProducerAzure {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -26325,7 +26646,8 @@ pub struct GatewayCreateProducerAzureOutput {
 /// gatewayCreateProducerCassandra is a command that creates a Cassandra producer [Deprecated: Use dynamic-secret-create-cassandra command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerCassandra {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Cassandra creation statements
@@ -26349,13 +26671,16 @@ pub struct GatewayCreateProducerCassandra {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -26366,7 +26691,7 @@ pub struct GatewayCreateProducerCassandra {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -26423,7 +26748,8 @@ pub struct GatewayCreateProducerCassandraOutput {
 /// gatewayCreateProducerChef is a command that creates chef producer [Deprecated: Use dynamic-secret-create-chef command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerChef {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Organizations
@@ -26444,13 +26770,16 @@ pub struct GatewayCreateProducerChef {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -26461,7 +26790,7 @@ pub struct GatewayCreateProducerChef {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -26518,7 +26847,8 @@ pub struct GatewayCreateProducerCustom {
     /// Define rotation interval in days
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub admin_rotation_interval_days: Option<i64>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// URL of an endpoint that implements /sync/create method, for example
@@ -26530,13 +26860,16 @@ pub struct GatewayCreateProducerCustom {
     /// Should admin credentials be rotated
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_admin_rotation: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -26547,7 +26880,7 @@ pub struct GatewayCreateProducerCustom {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Secret payload to be sent with each create/revoke webhook request
@@ -26594,7 +26927,8 @@ pub struct GatewayCreateProducerCustomOutput {
 /// gatewayCreateProducerDockerhub is a command that creates a DOCKERHUB producer [Deprecated: Use dynamic-secret-create-dockerhub command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerDockerhub {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -26610,13 +26944,16 @@ pub struct GatewayCreateProducerDockerhub {
     /// DockerhubUsername is the name of the user in dockerhub
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dockerhub_username: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -26627,7 +26964,7 @@ pub struct GatewayCreateProducerDockerhub {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -26664,7 +27001,8 @@ pub struct GatewayCreateProducerDockerhubOutput {
 /// gatewayCreateProducerEks is a command that creates eks producer [Deprecated: Use dynamic-secret-create-eks command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerEks {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -26691,13 +27029,16 @@ pub struct GatewayCreateProducerEks {
     /// Secret Access Key
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub eks_secret_access_key: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -26708,7 +27049,7 @@ pub struct GatewayCreateProducerEks {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -26772,7 +27113,8 @@ pub struct GatewayCreateProducerEksOutput {
 pub struct GatewayCreateProducerGcp {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub access_type: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -26781,10 +27123,11 @@ pub struct GatewayCreateProducerGcp {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// For externally provided users, denotes the key-name of IdP claim to extract the username from (Relevant only when --access-type=external)
@@ -26807,7 +27150,9 @@ pub struct GatewayCreateProducerGcp {
     /// Access token scopes list, e.g. scope1,scope2 (Relevant only when --access-type=sa; required when --gcp-cred-type=token)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gcp_token_scopes: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -26818,7 +27163,7 @@ pub struct GatewayCreateProducerGcp {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -26879,16 +27224,18 @@ pub struct GatewayCreateProducerGcpOutput {
 /// gatewayCreateProducerGithub is a command that creates github producer [Deprecated: Use dynamic-secret-create-github command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerGithub {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Github app id
@@ -26900,7 +27247,9 @@ pub struct GatewayCreateProducerGithub {
     /// Base URL
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub github_base_url: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// GitHub application installation id
@@ -26920,7 +27269,7 @@ pub struct GatewayCreateProducerGithub {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// If set, dry-run will be skipped [true/false]
@@ -26960,16 +27309,18 @@ pub struct GatewayCreateProducerGithubOutput {
 /// gatewayCreateProducerGke is a command that creates gke producer [Deprecated: Use dynamic-secret-create-gke command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerGke {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// GKE Service Account key file path
@@ -26987,7 +27338,9 @@ pub struct GatewayCreateProducerGke {
     /// GKE service account email
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gke_service_account_email: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -26998,7 +27351,7 @@ pub struct GatewayCreateProducerGke {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -27066,7 +27419,8 @@ pub struct GatewayCreateProducerGoogleWorkspaceOutput {
 /// gatewayCreateProducerHanaDb is a command that creates hanadb producer [Deprecated: Use dynamic-secret-create-hanadb command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerHanaDb {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -27075,10 +27429,11 @@ pub struct GatewayCreateProducerHanaDb {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// HanaDb Name
@@ -27102,7 +27457,9 @@ pub struct GatewayCreateProducerHanaDb {
     /// HanaDb Username
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hanadb_username: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -27113,7 +27470,7 @@ pub struct GatewayCreateProducerHanaDb {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -27188,7 +27545,8 @@ pub struct GatewayCreateProducerHanaDbOutput {
 pub struct GatewayCreateProducerLdap {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub provider_type: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Bind DN
@@ -27203,10 +27561,11 @@ pub struct GatewayCreateProducerLdap {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Externally provided username [true/false]
@@ -27221,7 +27580,9 @@ pub struct GatewayCreateProducerLdap {
     /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -27238,7 +27599,7 @@ pub struct GatewayCreateProducerLdap {
     pub ldap_url: Option<String>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -27325,7 +27686,8 @@ pub struct GatewayCreateProducerLdapOutput {
 /// gatewayCreateProducerMSSQL is a command that creates mssql producer [Deprecated: Use dynamic-secret-create-mssql command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerMssql {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -27334,13 +27696,16 @@ pub struct GatewayCreateProducerMssql {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -27376,7 +27741,7 @@ pub struct GatewayCreateProducerMssql {
     pub mssql_username: Option<String>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -27451,7 +27816,8 @@ pub struct GatewayCreateProducerMssqlOutput {
 /// gatewayCreateProducerMongo is a command that creates either mongodb  producer or mongodb atlas producer [Deprecated: Use dynamic-secret-create-mongodb command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerMongo {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -27460,13 +27826,16 @@ pub struct GatewayCreateProducerMongo {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -27516,7 +27885,7 @@ pub struct GatewayCreateProducerMongo {
     pub mongodb_username: Option<String>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -27588,7 +27957,8 @@ pub struct GatewayCreateProducerMongoOutput {
 /// gatewayCreateProducerMySQL is a command that creates mysql producer [Deprecated: Use dynamic-secret-create-mysql command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerMySql {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -27603,13 +27973,16 @@ pub struct GatewayCreateProducerMySql {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -27641,7 +28014,7 @@ pub struct GatewayCreateProducerMySql {
     pub mysql_username: Option<String>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -27719,7 +28092,8 @@ pub struct GatewayCreateProducerMySqlOutput {
 /// gatewayCreateProducerNativeK8S is a command that creates k8s producer [Deprecated: Use dynamic-secret-create-k8s command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerNativeK8s {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -27728,13 +28102,16 @@ pub struct GatewayCreateProducerNativeK8s {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -27781,7 +28158,7 @@ pub struct GatewayCreateProducerNativeK8s {
     pub k8s_service_account_type: Option<String>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -27855,7 +28232,8 @@ pub struct GatewayCreateProducerNativeK8sOutput {
 /// gatewayCreateProducerOracleDb is a command that creates oracle db producer [Deprecated: Use dynamic-secret-create-oracledb command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerOracleDb {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -27870,13 +28248,16 @@ pub struct GatewayCreateProducerOracleDb {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -27908,7 +28289,7 @@ pub struct GatewayCreateProducerOracleDb {
     /// Oracle Username
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub oracle_username: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -27974,19 +28355,23 @@ pub struct GatewayCreateProducerOracleDbOutput {
 /// gatewayCreateProducerPing is a command that creates ping producer [Deprecated: Use dynamic-secret-create-ping command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerPing {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -27997,7 +28382,7 @@ pub struct GatewayCreateProducerPing {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Ping Federate administrative port
@@ -28082,7 +28467,8 @@ pub struct GatewayCreateProducerPingOutput {
 /// gatewayCreateProducerPostgreSQL is a command that creates postgresql producer [Deprecated: Use dynamic-secret-create-postgresql command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerPostgreSql {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// PostgreSQL Creation statements
@@ -28094,13 +28480,16 @@ pub struct GatewayCreateProducerPostgreSql {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -28111,7 +28500,7 @@ pub struct GatewayCreateProducerPostgreSql {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -28207,19 +28596,23 @@ pub struct GatewayCreateProducerPostgreSqlOutput {
 /// gatewayCreateProducerRabbitMQ is a command that creates rabbitmq producer [Deprecated: Use dynamic-secret-create-rabbitmq command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerRabbitMq {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -28230,7 +28623,7 @@ pub struct GatewayCreateProducerRabbitMq {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -28326,7 +28719,8 @@ pub struct GatewayCreateProducerRdp {
     /// AllowUserExtendSession
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allow_user_extend_session: Option<i64>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Block access to the parent target when using a linked target [true/false]. Empty keeps the existing value on update
@@ -28338,10 +28732,11 @@ pub struct GatewayCreateProducerRdp {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for fixed-user-only=true)
@@ -28353,7 +28748,9 @@ pub struct GatewayCreateProducerRdp {
     /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -28364,7 +28761,7 @@ pub struct GatewayCreateProducerRdp {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -28470,7 +28867,8 @@ pub struct GatewayCreateProducerRedis {
     /// By default the user will have permissions to read all keys '["~*", "+@read"]'
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub acl_rules: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -28479,16 +28877,19 @@ pub struct GatewayCreateProducerRedis {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Redis Host
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -28499,7 +28900,7 @@ pub struct GatewayCreateProducerRedis {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Redis Password
@@ -28565,7 +28966,8 @@ pub struct GatewayCreateProducerRedisOutput {
 /// gatewayCreateProducerRedshift is a command that creates redshift producer [Deprecated: Use dynamic-secret-create-redshift command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayCreateProducerRedshift {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Redshift Creation statements
@@ -28577,13 +28979,16 @@ pub struct GatewayCreateProducerRedshift {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -28594,7 +28999,7 @@ pub struct GatewayCreateProducerRedshift {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -28678,7 +29083,8 @@ pub struct GatewayCreateProducerSnowflake {
     /// Database Username
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub account_username: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The authentication mode for the temporary user [password/key]
@@ -28693,13 +29099,16 @@ pub struct GatewayCreateProducerSnowflake {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -28712,7 +29121,7 @@ pub struct GatewayCreateProducerSnowflake {
     pub key_algo: Option<String>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -28783,7 +29192,8 @@ pub struct GatewayCreateProducerVenafi {
     /// Allowed domains
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allowed_domains: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Auto generated folder
@@ -28795,13 +29205,16 @@ pub struct GatewayCreateProducerVenafi {
     /// Automatic admin credentials rotation
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_admin_rotation: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -28812,7 +29225,7 @@ pub struct GatewayCreateProducerVenafi {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -28950,16 +29363,20 @@ pub struct GatewayDeleteMigration {
 /// gatewayDeleteProducer is a command that deletes producer [Deprecated: Use dynamic-secret-delete command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayDeleteProducer {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Set output format to JSON
@@ -28967,7 +29384,7 @@ pub struct GatewayDeleteProducer {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// If set, dry-run will be skipped [true/false]
@@ -29167,16 +29584,20 @@ pub struct GatewayGetMigration {
 /// gatewayGetProducer is a command that returns producer [Deprecated: Use dynamic-secret-get command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayGetProducer {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Set output format to JSON
@@ -29184,7 +29605,7 @@ pub struct GatewayGetProducer {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// If set, dry-run will be skipped [true/false]
@@ -29215,16 +29636,20 @@ pub struct GatewayGetRemoteAccess {
 /// gatewayGetTmpUsers is a command that returns gateway configuration [Deprecated: Use dynamic-secret-tmp-creds-get command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayGetTmpUsers {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Set output format to JSON
@@ -29232,7 +29657,7 @@ pub struct GatewayGetTmpUsers {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// If set, dry-run will be skipped [true/false]
@@ -29447,19 +29872,23 @@ pub struct GatewayPartialUpdateK8sAuthConfigOutput {
 /// gatewayRevokeTmpUsers is a command that revoke producer tmp user [Deprecated: Use dynamic-secret-tmp-creds-delete command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayRevokeTmpUsers {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Host
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Set output format to JSON
@@ -29467,7 +29896,7 @@ pub struct GatewayRevokeTmpUsers {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Revoke All Temp Creds
@@ -29493,16 +29922,20 @@ pub struct GatewayRevokeTmpUsers {
 /// gatewayStartProducer is a command that starts producer [Deprecated: Use set-item-state command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayStartProducer {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Set output format to JSON
@@ -29510,7 +29943,7 @@ pub struct GatewayStartProducer {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// If set, dry-run will be skipped [true/false]
@@ -29555,16 +29988,20 @@ pub struct GatewayStatusMigration {
 /// gatewayStopProducer is a command that stops producer [Deprecated: Use set-item-state command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayStopProducer {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Set output format to JSON
@@ -29572,7 +30009,7 @@ pub struct GatewayStopProducer {
     pub json: Option<bool>,
     /// Dynamic secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// If set, dry-run will be skipped [true/false]
@@ -29639,7 +30076,7 @@ pub struct GatewayUpdateAllowedAccess {
     /// Permissions
     ///
     /// Comma-seperated list of permissions for this allowed access.
-    /// Available permissions: [defaults,classic_keys,automatic_migration,ldap_auth,kerberos_auth,dynamic_secret,k8s_auth,log_forwarding,zero_knowledge_encryption,rotated_secret,caching,event_forwarding,admin,kmip,general,sra_config,hsm,acme,scep,sdr,rotate_secret_value]
+    /// Available permissions: [defaults,targets,classic_keys,automatic_migration,ldap_auth,kerberos_auth,dynamic_secret,k8s_auth,log_forwarding,zero_knowledge_encryption,rotated_secret,caching,event_forwarding,admin,kmip,general,sra_config,hsm,acme,scep,sdr,rotate_secret_value]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub permissions: Option<String>,
     /// Sub claims
@@ -30546,7 +30983,7 @@ pub struct GatewayUpdateMigration {
     pub skip_dry_run: Option<String>,
     /// Target location in Akeyless for imported secrets
     pub target_location: String,
-    /// Name of an existing target whose credentials the migration uses instead of typed-in credentials (relevant only for AWS, Azure Key Vault, GCP, HashiCorp Vault and K8s migrations)
+    /// Name of existing target to use to create the migration
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub target_name: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
@@ -30574,7 +31011,8 @@ pub struct GatewayUpdateOutput {
 /// gatewayUpdateProducerArtifactory is a command that updates artifactory producer [Deprecated: Use dynamic-secret-update-artifactory command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerArtifactory {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Artifactory Admin Name
@@ -30596,13 +31034,16 @@ pub struct GatewayUpdateProducerArtifactory {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -30616,7 +31057,7 @@ pub struct GatewayUpdateProducerArtifactory {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -30655,7 +31096,8 @@ pub struct GatewayUpdateProducerArtifactoryOutput {
 pub struct GatewayUpdateProducerAws {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub access_mode: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Access Key ID
@@ -30688,13 +31130,16 @@ pub struct GatewayUpdateProducerAws {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -30708,7 +31153,7 @@ pub struct GatewayUpdateProducerAws {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -30798,7 +31243,8 @@ pub struct GatewayUpdateProducerAzure {
     /// Azure App Object Id
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub app_obj_id: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Azure AD administrative unit (relevant only when azure-user-portal-access=true)
@@ -30819,10 +31265,11 @@ pub struct GatewayUpdateProducerAzure {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// FixedUserClaimKeyname
@@ -30831,7 +31278,9 @@ pub struct GatewayUpdateProducerAzure {
     /// Fixed user
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fixed_user_only: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -30845,7 +31294,7 @@ pub struct GatewayUpdateProducerAzure {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -30926,7 +31375,8 @@ pub struct GatewayUpdateProducerAzureOutput {
 /// gatewayUpdateProducerCassandra is a command that updates a Cassandra producer [Deprecated: Use dynamic-secret-update-cassandra command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerCassandra {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Cassandra creation statements
@@ -30950,13 +31400,16 @@ pub struct GatewayUpdateProducerCassandra {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -30970,7 +31423,7 @@ pub struct GatewayUpdateProducerCassandra {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -31027,7 +31480,8 @@ pub struct GatewayUpdateProducerCassandraOutput {
 /// gatewayUpdateProducerChef is a command that updates chef producer [Deprecated: Use dynamic-secret-update-chef command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerChef {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Organizations
@@ -31048,13 +31502,16 @@ pub struct GatewayUpdateProducerChef {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -31068,7 +31525,7 @@ pub struct GatewayUpdateProducerChef {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -31125,7 +31582,8 @@ pub struct GatewayUpdateProducerCustom {
     /// Define rotation interval in days
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub admin_rotation_interval_days: Option<i64>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// URL of an endpoint that implements /sync/create method, for example
@@ -31137,13 +31595,16 @@ pub struct GatewayUpdateProducerCustom {
     /// Should admin credentials be rotated
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_admin_rotation: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -31157,7 +31618,7 @@ pub struct GatewayUpdateProducerCustom {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Secret payload to be sent with each create/revoke webhook request
@@ -31204,7 +31665,8 @@ pub struct GatewayUpdateProducerCustomOutput {
 /// gatewayUpdateProducerDockerhub is a command that updates a DOCKERHUB producer [Deprecated: Use dynamic-secret-update-dockerhub command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerDockerhub {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -31220,13 +31682,16 @@ pub struct GatewayUpdateProducerDockerhub {
     /// DockerhubUsername is the name of the user in dockerhub
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dockerhub_username: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -31240,7 +31705,7 @@ pub struct GatewayUpdateProducerDockerhub {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -31277,7 +31742,8 @@ pub struct GatewayUpdateProducerDockerhubOutput {
 /// gatewayUpdateProducerEks is a command that updates eks producer [Deprecated: Use dynamic-secret-update-eks command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerEks {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
@@ -31304,13 +31770,16 @@ pub struct GatewayUpdateProducerEks {
     /// Secret Access Key
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub eks_secret_access_key: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -31324,7 +31793,7 @@ pub struct GatewayUpdateProducerEks {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -31388,7 +31857,8 @@ pub struct GatewayUpdateProducerEksOutput {
 pub struct GatewayUpdateProducerGcp {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub access_type: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -31397,10 +31867,11 @@ pub struct GatewayUpdateProducerGcp {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// For externally provided users, denotes the key-name of IdP claim to extract the username from (Relevant only when --access-type=external)
@@ -31423,7 +31894,9 @@ pub struct GatewayUpdateProducerGcp {
     /// Access token scopes list, e.g. scope1,scope2 (Relevant only when --access-type=sa; required when --gcp-cred-type=token)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gcp_token_scopes: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -31437,7 +31910,7 @@ pub struct GatewayUpdateProducerGcp {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -31498,16 +31971,18 @@ pub struct GatewayUpdateProducerGcpOutput {
 /// gatewayUpdateProducerGithub is a command that updates github producer [Deprecated: Use dynamic-secret-update-github command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerGithub {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Github app id
@@ -31519,7 +31994,9 @@ pub struct GatewayUpdateProducerGithub {
     /// Base URL
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub github_base_url: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// GitHub application installation id
@@ -31542,7 +32019,7 @@ pub struct GatewayUpdateProducerGithub {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// If set, dry-run will be skipped [true/false]
@@ -31582,16 +32059,18 @@ pub struct GatewayUpdateProducerGithubOutput {
 /// gatewayUpdateProducerGke is a command that updates gke producer [Deprecated: Use dynamic-secret-update-gke command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerGke {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// GKE Service Account key file path
@@ -31609,7 +32088,9 @@ pub struct GatewayUpdateProducerGke {
     /// GKE service account email
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gke_service_account_email: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -31623,7 +32104,7 @@ pub struct GatewayUpdateProducerGke {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -31685,7 +32166,8 @@ pub struct GatewayUpdateProducerGkeOutput {
 /// gatewayUpdateProducerHanaDb is a command that updates hanadb producer [Deprecated: Use dynamic-secret-update-hanadb command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerHanaDb {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -31694,10 +32176,11 @@ pub struct GatewayUpdateProducerHanaDb {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// HanaDb Name
@@ -31721,7 +32204,9 @@ pub struct GatewayUpdateProducerHanaDb {
     /// HanaDb Username
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hanadb_username: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -31735,7 +32220,7 @@ pub struct GatewayUpdateProducerHanaDb {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -31810,7 +32295,8 @@ pub struct GatewayUpdateProducerHanaDbOutput {
 pub struct GatewayUpdateProducerLdap {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub provider_type: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Bind DN
@@ -31825,10 +32311,11 @@ pub struct GatewayUpdateProducerLdap {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Externally provided username [true/false]
@@ -31843,7 +32330,9 @@ pub struct GatewayUpdateProducerLdap {
     /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -31863,7 +32352,7 @@ pub struct GatewayUpdateProducerLdap {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -31950,7 +32439,8 @@ pub struct GatewayUpdateProducerLdapOutput {
 /// gatewayUpdateProducerMSSQL is a command that updates mssql producer [Deprecated: Use dynamic-secret-update-mssql command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerMssql {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -31959,13 +32449,16 @@ pub struct GatewayUpdateProducerMssql {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -32004,7 +32497,7 @@ pub struct GatewayUpdateProducerMssql {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -32079,7 +32572,8 @@ pub struct GatewayUpdateProducerMssqlOutput {
 /// gatewayUpdateProducerMongo is a command that updates either mongodb  producer or mongodb atlas producer [Deprecated: Use dynamic-secret-update-mongodb command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerMongo {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -32088,13 +32582,16 @@ pub struct GatewayUpdateProducerMongo {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -32147,7 +32644,7 @@ pub struct GatewayUpdateProducerMongo {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -32219,7 +32716,8 @@ pub struct GatewayUpdateProducerMongoOutput {
 /// gatewayUpdateProducerMySQL is a command that updates mysql producer [Deprecated: Use dynamic-secret-update-mysql command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerMySql {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -32234,13 +32732,16 @@ pub struct GatewayUpdateProducerMySql {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -32275,7 +32776,7 @@ pub struct GatewayUpdateProducerMySql {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -32353,7 +32854,8 @@ pub struct GatewayUpdateProducerMySqlOutput {
 /// gatewayUpdateProducerNativeK8S is a command that updates k8s producer [Deprecated: Use dynamic-secret-update-k8s command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerNativeK8s {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -32362,13 +32864,16 @@ pub struct GatewayUpdateProducerNativeK8s {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -32418,7 +32923,7 @@ pub struct GatewayUpdateProducerNativeK8s {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -32492,7 +32997,8 @@ pub struct GatewayUpdateProducerNativeK8sOutput {
 /// gatewayUpdateProducerOracleDb is a command that updates oracle db producer [Deprecated: Use dynamic-secret-update-oracledb command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerOracleDb {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -32507,13 +33013,16 @@ pub struct GatewayUpdateProducerOracleDb {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -32548,7 +33057,7 @@ pub struct GatewayUpdateProducerOracleDb {
     /// Oracle Username
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub oracle_username: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -32614,19 +33123,23 @@ pub struct GatewayUpdateProducerOracleDbOutput {
 /// gatewayUpdateProducerPing is a command that updates Ping producer [Deprecated: Use dynamic-secret-update-ping command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerPing {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -32640,7 +33153,7 @@ pub struct GatewayUpdateProducerPing {
     /// Dynamic secret New name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Ping Federate administrative port
@@ -32725,7 +33238,8 @@ pub struct GatewayUpdateProducerPingOutput {
 /// gatewayUpdateProducerPostgreSQL is a command that updates postgresql producer [Deprecated: Use dynamic-secret-update-postgresql command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerPostgreSql {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// PostgreSQL Creation statements
@@ -32737,13 +33251,16 @@ pub struct GatewayUpdateProducerPostgreSql {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -32757,7 +33274,7 @@ pub struct GatewayUpdateProducerPostgreSql {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -32853,19 +33370,23 @@ pub struct GatewayUpdateProducerPostgreSqlOutput {
 /// gatewayUpdateProducerRabbitMQ is a command that updates rabbitmq producer [Deprecated: Use dynamic-secret-update-rabbitmq command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerRabbitMq {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -32879,7 +33400,7 @@ pub struct GatewayUpdateProducerRabbitMq {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -32975,7 +33496,8 @@ pub struct GatewayUpdateProducerRdp {
     /// AllowUserExtendSession
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allow_user_extend_session: Option<i64>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Block access to the parent target when using a linked target [true/false]. Empty keeps the existing value on update
@@ -32987,10 +33509,11 @@ pub struct GatewayUpdateProducerRdp {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for fixed-user-only=true)
@@ -33002,7 +33525,9 @@ pub struct GatewayUpdateProducerRdp {
     /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -33016,7 +33541,7 @@ pub struct GatewayUpdateProducerRdp {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -33122,7 +33647,8 @@ pub struct GatewayUpdateProducerRedis {
     /// By default the user will have permissions to read all keys '["~*", "+@read"]'
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub acl_rules: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Customize how temporary usernames are generated using go template
@@ -33131,16 +33657,19 @@ pub struct GatewayUpdateProducerRedis {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Redis Host
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -33154,7 +33683,7 @@ pub struct GatewayUpdateProducerRedis {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Redis Password
@@ -33220,7 +33749,8 @@ pub struct GatewayUpdateProducerRedisOutput {
 /// gatewayUpdateProducerRedshift is a command that updates redshift producer [Deprecated: Use dynamic-secret-update-redshift command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerRedshift {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Redshift Creation statements
@@ -33232,13 +33762,16 @@ pub struct GatewayUpdateProducerRedshift {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -33252,7 +33785,7 @@ pub struct GatewayUpdateProducerRedshift {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -33336,7 +33869,8 @@ pub struct GatewayUpdateProducerSnowflake {
     /// Database Username
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub account_username: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The authentication mode for the temporary user [password/key]
@@ -33351,13 +33885,16 @@ pub struct GatewayUpdateProducerSnowflake {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -33373,7 +33910,7 @@ pub struct GatewayUpdateProducerSnowflake {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -33444,7 +33981,8 @@ pub struct GatewayUpdateProducerVenafi {
     /// Allowed domains
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allowed_domains: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Auto generated folder
@@ -33456,13 +33994,16 @@ pub struct GatewayUpdateProducerVenafi {
     /// Automatic admin credentials rotation
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_admin_rotation: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -33476,7 +34017,7 @@ pub struct GatewayUpdateProducerVenafi {
     /// Dynamic secret name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
@@ -33546,14 +34087,14 @@ pub struct GatewayUpdateProducerVenafiOutput {
 /// gatewayUpdateRemoteAccess is a command that update remote access config
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateRemoteAccess {
-    /// Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts [true/false]
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts [true/false]
+    #[serde(skip)]
     pub allow_agent_forwarding: Option<String>,
-    /// Allow SSH port forwarding through the bastion [true/false]
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Allow SSH port forwarding through the bastion [true/false]
+    #[serde(skip)]
     pub allow_port_forwarding: Option<String>,
-    /// Access ID allowed to open Remote Access sessions. Repeat the flag to list several. When the list is not empty, only the listed access IDs can connect. Pass an empty value to clear the list
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Access ID allowed to open Remote Access sessions. Repeat the flag to list several. When the list is not empty, only the listed access IDs can connect. Pass an empty value to clear the list
+    #[serde(skip)]
     pub allowed_access_ids: Option<Vec<String>>,
     /// Specify a valid SSH-URL to tunnel to SSH session
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -33561,14 +34102,14 @@ pub struct GatewayUpdateRemoteAccess {
     /// List of valid URLs to redirect from the Portal back to the remote access server (in a comma-delimited list)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allowed_urls: Option<String>,
-    /// Access ID refused Remote Access sessions, even when allowed. Repeat the flag to list several. Pass an empty value to clear the list
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Access ID refused Remote Access sessions, even when allowed. Repeat the flag to list several. Pass an empty value to clear the list
+    #[serde(skip)]
     pub blocked_access_ids: Option<Vec<String>>,
-    /// Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts [true/false]
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts [true/false]
+    #[serde(skip)]
     pub capture_keystrokes: Option<String>,
-    /// Include the target's terminal output in SSH session logs. When set to false, only executed commands are recorded [true/false]
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Include the target's terminal output in SSH session logs. When set to false, only executed commands are recorded [true/false]
+    #[serde(skip)]
     pub capture_output: Option<String>,
     /// Default session TTL in minutes
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -33588,11 +34129,11 @@ pub struct GatewayUpdateRemoteAccess {
     /// Signs SSH certificates using legacy ssh-rsa-cert-01@openssh.com signing algorithm [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub legacy_ssh_algorithm: Option<String>,
-    /// An additional RE2 regular expression for redacting values from SSH session logs. Repeat the flag to add more patterns, or pass an empty value to remove all custom patterns
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. An additional RE2 regular expression for redacting values from SSH session logs. Repeat the flag to add more patterns, or pass an empty value to remove all custom patterns
+    #[serde(skip)]
     pub mask_patterns: Option<Vec<String>>,
-    /// Redact values that match known secret formats in SSH session logs, replacing them with [masked] [true/false]
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Redact values that match known secret formats in SSH session logs, replacing them with [masked] [true/false]
+    #[serde(skip)]
     pub mask_secrets: Option<String>,
     /// Specify the usernameSubClaim that exists inside the IDP JWT, e.g. email
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -33711,18 +34252,22 @@ pub struct GatewayUpdateRemoteAccessRdpRecordingsOutput {
 /// gatewayUpdateTmpUsers is a command that returns gateway configuration [Deprecated: Use dynamic-secret-tmp-creds-update command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewayUpdateTmpUsers {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Mirrors commands.AgenticRulesParams.AraEnabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled
+    /// shipped first and stays as an undocumented alias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Host
     pub host: String,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
+    /// cannot embed it (different package, different struct layout).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Set output format to JSON
@@ -33732,7 +34277,7 @@ pub struct GatewayUpdateTmpUsers {
     pub name: String,
     /// New TTL in Minutes
     pub new_ttl_min: i64,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// If set, dry-run will be skipped [true/false]
@@ -35342,12 +35887,12 @@ pub struct ListItems {
     /// Filter by item name/username/website or part of it
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub advanced_filter: Option<String>,
-    /// Filter by items that are AI connectors. Folders under the path are still
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Filter by items that are AI connectors. Folders under the path are still
     /// listed. An older gateway or SaaS ignores it and returns the unfiltered
     /// list, which --minimal-view cannot reveal because it omits the marker.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip)]
     pub ai_connector_only: Option<bool>,
-    /// Filter by AI connectors that an ARA rule lets the caller use
+    /// Filter by items with ARA functionality enabled
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_only: Option<bool>,
     /// Retrieve all items using pagination, when disabled retrieving only first 1000 items
@@ -35377,10 +35922,6 @@ pub struct ListItems {
     /// Filter by items with SRA functionality enabled
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sra_only: Option<bool>,
-    /// The item sub types to filter by: generic, password, file, a dynamic
-    /// secret type (e.g. aws, mysql) or a rotated secret target type. Items
-    /// match when any value matches. A rotated secret on a linked target
-    /// matches linked, not its parent target type.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sub_types: Option<Vec<String>>,
     /// Filter by item tag
@@ -35490,7 +36031,7 @@ pub struct ListTargets {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
     /// The target types list . In case it is empty, all
-    /// types of targets will be returned. options: [hanadb cassandra aws alicloud ssh gke eks mysql mongodb snowflake mssql redshift artifactory azure rabbitmq k8s venafi gcp oracle dockerhub cloudflare ldap github chef web salesforce postgres lets-encrypt google-trust digicert acme]
+    /// types of targets will be returned. options: [hanadb cassandra aws alicloud ssh gke eks mysql mongodb snowflake mssql redshift artifactory azure rabbitmq k8s venafi gcp oracle dockerhub cloudflare ldap github chef web salesforce postgres]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<Vec<String>>,
     /// The universal identity token, Required only for universal_identity authentication
@@ -35983,7 +36524,13 @@ pub struct RotateSecret {
 /// rotatedSecretCreateAerospike is a command that creates a rotated secret item.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreateAerospike {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -35991,8 +36538,8 @@ pub struct RotatedSecretCreateAerospike {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -36000,13 +36547,15 @@ pub struct RotatedSecretCreateAerospike {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -36028,7 +36577,7 @@ pub struct RotatedSecretCreateAerospike {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -36087,7 +36636,13 @@ pub struct RotatedSecretCreateAliCloud {
     /// AliCloud RAM user AccessKey ID to rotate (relevant only for rotator-type=access-key). On create with authentication-credentials=use-target-creds it may be empty, then Akeyless creates the AccessKey on the RAM user of the target and manages it
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub access_key_id: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -36095,8 +36650,8 @@ pub struct RotatedSecretCreateAliCloud {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -36104,10 +36659,12 @@ pub struct RotatedSecretCreateAliCloud {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Enable graceful rotation (keep both versions temporarily). When enabled, a new secret version is created while the previous version is kept for the grace period, so both versions exist for a limited time. [true/false]
@@ -36122,7 +36679,7 @@ pub struct RotatedSecretCreateAliCloud {
     /// When to create the new version relative to the rotation date [after/before]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub grace_rotation_timing: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -36144,7 +36701,7 @@ pub struct RotatedSecretCreateAliCloud {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -36197,7 +36754,13 @@ pub struct RotatedSecretCreateAws {
     /// API key to rotate (relevant only for rotator-type=api-key)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub api_key: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -36208,8 +36771,8 @@ pub struct RotatedSecretCreateAws {
     /// Aws Region
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub aws_region: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -36217,10 +36780,12 @@ pub struct RotatedSecretCreateAws {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Enable graceful rotation (keep both versions temporarily). When enabled, a new secret version is created while the previous version is kept for the grace period, so both versions exist for a limited time. [true/false]
@@ -36235,7 +36800,7 @@ pub struct RotatedSecretCreateAws {
     /// When to create the new version relative to the rotation date [after/before]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub grace_rotation_timing: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -36260,13 +36825,15 @@ pub struct RotatedSecretCreateAws {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -36334,7 +36901,13 @@ pub struct RotatedSecretCreateAzure {
     /// Id of the azure app that hold the serect to be rotated (relevant only for rotator-type=api-key)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub application_id: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -36342,8 +36915,8 @@ pub struct RotatedSecretCreateAzure {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -36351,10 +36924,12 @@ pub struct RotatedSecretCreateAzure {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// If set, explicitly provide the storage account details [true/false]
@@ -36372,7 +36947,7 @@ pub struct RotatedSecretCreateAzure {
     /// When to create the new version relative to the rotation date [after/before]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub grace_rotation_timing: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -36397,7 +36972,7 @@ pub struct RotatedSecretCreateAzure {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The password for the user principal name to rotate (relevant only for rotator-type=password)
@@ -36412,7 +36987,9 @@ pub struct RotatedSecretCreateAzure {
     /// The name of the storage account (only relevant when explicitly-set-sa=true)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub resource_name: Option<String>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -36480,7 +37057,13 @@ pub struct RotatedSecretCreateAzure {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreateCassandra {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -36488,8 +37071,8 @@ pub struct RotatedSecretCreateCassandra {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -36497,13 +37080,15 @@ pub struct RotatedSecretCreateCassandra {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -36525,7 +37110,7 @@ pub struct RotatedSecretCreateCassandra {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -36581,7 +37166,13 @@ pub struct RotatedSecretCreateCassandra {
 pub struct RotatedSecretCreateCustom {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub provider_type: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -36589,8 +37180,8 @@ pub struct RotatedSecretCreateCustom {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Secret payload to be sent with rotation request
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -36601,10 +37192,12 @@ pub struct RotatedSecretCreateCustom {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Enable password policy
@@ -36613,7 +37206,7 @@ pub struct RotatedSecretCreateCustom {
     /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -36638,13 +37231,15 @@ pub struct RotatedSecretCreateCustom {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -36731,7 +37326,13 @@ pub struct RotatedSecretCreateCustom {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreateDockerhub {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -36745,13 +37346,15 @@ pub struct RotatedSecretCreateDockerhub {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -36773,7 +37376,7 @@ pub struct RotatedSecretCreateDockerhub {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -36818,7 +37421,13 @@ pub struct RotatedSecretCreateDockerhub {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreateF5BigIp {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -36826,8 +37435,8 @@ pub struct RotatedSecretCreateF5BigIp {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -36835,13 +37444,15 @@ pub struct RotatedSecretCreateF5BigIp {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -36863,7 +37474,7 @@ pub struct RotatedSecretCreateF5BigIp {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -36916,7 +37527,13 @@ pub struct RotatedSecretCreateF5BigIp {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreateGcp {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -36924,8 +37541,8 @@ pub struct RotatedSecretCreateGcp {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -36933,10 +37550,12 @@ pub struct RotatedSecretCreateGcp {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Base64-encoded service account private key text
@@ -36960,7 +37579,7 @@ pub struct RotatedSecretCreateGcp {
     /// When to create the new version relative to the rotation date [after/before]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub grace_rotation_timing: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -36982,7 +37601,7 @@ pub struct RotatedSecretCreateGcp {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -37029,7 +37648,13 @@ pub struct RotatedSecretCreateGcp {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreateHanadb {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -37037,8 +37662,8 @@ pub struct RotatedSecretCreateHanadb {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -37046,13 +37671,15 @@ pub struct RotatedSecretCreateHanadb {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -37074,7 +37701,7 @@ pub struct RotatedSecretCreateHanadb {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -37127,7 +37754,13 @@ pub struct RotatedSecretCreateHanadb {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreateHashiVault {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -37138,13 +37771,15 @@ pub struct RotatedSecretCreateHashiVault {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -37166,7 +37801,7 @@ pub struct RotatedSecretCreateHashiVault {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -37214,7 +37849,13 @@ pub struct RotatedSecretCreateHashiVault {
 pub struct RotatedSecretCreateLdap {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub provider_type: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -37222,8 +37863,8 @@ pub struct RotatedSecretCreateLdap {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -37231,16 +37872,18 @@ pub struct RotatedSecretCreateLdap {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -37265,13 +37908,15 @@ pub struct RotatedSecretCreateLdap {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -37360,7 +38005,13 @@ pub struct RotatedSecretCreateLdap {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreateMongodb {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -37368,8 +38019,8 @@ pub struct RotatedSecretCreateMongodb {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -37377,13 +38028,15 @@ pub struct RotatedSecretCreateMongodb {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -37408,13 +38061,15 @@ pub struct RotatedSecretCreateMongodb {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -37482,7 +38137,13 @@ pub struct RotatedSecretCreateMongodb {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreateMssql {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -37490,8 +38151,8 @@ pub struct RotatedSecretCreateMssql {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -37499,13 +38160,15 @@ pub struct RotatedSecretCreateMssql {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -37530,13 +38193,15 @@ pub struct RotatedSecretCreateMssql {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -37607,7 +38272,13 @@ pub struct RotatedSecretCreateMssql {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreateMysql {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -37615,8 +38286,8 @@ pub struct RotatedSecretCreateMysql {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -37624,13 +38295,15 @@ pub struct RotatedSecretCreateMysql {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -37655,13 +38328,15 @@ pub struct RotatedSecretCreateMysql {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -37729,7 +38404,13 @@ pub struct RotatedSecretCreateMysql {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreateOkta {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Okta uses the SSWS token from the target.
@@ -37737,8 +38418,8 @@ pub struct RotatedSecretCreateOkta {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -37746,13 +38427,15 @@ pub struct RotatedSecretCreateOkta {
     /// Description of the object.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -37774,7 +38457,7 @@ pub struct RotatedSecretCreateOkta {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -37836,7 +38519,13 @@ pub struct RotatedSecretCreateOpenAi {
     /// Admin API key ID to rotate (relevant only for rotator-type=api-key)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub api_key_id: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -37844,8 +38533,8 @@ pub struct RotatedSecretCreateOpenAi {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -37853,13 +38542,15 @@ pub struct RotatedSecretCreateOpenAi {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -37881,7 +38572,7 @@ pub struct RotatedSecretCreateOpenAi {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -37928,7 +38619,13 @@ pub struct RotatedSecretCreateOpenAi {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreateOracledb {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -37936,8 +38633,8 @@ pub struct RotatedSecretCreateOracledb {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -37945,13 +38642,15 @@ pub struct RotatedSecretCreateOracledb {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -37976,13 +38675,15 @@ pub struct RotatedSecretCreateOracledb {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -38052,7 +38753,13 @@ pub struct RotatedSecretCreateOutput {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreatePostgresql {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -38060,8 +38767,8 @@ pub struct RotatedSecretCreatePostgresql {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -38069,13 +38776,15 @@ pub struct RotatedSecretCreatePostgresql {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -38100,13 +38809,15 @@ pub struct RotatedSecretCreatePostgresql {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -38177,7 +38888,13 @@ pub struct RotatedSecretCreatePostgresql {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreateRedis {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -38185,8 +38902,8 @@ pub struct RotatedSecretCreateRedis {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -38194,13 +38911,15 @@ pub struct RotatedSecretCreateRedis {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -38222,7 +38941,7 @@ pub struct RotatedSecretCreateRedis {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -38275,7 +38994,13 @@ pub struct RotatedSecretCreateRedis {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreateRedshift {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -38283,8 +39008,8 @@ pub struct RotatedSecretCreateRedshift {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -38292,13 +39017,15 @@ pub struct RotatedSecretCreateRedshift {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -38323,13 +39050,15 @@ pub struct RotatedSecretCreateRedshift {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -38388,7 +39117,13 @@ pub struct RotatedSecretCreateRedshift {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreateSnowflake {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -38396,8 +39131,8 @@ pub struct RotatedSecretCreateSnowflake {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -38405,13 +39140,15 @@ pub struct RotatedSecretCreateSnowflake {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -38433,7 +39170,7 @@ pub struct RotatedSecretCreateSnowflake {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -38498,7 +39235,13 @@ pub struct RotatedSecretCreateSnowflake {
 /// credentials on the target itself).
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RotatedSecretCreateSplunk {
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Token audience for Splunk token creation (required for rotator-type=token)
@@ -38509,8 +39252,8 @@ pub struct RotatedSecretCreateSplunk {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -38518,10 +39261,12 @@ pub struct RotatedSecretCreateSplunk {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Token expiration date in YYYY-MM-DD format (required for rotator-type=token when manual rotation is selected and no existing token is provided). Time will be set to 00:00 UTC.
@@ -38533,7 +39278,7 @@ pub struct RotatedSecretCreateSplunk {
     /// Splunk HEC input name to manage  (required for rotator-type=hec-token)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hec_token_name: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -38555,7 +39300,7 @@ pub struct RotatedSecretCreateSplunk {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -38617,7 +39362,13 @@ pub struct RotatedSecretCreateSplunk {
 pub struct RotatedSecretCreateSsh {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub provider_type: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -38625,8 +39376,8 @@ pub struct RotatedSecretCreateSsh {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -38634,16 +39385,18 @@ pub struct RotatedSecretCreateSsh {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -38674,7 +39427,7 @@ pub struct RotatedSecretCreateSsh {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -38683,7 +39436,9 @@ pub struct RotatedSecretCreateSsh {
     /// The path to the public key that will be rotated on the server
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub public_key_remote_path: Option<String>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -38790,7 +39545,13 @@ pub struct RotatedSecretCreateSsh {
 pub struct RotatedSecretCreateWindows {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub provider_type: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -38798,8 +39559,8 @@ pub struct RotatedSecretCreateWindows {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -38807,16 +39568,18 @@ pub struct RotatedSecretCreateWindows {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -38841,13 +39604,15 @@ pub struct RotatedSecretCreateWindows {
     pub max_versions: Option<String>,
     /// Rotated secret name
     pub name: String,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -39183,7 +39948,13 @@ pub struct RotatedSecretUpdateAerospike {
     /// List of the new tags that will be attached to this item. To specify multiple tags use argument multiple times: --add-tag Tag1 --add-tag Tag2
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -39191,8 +39962,8 @@ pub struct RotatedSecretUpdateAerospike {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -39200,13 +39971,15 @@ pub struct RotatedSecretUpdateAerospike {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -39234,7 +40007,7 @@ pub struct RotatedSecretUpdateAerospike {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -39292,7 +40065,13 @@ pub struct RotatedSecretUpdateAliCloud {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -39300,8 +40079,8 @@ pub struct RotatedSecretUpdateAliCloud {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -39309,10 +40088,12 @@ pub struct RotatedSecretUpdateAliCloud {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Enable graceful rotation (keep both versions temporarily). When enabled, a new secret version is created while the previous version is kept for the grace period, so both versions exist for a limited time. [true/false]
@@ -39327,7 +40108,7 @@ pub struct RotatedSecretUpdateAliCloud {
     /// When to create the new version relative to the rotation date [after/before]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub grace_rotation_timing: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -39355,7 +40136,7 @@ pub struct RotatedSecretUpdateAliCloud {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -39407,7 +40188,13 @@ pub struct RotatedSecretUpdateAws {
     /// API key to rotate (relevant only for rotator-type=api-key)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub api_key: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -39418,8 +40205,8 @@ pub struct RotatedSecretUpdateAws {
     /// Aws Region
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub aws_region: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -39427,10 +40214,12 @@ pub struct RotatedSecretUpdateAws {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Enable graceful rotation (keep both versions temporarily). When enabled, a new secret version is created while the previous version is kept for the grace period, so both versions exist for a limited time. [true/false]
@@ -39445,7 +40234,7 @@ pub struct RotatedSecretUpdateAws {
     /// When to create the new version relative to the rotation date [after/before]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub grace_rotation_timing: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -39476,7 +40265,7 @@ pub struct RotatedSecretUpdateAws {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -39485,7 +40274,9 @@ pub struct RotatedSecretUpdateAws {
     /// List of the existent tags that will be removed from this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -39549,7 +40340,13 @@ pub struct RotatedSecretUpdateAzure {
     /// Id of the azure app that hold the serect to be rotated (relevant only for rotator-type=api-key)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub application_id: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -39557,8 +40354,8 @@ pub struct RotatedSecretUpdateAzure {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -39566,10 +40363,12 @@ pub struct RotatedSecretUpdateAzure {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// If set, explicitly provide the storage account details [true/false]
@@ -39587,7 +40386,7 @@ pub struct RotatedSecretUpdateAzure {
     /// When to create the new version relative to the rotation date [after/before]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub grace_rotation_timing: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -39618,7 +40417,7 @@ pub struct RotatedSecretUpdateAzure {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The password for the user principal name to rotate (relevant only for rotator-type=password)
@@ -39636,7 +40435,9 @@ pub struct RotatedSecretUpdateAzure {
     /// List of the existent tags that will be removed from this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -39700,7 +40501,13 @@ pub struct RotatedSecretUpdateCassandra {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -39708,8 +40515,8 @@ pub struct RotatedSecretUpdateCassandra {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -39717,13 +40524,15 @@ pub struct RotatedSecretUpdateCassandra {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -39751,7 +40560,7 @@ pub struct RotatedSecretUpdateCassandra {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -39806,7 +40615,13 @@ pub struct RotatedSecretUpdateCustom {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -39814,8 +40629,8 @@ pub struct RotatedSecretUpdateCustom {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Secret payload to be sent with rotation request
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -39826,10 +40641,12 @@ pub struct RotatedSecretUpdateCustom {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Enable password policy
@@ -39838,7 +40655,7 @@ pub struct RotatedSecretUpdateCustom {
     /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -39869,7 +40686,7 @@ pub struct RotatedSecretUpdateCustom {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -39878,7 +40695,9 @@ pub struct RotatedSecretUpdateCustom {
     /// List of the existent tags that will be removed from this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -39963,7 +40782,13 @@ pub struct RotatedSecretUpdateDockerhub {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -39977,13 +40802,15 @@ pub struct RotatedSecretUpdateDockerhub {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -40011,7 +40838,7 @@ pub struct RotatedSecretUpdateDockerhub {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -40057,7 +40884,13 @@ pub struct RotatedSecretUpdateGcp {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -40065,8 +40898,8 @@ pub struct RotatedSecretUpdateGcp {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -40074,10 +40907,12 @@ pub struct RotatedSecretUpdateGcp {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Base64-encoded service account private key text
@@ -40101,7 +40936,7 @@ pub struct RotatedSecretUpdateGcp {
     /// When to create the new version relative to the rotation date [after/before]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub grace_rotation_timing: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -40129,7 +40964,7 @@ pub struct RotatedSecretUpdateGcp {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -40177,7 +41012,13 @@ pub struct RotatedSecretUpdateHanadb {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -40185,8 +41026,8 @@ pub struct RotatedSecretUpdateHanadb {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -40194,13 +41035,15 @@ pub struct RotatedSecretUpdateHanadb {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -40228,7 +41071,7 @@ pub struct RotatedSecretUpdateHanadb {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -40280,7 +41123,13 @@ pub struct RotatedSecretUpdateHashiVault {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -40291,13 +41140,15 @@ pub struct RotatedSecretUpdateHashiVault {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -40325,7 +41176,7 @@ pub struct RotatedSecretUpdateHashiVault {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -40374,7 +41225,13 @@ pub struct RotatedSecretUpdateLdap {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -40382,8 +41239,8 @@ pub struct RotatedSecretUpdateLdap {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -40391,16 +41248,18 @@ pub struct RotatedSecretUpdateLdap {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -40431,7 +41290,7 @@ pub struct RotatedSecretUpdateLdap {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -40440,7 +41299,9 @@ pub struct RotatedSecretUpdateLdap {
     /// List of the existent tags that will be removed from this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -40525,7 +41386,13 @@ pub struct RotatedSecretUpdateMongodb {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -40533,8 +41400,8 @@ pub struct RotatedSecretUpdateMongodb {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -40542,13 +41409,15 @@ pub struct RotatedSecretUpdateMongodb {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -40579,7 +41448,7 @@ pub struct RotatedSecretUpdateMongodb {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -40588,7 +41457,9 @@ pub struct RotatedSecretUpdateMongodb {
     /// List of the existent tags that will be removed from this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -40652,7 +41523,13 @@ pub struct RotatedSecretUpdateMssql {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -40660,8 +41537,8 @@ pub struct RotatedSecretUpdateMssql {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -40669,13 +41546,15 @@ pub struct RotatedSecretUpdateMssql {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -40706,7 +41585,7 @@ pub struct RotatedSecretUpdateMssql {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -40715,7 +41594,9 @@ pub struct RotatedSecretUpdateMssql {
     /// List of the existent tags that will be removed from this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -40782,7 +41663,13 @@ pub struct RotatedSecretUpdateMysql {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -40790,8 +41677,8 @@ pub struct RotatedSecretUpdateMysql {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -40799,13 +41686,15 @@ pub struct RotatedSecretUpdateMysql {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -40836,7 +41725,7 @@ pub struct RotatedSecretUpdateMysql {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -40845,7 +41734,9 @@ pub struct RotatedSecretUpdateMysql {
     /// List of the existent tags that will be removed from this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -40909,7 +41800,13 @@ pub struct RotatedSecretUpdateOkta {
     /// List of the new tags that will be attached to this item. To specify multiple tags use argument multiple times: --add-tag Tag1 --add-tag Tag2
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Okta uses the SSWS token from the target.
@@ -40917,8 +41814,8 @@ pub struct RotatedSecretUpdateOkta {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -40926,13 +41823,15 @@ pub struct RotatedSecretUpdateOkta {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -40960,7 +41859,7 @@ pub struct RotatedSecretUpdateOkta {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -41019,7 +41918,13 @@ pub struct RotatedSecretUpdateOpenAi {
     /// Admin API key ID to update (relevant only for rotator-type=api-key)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub api_key_id: Option<String>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -41027,8 +41932,8 @@ pub struct RotatedSecretUpdateOpenAi {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -41036,13 +41941,15 @@ pub struct RotatedSecretUpdateOpenAi {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -41070,7 +41977,7 @@ pub struct RotatedSecretUpdateOpenAi {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -41116,7 +42023,13 @@ pub struct RotatedSecretUpdateOracledb {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -41124,8 +42037,8 @@ pub struct RotatedSecretUpdateOracledb {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -41133,13 +42046,15 @@ pub struct RotatedSecretUpdateOracledb {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -41170,7 +42085,7 @@ pub struct RotatedSecretUpdateOracledb {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -41179,7 +42094,9 @@ pub struct RotatedSecretUpdateOracledb {
     /// List of the existent tags that will be removed from this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -41245,7 +42162,13 @@ pub struct RotatedSecretUpdatePostgresql {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -41253,8 +42176,8 @@ pub struct RotatedSecretUpdatePostgresql {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -41262,13 +42185,15 @@ pub struct RotatedSecretUpdatePostgresql {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -41299,7 +42224,7 @@ pub struct RotatedSecretUpdatePostgresql {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -41308,7 +42233,9 @@ pub struct RotatedSecretUpdatePostgresql {
     /// List of the existent tags that will be removed from this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -41375,7 +42302,13 @@ pub struct RotatedSecretUpdateRedis {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -41383,8 +42316,8 @@ pub struct RotatedSecretUpdateRedis {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -41392,13 +42325,15 @@ pub struct RotatedSecretUpdateRedis {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -41426,7 +42361,7 @@ pub struct RotatedSecretUpdateRedis {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -41478,7 +42413,13 @@ pub struct RotatedSecretUpdateRedshift {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -41486,8 +42427,8 @@ pub struct RotatedSecretUpdateRedshift {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -41495,13 +42436,15 @@ pub struct RotatedSecretUpdateRedshift {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -41532,7 +42475,7 @@ pub struct RotatedSecretUpdateRedshift {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -41541,7 +42484,9 @@ pub struct RotatedSecretUpdateRedshift {
     /// List of the existent tags that will be removed from this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -41596,7 +42541,13 @@ pub struct RotatedSecretUpdateSnowflake {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -41604,8 +42555,8 @@ pub struct RotatedSecretUpdateSnowflake {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -41613,13 +42564,15 @@ pub struct RotatedSecretUpdateSnowflake {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -41647,7 +42600,7 @@ pub struct RotatedSecretUpdateSnowflake {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -41710,7 +42663,13 @@ pub struct RotatedSecretUpdateSplunk {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// Token audience for Splunk token creation (relevant only for rotator-type=token)
@@ -41721,8 +42680,8 @@ pub struct RotatedSecretUpdateSplunk {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -41730,10 +42689,12 @@ pub struct RotatedSecretUpdateSplunk {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Token expiration date in YYYY-MM-DD format (relevant only for rotator-type=token when manual rotation is selected). Time will be set to 00:00 UTC.
@@ -41742,7 +42703,7 @@ pub struct RotatedSecretUpdateSplunk {
     /// For rotator-type=hec-token, optionally set/replace the stored HEC token value.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hec_token: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -41770,7 +42731,7 @@ pub struct RotatedSecretUpdateSplunk {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -41826,7 +42787,13 @@ pub struct RotatedSecretUpdateSsh {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -41834,8 +42801,8 @@ pub struct RotatedSecretUpdateSsh {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -41843,16 +42810,18 @@ pub struct RotatedSecretUpdateSsh {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -41889,7 +42858,7 @@ pub struct RotatedSecretUpdateSsh {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -41901,7 +42870,9 @@ pub struct RotatedSecretUpdateSsh {
     /// List of the existent tags that will be removed from this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -42006,7 +42977,13 @@ pub struct RotatedSecretUpdateWindows {
     /// List of the new tags that will be attached to this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
-    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item.
+    /// When false, user-defined input/output rules are stored but not enforced;
+    /// the base security validation still runs.
+    ///
+    /// AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
+    /// its wire value (see akl.OptionalBool) so an explicit false survives the
+    /// curl-proxy relay instead of being dropped like a default-false bool flag.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
@@ -42014,8 +42991,8 @@ pub struct RotatedSecretUpdateWindows {
     pub authentication_credentials: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -42023,16 +43000,18 @@ pub struct RotatedSecretUpdateWindows {
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same
+    /// field; --ara-enabled shipped first and stays as an undocumented alias
+    /// so existing scripts and the Terraform provider keep working.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
+    /// Turns on AI Quorum checks for this item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
     /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -42063,7 +43042,7 @@ pub struct RotatedSecretUpdateWindows {
     /// New item name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
@@ -42072,7 +43051,9 @@ pub struct RotatedSecretUpdateWindows {
     /// List of the existent tags that will be removed from this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -42765,8 +43746,8 @@ pub struct TargetCreateAliCloud {
     /// AliCloud RAM access key ID
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub access_key_id: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -42826,8 +43807,8 @@ pub struct TargetCreateAnthropic {
     /// API key for Anthropic
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub api_key: Option<String>,
-    /// Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity
+    #[serde(skip)]
     pub compliance_key: Option<String>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -42870,7 +43851,7 @@ pub struct TargetCreateAnthropic {
     /// Federation rule ID (fdrl_...), required with use-gw-cloud-identity
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub wif_federation_rule_id: Option<String>,
-    /// Where the Gateway reads its identity token: file (default), kubernetes, gcp, aws or azure
+    /// Where the Gateway reads its identity token: file (default), gcp, aws or azure
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub wif_identity_token_source: Option<String>,
     /// Anthropic organization ID (UUID), required with use-gw-cloud-identity
@@ -43014,8 +43995,8 @@ pub struct TargetCreateAws {
     pub access_key: String,
     /// AWS access key ID
     pub access_key_id: String,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -43080,8 +44061,8 @@ pub struct TargetCreateAzure {
     /// Type of connection [credentials/cloud-identity]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub connection_type: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -43384,21 +44365,23 @@ pub struct TargetCreateDb {
     pub mongodb_uri_options: Option<String>,
     /// Target name
     pub name: String,
-    /// Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.
+    #[serde(skip)]
     pub oracle_failover_timeout: Option<i64>,
     /// Oracle db service name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub oracle_service_name: Option<String>,
-    /// Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.
+    #[serde(skip)]
     pub oracle_standby_host: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub oracle_standby_port: Option<String>,
-    /// Remove the standby and return the target to Single Host mode (update only).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Remove the standby and return the target to Single Host mode (update only).
+    #[serde(skip)]
     pub oracle_standby_remove: Option<bool>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub oracle_standby_service: Option<String>,
     /// Oracle Wallet login type (password/mtls)
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -43534,8 +44517,8 @@ pub struct TargetCreateDigiCert {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TargetCreateDockerhub {
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -43631,8 +44614,8 @@ pub struct TargetCreateEks {
 /// targetCreateF5BigIp is a command that creates a new f5-big-ip target
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TargetCreateF5BigIp {
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -43758,7 +44741,7 @@ pub struct TargetCreateGemini {
     pub uid_token: Option<String>,
 }
 
-/// targetCreateGenericACME is a command that creates a new generic ACME target
+/// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. targetCreateGenericACME is a command that creates a new generic ACME target
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TargetCreateGenericAcme {
     /// Base64-encoded PEM CA certificate(s) used to verify a private or self-hosted ACME server. When set, it replaces the system trust store
@@ -44271,8 +45254,8 @@ pub struct TargetCreateGrok {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TargetCreateHashiVault {
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -44433,8 +45416,8 @@ pub struct TargetCreateLdap {
     pub bind_dn: String,
     /// Bind DN Password
     pub bind_dn_password: String,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -44605,8 +45588,8 @@ pub struct TargetCreateOkta {
     /// Okta API token
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub api_token: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -44933,8 +45916,8 @@ pub struct TargetCreateSplunk {
     /// Splunk token audience (required when using token authentication for rotation)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub audience: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -44990,8 +45973,8 @@ pub struct TargetCreateSplunk {
 /// targetCreateSsh is a command that creates a new ssh target
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TargetCreateSsh {
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -45048,8 +46031,8 @@ pub struct TargetCreateSsh {
 /// targetCreateWeb is a command that creates a new web target
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TargetCreateWeb {
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -45097,8 +46080,8 @@ pub struct TargetCreateWindows {
     /// Type of connection to Windows Server [credentials/parent-target]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub connection_type: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -45398,8 +46381,8 @@ pub struct TargetUpdateAliCloud {
     /// AliCloud RAM access key ID
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub access_key_id: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -45465,8 +46448,8 @@ pub struct TargetUpdateAnthropic {
     /// API key for Anthropic
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub api_key: Option<String>,
-    /// Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity
+    #[serde(skip)]
     pub compliance_key: Option<String>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -45518,7 +46501,7 @@ pub struct TargetUpdateAnthropic {
     /// Federation rule ID (fdrl_...), required with use-gw-cloud-identity
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub wif_federation_rule_id: Option<String>,
-    /// Where the Gateway reads its identity token: file (default), kubernetes, gcp, aws or azure
+    /// Where the Gateway reads its identity token: file (default), gcp, aws or azure
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub wif_identity_token_source: Option<String>,
     /// Anthropic organization ID (UUID), required with use-gw-cloud-identity
@@ -45673,8 +46656,8 @@ pub struct TargetUpdateAws {
     pub access_key: String,
     /// AWS access key ID
     pub access_key_id: String,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -45745,8 +46728,8 @@ pub struct TargetUpdateAzure {
     /// Type of connection [credentials/cloud-identity]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub connection_type: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -46091,21 +47074,23 @@ pub struct TargetUpdateDb {
     /// New target name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.
+    #[serde(skip)]
     pub oracle_failover_timeout: Option<i64>,
     /// Oracle db service name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub oracle_service_name: Option<String>,
-    /// Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.
+    #[serde(skip)]
     pub oracle_standby_host: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub oracle_standby_port: Option<String>,
-    /// Remove the standby and return the target to Single Host mode (update only).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Remove the standby and return the target to Single Host mode (update only).
+    #[serde(skip)]
     pub oracle_standby_remove: Option<bool>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub oracle_standby_service: Option<String>,
     /// Oracle Wallet login type (password/mtls)
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -46247,8 +47232,8 @@ pub struct TargetUpdateDigiCert {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TargetUpdateDockerhub {
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -46356,8 +47341,8 @@ pub struct TargetUpdateEks {
 /// targetUpdateF5BigIp is a command that updates an existing f5-big-ip target
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TargetUpdateF5BigIp {
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -46506,7 +47491,7 @@ pub struct TargetUpdateGemini {
     pub uid_token: Option<String>,
 }
 
-/// targetUpdateGenericACME is a command that updates an existing generic ACME target
+/// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. targetUpdateGenericACME is a command that updates an existing generic ACME target
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TargetUpdateGenericAcme {
     /// Base64-encoded PEM CA certificate(s) used to verify a private or self-hosted ACME server. When set, it replaces the system trust store
@@ -47078,8 +48063,8 @@ pub struct TargetUpdateGrok {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TargetUpdateHashiVault {
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -47258,8 +48243,8 @@ pub struct TargetUpdateLdap {
     pub bind_dn: String,
     /// Bind DN Password
     pub bind_dn_password: String,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -47454,8 +48439,8 @@ pub struct TargetUpdateOkta {
     /// Okta API token
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub api_token: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -47818,8 +48803,8 @@ pub struct TargetUpdateSectigo {
 /// targetUpdateSsh is a command that updates an existing ssh target
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TargetUpdateSsh {
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -47882,8 +48867,8 @@ pub struct TargetUpdateSsh {
 /// targetUpdateWeb is a command that updates an existing web target
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TargetUpdateWeb {
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -47937,8 +48922,8 @@ pub struct TargetUpdateWindows {
     /// Type of connection to Windows Server [credentials/parent-target]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub connection_type: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -48316,8 +49301,8 @@ pub struct UpdateAwsTarget {
     /// Deprecated - use description
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -49776,8 +50761,8 @@ pub struct UpdateAzureTarget {
     /// Type of connection [credentials/cloud-identity]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub connection_type: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -49989,21 +50974,23 @@ pub struct UpdateDbTarget {
     /// New target name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.
+    #[serde(skip)]
     pub oracle_failover_timeout: Option<i64>,
     /// Oracle db service name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub oracle_service_name: Option<String>,
-    /// Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.
+    #[serde(skip)]
     pub oracle_standby_host: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub oracle_standby_port: Option<String>,
-    /// Remove the standby and return the target to Single Host mode (update only).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Remove the standby and return the target to Single Host mode (update only).
+    #[serde(skip)]
     pub oracle_standby_remove: Option<bool>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect
+    #[serde(skip)]
     pub oracle_standby_service: Option<String>,
     /// Oracle Wallet login type (password/mtls)
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -50106,8 +51093,8 @@ pub struct UpdateDockerhubTarget {
     /// Deprecated - use description
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -50296,8 +51283,8 @@ pub struct UpdateF5BigIpTarget {
     /// Deprecated - use description
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -50851,8 +51838,8 @@ pub struct UpdateGroup {
 /// updateHashiVaultTarget is a command that updates an existing target. [Deprecated: Use target-update-hashi-vault command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct UpdateHashiVaultTarget {
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -50998,7 +51985,9 @@ pub struct UpdateItem {
     /// List of the existent tags that will be removed from this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -51139,8 +52128,8 @@ pub struct UpdateLdapTarget {
     /// Deprecated - use description
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -51950,7 +52939,9 @@ pub struct UpdateRotatedSecret {
     /// List of the existent tags that will be removed from this item
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward
+    /// compatibility with older SDK versions that send boolean values for
+    /// rotate-after-disconnect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked
@@ -52202,8 +53193,8 @@ pub struct UpdateSshCertIssuerOutput {
 /// updateSSHTarget is a command that updates an existing target. [Deprecated: Use target-update-ssh command]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct UpdateSshTarget {
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -52398,7 +53389,7 @@ pub struct UpdateSecretVal {
     /// for personal password manager
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub accessibility: Option<String>,
-    /// Additional fields, for type 'password' or for a json/key-value format secret
+    /// For Password Management use, additional fields
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub custom_field: Option<serde_json::Value>,
     /// Secret format [text/json/key-value] (relevant only for type 'generic')
@@ -52511,8 +53502,8 @@ pub struct UpdateWebTarget {
     /// Deprecated - use description
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -52600,8 +53591,8 @@ pub struct UpdateWindowsTarget {
     /// Type of connection to Windows Server [credentials/parent-target]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub connection_type: Option<String>,
-    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(skip)]
     pub custom_field: Option<serde_json::Value>,
     /// Description of the object
     #[serde(default, skip_serializing_if = "Option::is_none")]

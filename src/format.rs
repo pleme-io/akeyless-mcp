@@ -63,35 +63,6 @@ pub fn format_account_custom_field_update(data: &AccountCustomFieldUpdateOutput)
     out
 }
 
-pub fn format_ai_connector_add(data: &AiConnectorOutput) -> String {
-    let mut out = String::with_capacity(512);
-    if let Some(ref v) = data.name {
-        let _ = writeln!(out, "Name: {v}");
-    }
-    out
-}
-
-pub fn format_ai_connector_list(data: &ListItemsInPathOutput) -> String {
-    let mut out = String::with_capacity(512);
-    if let Some(ref v) = data.folders {
-        let _ = writeln!(out, "Folders: {} items", v.len());
-    }
-    if let Some(ref v) = data.has_next {
-        let _ = writeln!(out, "Has Next: {v}");
-    }
-    if let Some(ref v) = data.items {
-        let _ = writeln!(out, "Items: {} items", v.len());
-    }
-    if let Some(ref v) = data.next_page {
-        let _ = writeln!(out, "Next Page: {v}");
-    }
-    out
-}
-
-pub fn format_ai_connector_remove(data: &AiConnectorOutput) -> String {
-    format_ai_connector_add(data)
-}
-
 pub fn format_alias_details(data: &DeleteRoleOutput) -> String {
     let mut out = String::with_capacity(512);
     out
@@ -3898,6 +3869,9 @@ pub fn format_generate_csr(data: &GenerateCsrOutput) -> String {
 
 pub fn format_generate_intermediate_ca(data: &GenerateIntermediateCaOutput) -> String {
     let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.certificate_name {
+        let _ = writeln!(out, "Certificate Name: {v}");
+    }
     if let Some(ref v) = data.issuer_display_id {
         let _ = writeln!(out, "Issuer Display Id: {v}");
     }
@@ -3909,6 +3883,9 @@ pub fn format_generate_intermediate_ca(data: &GenerateIntermediateCaOutput) -> S
     }
     if let Some(ref v) = data.ra_key_name {
         let _ = writeln!(out, "Ra Key Name: {v}");
+    }
+    if let Some(ref v) = data.scep_url {
+        let _ = writeln!(out, "Scep Url: {v}");
     }
     out
 }
@@ -4554,7 +4531,20 @@ pub fn format_list_groups(data: &ListGroupsOutput) -> String {
 }
 
 pub fn format_list_items(data: &ListItemsInPathOutput) -> String {
-    format_ai_connector_list(data)
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.folders {
+        let _ = writeln!(out, "Folders: {} items", v.len());
+    }
+    if let Some(ref v) = data.has_next {
+        let _ = writeln!(out, "Has Next: {v}");
+    }
+    if let Some(ref v) = data.items {
+        let _ = writeln!(out, "Items: {} items", v.len());
+    }
+    if let Some(ref v) = data.next_page {
+        let _ = writeln!(out, "Next Page: {v}");
+    }
+    out
 }
 
 pub fn format_list_roles(data: &ListRolesOutput) -> String {
@@ -5235,7 +5225,7 @@ pub fn format_static_secret_sync(data: &SecretSyncOutput) -> String {
     out
 }
 
-pub fn format_target_create_generic_acme(data: &TargetCreateOutput) -> String {
+pub fn format_target_create_aerospike(data: &TargetCreateOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.target_id {
         let _ = writeln!(out, "Target Id: {v}");
@@ -5243,176 +5233,172 @@ pub fn format_target_create_generic_acme(data: &TargetCreateOutput) -> String {
     out
 }
 
-pub fn format_target_create_aerospike(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
-}
-
 pub fn format_target_create_ali_cloud(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_anthropic(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_artifactory(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_atlassian(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_aws(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_azure(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_bedrock(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_cloudflare(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_custom_dns(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_custom_llm(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_db(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_digi_cert(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_dockerhub(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_eks(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_f5_big_ip(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_gcp(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_gemini(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_github(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_gitlab(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_gke(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_global_sign(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_global_sign_atlas(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_godaddy(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_google_trust(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_grok(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_hashi_vault(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_k8s(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_keycloak(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_ldap(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_lets_encrypt(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_linked(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_okta(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_open_ai(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_ping(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_rabbit_mq(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_salesforce(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_sectigo(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_splunk(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_ssh(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_web(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_windows(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_create_zero_ssl(data: &TargetCreateOutput) -> String {
-    format_target_create_generic_acme(data)
+    format_target_create_aerospike(data)
 }
 
 pub fn format_target_delete(data: &TargetDeleteOutput) -> String {
@@ -5432,7 +5418,7 @@ pub fn format_target_list(data: &ListTargetsOutput) -> String {
     format_list_targets(data)
 }
 
-pub fn format_target_update_generic_acme(data: &TargetUpdateOutput) -> String {
+pub fn format_target_update_aerospike(data: &TargetUpdateOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.target_id {
         let _ = writeln!(out, "Target Id: {v}");
@@ -5440,172 +5426,168 @@ pub fn format_target_update_generic_acme(data: &TargetUpdateOutput) -> String {
     out
 }
 
-pub fn format_target_update_aerospike(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
-}
-
 pub fn format_target_update_ali_cloud(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_anthropic(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_artifactory(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_atlassian(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_aws(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_azure(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_bedrock(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_cloudflare(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_custom_dns(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_custom_llm(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_db(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_digi_cert(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_dockerhub(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_eks(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_f5_big_ip(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_gcp(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_gemini(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_github(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_gitlab(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_gke(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_global_sign(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_global_sign_atlas(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_godaddy(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_google_trust(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_grok(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_hashi_vault(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_k8s(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_keycloak(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_ldap(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_lets_encrypt(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_linked(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_okta(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_open_ai(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_ping(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_rabbit_mq(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_salesforce(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_sectigo(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_ssh(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_web(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_windows(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_target_update_zero_ssl(data: &TargetUpdateOutput) -> String {
-    format_target_update_generic_acme(data)
+    format_target_update_aerospike(data)
 }
 
 pub fn format_tokenize(data: &TokenizeOutput) -> String {

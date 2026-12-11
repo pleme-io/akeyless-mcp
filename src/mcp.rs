@@ -90,63 +90,6 @@ struct AccountCustomFieldUpdateInput {
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
-struct AiConnectorAddInput {
-    ara_allowed_host: Option<Vec<String>>,
-    ara_allowed_target: Option<Vec<String>>,
-    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
-    ara_enabled: Option<bool>,
-    ara_host_provider: Option<String>,
-    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
-    enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Turns on AI Quorum checks for this item.")]
-    enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
-    input_rule: Option<Vec<String>>,
-    #[schemars(description = "Set output format to JSON")]
-    json: Option<bool>,
-    #[schemars(description = "Name of the item to add as an AI connector")]
-    name: String,
-    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
-    output_rule: Option<Vec<String>>,
-    #[schemars(description = "Authentication token (see `/auth` and `/configure`)")]
-    token: Option<String>,
-    #[schemars(description = "The universal identity token, Required only for universal_identity authentication")]
-    uid_token: Option<String>,
-}
-
-#[derive(Debug, Deserialize, schemars::JsonSchema)]
-struct AiConnectorListInput {
-    #[schemars(description = "Retrieve all items using pagination, when disabled retrieving only first 1000 items")]
-    auto_pagination: Option<String>,
-    #[schemars(description = "Filter by item name or part of it")]
-    filter: Option<String>,
-    #[schemars(description = "Set output format to JSON")]
-    json: Option<bool>,
-    #[schemars(description = "Next page reference")]
-    pagination_token: Option<String>,
-    #[schemars(description = "Path to folder")]
-    path: Option<String>,
-    #[schemars(description = "Filter by item tag")]
-    tag: Option<String>,
-    #[schemars(description = "Authentication token (see `/auth` and `/configure`)")]
-    token: Option<String>,
-    #[schemars(description = "The universal identity token, Required only for universal_identity authentication")]
-    uid_token: Option<String>,
-}
-
-#[derive(Debug, Deserialize, schemars::JsonSchema)]
-struct AiConnectorRemoveInput {
-    #[schemars(description = "Set output format to JSON")]
-    json: Option<bool>,
-    #[schemars(description = "Name of the item to remove from the AI connectors")]
-    name: String,
-    #[schemars(description = "Authentication token (see `/auth` and `/configure`)")]
-    token: Option<String>,
-    #[schemars(description = "The universal identity token, Required only for universal_identity authentication")]
-    uid_token: Option<String>,
-}
-
-#[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct AliasDetailsInput {
     #[schemars(description = "Account alias")]
     account_alias: String,
@@ -2847,7 +2790,7 @@ struct CreateAwsTargetInput {
     access_key_id: String,
     #[schemars(description = "Deprecated - use description")]
     comment: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -2893,7 +2836,7 @@ struct CreateAzureTargetInput {
     comment: Option<String>,
     #[schemars(description = "Type of connection [credentials/cloud-identity]")]
     connection_type: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -3076,15 +3019,17 @@ struct CreateDbTargetInput {
     mongodb_uri_options: Option<String>,
     #[schemars(description = "Target name")]
     name: String,
-    #[schemars(description = "Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.")]
     oracle_failover_timeout: Option<i64>,
     #[schemars(description = "Oracle db service name")]
     oracle_service_name: Option<String>,
-    #[schemars(description = "Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.")]
     oracle_standby_host: Option<String>,
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect")]
     oracle_standby_port: Option<String>,
-    #[schemars(description = "Remove the standby and return the target to Single Host mode (update only).")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Remove the standby and return the target to Single Host mode (update only).")]
     oracle_standby_remove: Option<bool>,
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect")]
     oracle_standby_service: Option<String>,
     #[schemars(description = "Oracle Wallet login type (password/mtls)")]
     oracle_wallet_login_type: Option<String>,
@@ -3177,7 +3122,7 @@ struct CreateDfcKeyInput {
 struct CreateDockerhubTargetInput {
     #[schemars(description = "Deprecated - use description")]
     comment: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -3316,7 +3261,7 @@ struct CreateEventForwarderInput {
     event_source_locations: Vec<String>,
     #[schemars(description = "Event Source type [item, target, auth_method, gateway]")]
     event_source_type: Option<String>,
-    #[schemars(description = "List of event types to notify about [request-access, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, certificate-renewal-success, certificate-renewal-failure]")]
+    #[schemars(description = "List of event types to notify about [request-access, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated]")]
     event_types: Option<Vec<String>>,
     #[schemars(description = "Rate of periodic runner repetition in hours")]
     every: Option<String>,
@@ -3342,7 +3287,7 @@ struct CreateEventForwarderInput {
 struct CreateF5BigIpTargetInput {
     #[schemars(description = "Deprecated - use description")]
     comment: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -3639,7 +3584,7 @@ struct CreateGroupInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct CreateHashiVaultTargetInput {
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -3765,7 +3710,7 @@ struct CreateldapTargetInput {
     bind_dn_password: String,
     #[schemars(description = "Deprecated - use description")]
     comment: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -4094,7 +4039,7 @@ struct CreatePkiCertIssuerInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "A path in which to save generated certificates. SCEP-issued certificates are never stored.")]
+    #[schemars(description = "A path in which to save generated certificates")]
     destination_path: Option<String>,
     #[schemars(description = "If set, generation of wildcard certificates will be disabled.")]
     disable_wildcards: Option<bool>,
@@ -4138,13 +4083,13 @@ struct CreatePkiCertIssuerInput {
     protect_certificates: Option<bool>,
     #[schemars(description = "A comma-separated list of provinces that will be set in the issued certificate")]
     province: Option<String>,
-    #[schemars(description = "Existing Azure target to associate in dynamic mode")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Existing Azure target to associate in dynamic mode")]
     scep_azure_target: Option<String>,
-    #[schemars(description = "SCEP challenge type. Supported values: static and dynamic")]
+    #[schemars(description = "SCEP challenge type. Only static is supported in this stage")]
     scep_challenge_type: Option<String>,
     #[schemars(description = "SCEP static challenge password. Request-only; never returned by Describe")]
     scep_password: Option<String>,
-    #[schemars(description = "SCEP RA key name (intune mode only)")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. SCEP RA key name (intune mode only)")]
     scep_ra_key_name: Option<String>,
     #[schemars(description = "Number of days before expiration to renew certificates")]
     scheduled_renew: Option<i64>,
@@ -4286,7 +4231,7 @@ struct CreateRotatedSecretInput {
     name: String,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -4412,19 +4357,19 @@ struct CreateSecretInput {
     provider_type: Option<String>,
     #[schemars(description = "for personal password manager")]
     accessibility: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Trigger an event when a secret value changed [true/false] (Relevant only for Static Secret)")]
     change_event: Option<String>,
-    #[schemars(description = "Additional fields, for type 'password' or for a json/key-value format secret")]
+    #[schemars(description = "For Password Management use, additional fields")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Secret format [text/json/key-value] (relevant only for type 'generic')")]
     format: Option<String>,
@@ -4432,7 +4377,7 @@ struct CreateSecretInput {
     host_provider: Option<String>,
     #[schemars(description = "For Password Management use, reflect the website context")]
     inject_url: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -4452,7 +4397,7 @@ struct CreateSecretInput {
     multiline_value: Option<bool>,
     #[schemars(description = "Secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "For Password Management use, additional fields")]
     password: Option<String>,
@@ -4563,7 +4508,7 @@ struct CreateSshCertIssuerInput {
 struct CreateSshTargetInput {
     #[schemars(description = "Deprecated - use description")]
     comment: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -4720,7 +4665,7 @@ struct CreateUserEventInput {
 struct CreateWebTargetInput {
     #[schemars(description = "Deprecated - use description")]
     comment: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -4752,7 +4697,7 @@ struct CreateWindowsTargetInput {
     certificate: Option<String>,
     #[schemars(description = "Type of connection to Windows Server [credentials/parent-target]")]
     connection_type: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -5255,7 +5200,7 @@ struct DetokenizeBatchInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateAerospikeInput {
     aerospike_roles: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -5263,11 +5208,11 @@ struct DynamicSecretCreateAerospikeInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -5275,7 +5220,7 @@ struct DynamicSecretCreateAerospikeInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -5325,7 +5270,7 @@ struct DynamicSecretCreateAliCloudInput {
     alicloud_user_policies: Option<String>,
     #[schemars(description = "Enable AliCloud RAM user programmatic access (relevant only for ram_user mode)")]
     alicloud_user_programmatic_access: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -5333,11 +5278,11 @@ struct DynamicSecretCreateAliCloudInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -5345,7 +5290,7 @@ struct DynamicSecretCreateAliCloudInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -5374,7 +5319,7 @@ struct DynamicSecretCreateAliCloudInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateArtifactoryInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Artifactory Admin Name")]
     artifactory_admin_name: Option<String>,
@@ -5392,11 +5337,11 @@ struct DynamicSecretCreateArtifactoryInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -5404,7 +5349,7 @@ struct DynamicSecretCreateArtifactoryInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -5425,7 +5370,7 @@ struct DynamicSecretCreateArtifactoryInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateAwsInput {
     access_mode: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Access Key ID")]
     aws_access_key_id: Option<String>,
@@ -5449,11 +5394,11 @@ struct DynamicSecretCreateAwsInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -5461,7 +5406,7 @@ struct DynamicSecretCreateAwsInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -5516,7 +5461,7 @@ struct DynamicSecretCreateAwsInput {
 struct DynamicSecretCreateAzureInput {
     #[schemars(description = "Azure App Object Id")]
     app_obj_id: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Azure AD administrative unit (relevant only when azure-user-portal-access=true)")]
     azure_administrative_unit: Option<String>,
@@ -5532,15 +5477,15 @@ struct DynamicSecretCreateAzureInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "FixedUserClaimKeyname")]
     fixed_user_claim_keyname: Option<String>,
     #[schemars(description = "Fixed user")]
     fixed_user_only: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -5548,7 +5493,7 @@ struct DynamicSecretCreateAzureInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -5597,7 +5542,7 @@ struct DynamicSecretCreateAzureInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateCassandraInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Cassandra creation statements")]
     cassandra_creation_statements: Option<String>,
@@ -5615,11 +5560,11 @@ struct DynamicSecretCreateCassandraInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -5627,7 +5572,7 @@ struct DynamicSecretCreateCassandraInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -5662,7 +5607,7 @@ struct DynamicSecretCreateCassandraInput {
 struct DynamicSecretCreateCustomInput {
     #[schemars(description = "Define rotation interval in days")]
     admin_rotation_interval_days: Option<i64>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "URL of an endpoint that implements /sync/create method, for example https://webhook.example.com/sync/create")]
     create_sync_url: String,
@@ -5672,11 +5617,11 @@ struct DynamicSecretCreateCustomInput {
     description: Option<String>,
     #[schemars(description = "Should admin credentials be rotated")]
     enable_admin_rotation: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -5684,7 +5629,7 @@ struct DynamicSecretCreateCustomInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Secret payload to be sent with each create/revoke webhook request")]
     payload: Option<String>,
@@ -5710,7 +5655,7 @@ struct DynamicSecretCreateCustomInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateDockerhubInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -5722,11 +5667,11 @@ struct DynamicSecretCreateDockerhubInput {
     dockerhub_token_scopes: Option<String>,
     #[schemars(description = "DockerhubUsername is the name of the user in dockerhub")]
     dockerhub_username: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -5734,7 +5679,7 @@ struct DynamicSecretCreateDockerhubInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -5754,7 +5699,7 @@ struct DynamicSecretCreateDockerhubInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateEksInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -5774,11 +5719,11 @@ struct DynamicSecretCreateEksInput {
     eks_region: Option<String>,
     #[schemars(description = "Secret Access Key")]
     eks_secret_access_key: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -5786,7 +5731,7 @@ struct DynamicSecretCreateEksInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -5823,7 +5768,7 @@ struct DynamicSecretCreateEksInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateGcpInput {
     access_type: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -5831,9 +5776,9 @@ struct DynamicSecretCreateGcpInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "For externally provided users, denotes the key-name of IdP claim to extract the username from (Relevant only when --access-type=external)")]
     fixed_user_claim_keyname: Option<String>,
@@ -5848,7 +5793,7 @@ struct DynamicSecretCreateGcpInput {
     gcp_sa_email: Option<String>,
     #[schemars(description = "Access token scopes list, e.g. scope1,scope2 (Relevant only when --access-type=sa; required when --gcp-cred-type=token)")]
     gcp_token_scopes: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -5856,7 +5801,7 @@ struct DynamicSecretCreateGcpInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -5892,15 +5837,15 @@ struct DynamicSecretCreateGcpInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateGithubInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Github app id")]
     github_app_id: Option<i64>,
@@ -5908,7 +5853,7 @@ struct DynamicSecretCreateGithubInput {
     github_app_private_key: Option<String>,
     #[schemars(description = "Base URL")]
     github_base_url: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "GitHub application installation id")]
     installation_id: Option<i64>,
@@ -5922,7 +5867,7 @@ struct DynamicSecretCreateGithubInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "If set, dry-run will be skipped [true/false]")]
     skip_dry_run: Option<bool>,
@@ -5944,15 +5889,15 @@ struct DynamicSecretCreateGithubInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateGitlabInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Gitlab access token")]
     gitlab_access_token: Option<String>,
@@ -5968,7 +5913,7 @@ struct DynamicSecretCreateGitlabInput {
     gitlab_url: Option<String>,
     #[schemars(description = "Gitlab group name, required for access-type=group")]
     group_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Gitlab project name, required for access-type=project")]
     installation_organization: Option<String>,
@@ -5978,7 +5923,7 @@ struct DynamicSecretCreateGitlabInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "If set, dry-run will be skipped [true/false]")]
     skip_dry_run: Option<bool>,
@@ -5996,15 +5941,15 @@ struct DynamicSecretCreateGitlabInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateGkeInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "GKE Service Account key file path")]
     gke_account_key: Option<String>,
@@ -6016,7 +5961,7 @@ struct DynamicSecretCreateGkeInput {
     gke_cluster_name: Option<String>,
     #[schemars(description = "GKE service account email")]
     gke_service_account_email: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -6024,7 +5969,7 @@ struct DynamicSecretCreateGkeInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -6063,15 +6008,15 @@ struct DynamicSecretCreateGoogleWorkspaceInput {
     access_mode: String,
     #[schemars(description = "Admin user email")]
     admin_email: String,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "For externally provided users, denotes the key-name of IdP claim to extract the username from")]
     fixed_user_claim_keyname: Option<String>,
@@ -6080,7 +6025,7 @@ struct DynamicSecretCreateGoogleWorkspaceInput {
     #[schemars(description = "A group email, relevant only for group access-mode")]
     group_email: Option<String>,
     group_role: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -6088,7 +6033,7 @@ struct DynamicSecretCreateGoogleWorkspaceInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -6123,7 +6068,7 @@ struct DynamicSecretCreateGoogleWorkspaceInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateHanaDbInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -6131,9 +6076,9 @@ struct DynamicSecretCreateHanaDbInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "HanaDb Name")]
     hana_dbname: Option<String>,
@@ -6149,7 +6094,7 @@ struct DynamicSecretCreateHanaDbInput {
     hanadb_revocation_statements: Option<String>,
     #[schemars(description = "HanaDb Username")]
     hanadb_username: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -6157,7 +6102,7 @@ struct DynamicSecretCreateHanaDbInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -6200,7 +6145,7 @@ struct DynamicSecretCreateHanaDbInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateK8sInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -6208,11 +6153,11 @@ struct DynamicSecretCreateK8sInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -6244,7 +6189,7 @@ struct DynamicSecretCreateK8sInput {
     k8s_service_account_type: Option<String>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -6289,7 +6234,7 @@ struct DynamicSecretCreateK8sInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateLdapInput {
     provider_type: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Bind DN")]
     bind_dn: Option<String>,
@@ -6301,9 +6246,9 @@ struct DynamicSecretCreateLdapInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Externally provided username [true/false]")]
     external_username: Option<String>,
@@ -6313,7 +6258,7 @@ struct DynamicSecretCreateLdapInput {
     group_dn: Option<String>,
     #[schemars(description = "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.")]
     host_provider: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -6325,7 +6270,7 @@ struct DynamicSecretCreateLdapInput {
     ldap_url: Option<String>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -6378,7 +6323,7 @@ struct DynamicSecretCreateLdapInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateMongoDbInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -6386,11 +6331,11 @@ struct DynamicSecretCreateMongoDbInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -6424,7 +6369,7 @@ struct DynamicSecretCreateMongoDbInput {
     mongodb_username: Option<String>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -6467,7 +6412,7 @@ struct DynamicSecretCreateMongoDbInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateMsSqlInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -6475,11 +6420,11 @@ struct DynamicSecretCreateMsSqlInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -6503,7 +6448,7 @@ struct DynamicSecretCreateMsSqlInput {
     mssql_username: Option<String>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -6548,7 +6493,7 @@ struct DynamicSecretCreateMsSqlInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateMySqlInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -6560,11 +6505,11 @@ struct DynamicSecretCreateMySqlInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -6586,7 +6531,7 @@ struct DynamicSecretCreateMySqlInput {
     mysql_username: Option<String>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -6633,7 +6578,7 @@ struct DynamicSecretCreateMySqlInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateOpenAiInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -6641,11 +6586,11 @@ struct DynamicSecretCreateOpenAiInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -6653,7 +6598,7 @@ struct DynamicSecretCreateOpenAiInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -6675,7 +6620,7 @@ struct DynamicSecretCreateOpenAiInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateOracleDbInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -6687,11 +6632,11 @@ struct DynamicSecretCreateOracleDbInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -6713,7 +6658,7 @@ struct DynamicSecretCreateOracleDbInput {
     oracle_service_name: Option<String>,
     #[schemars(description = "Oracle Username")]
     oracle_username: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -6752,17 +6697,17 @@ struct DynamicSecretCreateOracleDbInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreatePingInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -6770,7 +6715,7 @@ struct DynamicSecretCreatePingInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Ping Federate administrative port")]
     ping_administrative_port: Option<String>,
@@ -6822,7 +6767,7 @@ struct DynamicSecretCreatePingInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreatePostgreSqlInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "PostgreSQL Creation statements")]
     creation_statements: Option<String>,
@@ -6832,11 +6777,11 @@ struct DynamicSecretCreatePostgreSqlInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -6844,7 +6789,7 @@ struct DynamicSecretCreatePostgreSqlInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -6903,17 +6848,17 @@ struct DynamicSecretCreatePostgreSqlInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateRabbitMqInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -6921,7 +6866,7 @@ struct DynamicSecretCreateRabbitMqInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -6979,7 +6924,7 @@ struct DynamicSecretCreateRdpInput {
     provider_type: Option<String>,
     #[schemars(description = "AllowUserExtendSession")]
     allow_user_extend_session: Option<i64>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Block access to the parent target when using a linked target [true/false]. Empty keeps the existing value on update")]
     block_parent_target_access: Option<String>,
@@ -6989,9 +6934,9 @@ struct DynamicSecretCreateRdpInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for fixed-user-only=true)")]
     fixed_user_claim_keyname: Option<String>,
@@ -6999,7 +6944,7 @@ struct DynamicSecretCreateRdpInput {
     fixed_user_only: Option<String>,
     #[schemars(description = "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.")]
     host_provider: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -7007,7 +6952,7 @@ struct DynamicSecretCreateRdpInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -7072,7 +7017,7 @@ struct DynamicSecretCreateRdpInput {
 struct DynamicSecretCreateRedisInput {
     #[schemars(description = "A JSON array list of redis ACL rules to attach to the created user. For available rules see the ACL CAT command https://redis.io/commands/acl-cat By default the user will have permissions to read all keys '[\"~*\", \"+@read\"]'")]
     acl_rules: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -7080,13 +7025,13 @@ struct DynamicSecretCreateRedisInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Redis Host")]
     host: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -7094,7 +7039,7 @@ struct DynamicSecretCreateRedisInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Redis Password")]
     password: Option<String>,
@@ -7133,7 +7078,7 @@ struct DynamicSecretCreateRedisInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretCreateRedshiftInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Redshift Creation statements")]
     creation_statements: Option<String>,
@@ -7143,11 +7088,11 @@ struct DynamicSecretCreateRedshiftInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -7155,7 +7100,7 @@ struct DynamicSecretCreateRedshiftInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -7206,7 +7151,7 @@ struct DynamicSecretCreateSnowflakeInput {
     account_password: Option<String>,
     #[schemars(description = "Database Username")]
     account_username: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The authentication mode for the temporary user [password/key]")]
     auth_mode: Option<String>,
@@ -7218,11 +7163,11 @@ struct DynamicSecretCreateSnowflakeInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -7231,7 +7176,7 @@ struct DynamicSecretCreateSnowflakeInput {
     key_algo: Option<String>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -7272,7 +7217,7 @@ struct DynamicSecretCreateVenafiInput {
     allow_subdomains: Option<bool>,
     #[schemars(description = "Allowed domains")]
     allowed_domains: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Auto generated folder")]
     auto_generated_folder: Option<String>,
@@ -7282,11 +7227,11 @@ struct DynamicSecretCreateVenafiInput {
     description: Option<String>,
     #[schemars(description = "Automatic admin credentials rotation")]
     enable_admin_rotation: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -7294,7 +7239,7 @@ struct DynamicSecretCreateVenafiInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -7392,21 +7337,21 @@ struct DynamicSecretListInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretTmpCredsDeleteInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Host")]
     host: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Set output format to JSON")]
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Revoke All Temp Creds")]
     revoke_all: Option<bool>,
@@ -7424,19 +7369,19 @@ struct DynamicSecretTmpCredsDeleteInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretTmpCredsGetInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Set output format to JSON")]
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "If set, dry-run will be skipped [true/false]")]
     skip_dry_run: Option<bool>,
@@ -7448,15 +7393,15 @@ struct DynamicSecretTmpCredsGetInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretTmpCredsUpdateInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Host")]
     host: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Set output format to JSON")]
     json: Option<bool>,
@@ -7464,7 +7409,7 @@ struct DynamicSecretTmpCredsUpdateInput {
     name: String,
     #[schemars(description = "New TTL in Minutes")]
     new_ttl_min: i64,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "If set, dry-run will be skipped [true/false]")]
     skip_dry_run: Option<bool>,
@@ -7479,7 +7424,7 @@ struct DynamicSecretTmpCredsUpdateInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateAerospikeInput {
     aerospike_roles: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -7487,11 +7432,11 @@ struct DynamicSecretUpdateAerospikeInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -7501,7 +7446,7 @@ struct DynamicSecretUpdateAerospikeInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -7551,7 +7496,7 @@ struct DynamicSecretUpdateAliCloudInput {
     alicloud_user_policies: Option<String>,
     #[schemars(description = "Enable AliCloud RAM user programmatic access (relevant only for ram_user mode)")]
     alicloud_user_programmatic_access: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -7559,11 +7504,11 @@ struct DynamicSecretUpdateAliCloudInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -7573,7 +7518,7 @@ struct DynamicSecretUpdateAliCloudInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -7602,7 +7547,7 @@ struct DynamicSecretUpdateAliCloudInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateArtifactoryInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Artifactory Admin Name")]
     artifactory_admin_name: Option<String>,
@@ -7620,11 +7565,11 @@ struct DynamicSecretUpdateArtifactoryInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -7634,7 +7579,7 @@ struct DynamicSecretUpdateArtifactoryInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -7655,7 +7600,7 @@ struct DynamicSecretUpdateArtifactoryInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateAwsInput {
     access_mode: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Access Key ID")]
     aws_access_key_id: Option<String>,
@@ -7679,11 +7624,11 @@ struct DynamicSecretUpdateAwsInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -7693,7 +7638,7 @@ struct DynamicSecretUpdateAwsInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -7748,7 +7693,7 @@ struct DynamicSecretUpdateAwsInput {
 struct DynamicSecretUpdateAzureInput {
     #[schemars(description = "Azure App Object Id")]
     app_obj_id: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Azure AD administrative unit (relevant only when azure-user-portal-access=true)")]
     azure_administrative_unit: Option<String>,
@@ -7764,15 +7709,15 @@ struct DynamicSecretUpdateAzureInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "FixedUserClaimKeyname")]
     fixed_user_claim_keyname: Option<String>,
     #[schemars(description = "Fixed user")]
     fixed_user_only: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -7782,7 +7727,7 @@ struct DynamicSecretUpdateAzureInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -7831,7 +7776,7 @@ struct DynamicSecretUpdateAzureInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateCassandraInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Cassandra creation statements")]
     cassandra_creation_statements: Option<String>,
@@ -7849,11 +7794,11 @@ struct DynamicSecretUpdateCassandraInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -7863,7 +7808,7 @@ struct DynamicSecretUpdateCassandraInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -7898,7 +7843,7 @@ struct DynamicSecretUpdateCassandraInput {
 struct DynamicSecretUpdateCustomInput {
     #[schemars(description = "Define rotation interval in days")]
     admin_rotation_interval_days: Option<i64>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "URL of an endpoint that implements /sync/create method, for example https://webhook.example.com/sync/create")]
     create_sync_url: String,
@@ -7908,11 +7853,11 @@ struct DynamicSecretUpdateCustomInput {
     description: Option<String>,
     #[schemars(description = "Should admin credentials be rotated")]
     enable_admin_rotation: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -7922,7 +7867,7 @@ struct DynamicSecretUpdateCustomInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Secret payload to be sent with each create/revoke webhook request")]
     payload: Option<String>,
@@ -7948,7 +7893,7 @@ struct DynamicSecretUpdateCustomInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateDockerhubInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -7960,11 +7905,11 @@ struct DynamicSecretUpdateDockerhubInput {
     dockerhub_token_scopes: Option<String>,
     #[schemars(description = "DockerhubUsername is the name of the user in dockerhub")]
     dockerhub_username: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -7974,7 +7919,7 @@ struct DynamicSecretUpdateDockerhubInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -7994,7 +7939,7 @@ struct DynamicSecretUpdateDockerhubInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateEksInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -8014,11 +7959,11 @@ struct DynamicSecretUpdateEksInput {
     eks_region: Option<String>,
     #[schemars(description = "Secret Access Key")]
     eks_secret_access_key: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -8028,7 +7973,7 @@ struct DynamicSecretUpdateEksInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -8065,7 +8010,7 @@ struct DynamicSecretUpdateEksInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateGcpInput {
     access_type: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -8073,9 +8018,9 @@ struct DynamicSecretUpdateGcpInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "For externally provided users, denotes the key-name of IdP claim to extract the username from (Relevant only when --access-type=external)")]
     fixed_user_claim_keyname: Option<String>,
@@ -8090,7 +8035,7 @@ struct DynamicSecretUpdateGcpInput {
     gcp_sa_email: Option<String>,
     #[schemars(description = "Access token scopes list, e.g. scope1,scope2 (Relevant only when --access-type=sa; required when --gcp-cred-type=token)")]
     gcp_token_scopes: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -8100,7 +8045,7 @@ struct DynamicSecretUpdateGcpInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -8136,15 +8081,15 @@ struct DynamicSecretUpdateGcpInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateGithubInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Github app id")]
     github_app_id: Option<i64>,
@@ -8152,7 +8097,7 @@ struct DynamicSecretUpdateGithubInput {
     github_app_private_key: Option<String>,
     #[schemars(description = "Base URL")]
     github_base_url: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "GitHub application installation id")]
     installation_id: Option<i64>,
@@ -8168,7 +8113,7 @@ struct DynamicSecretUpdateGithubInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "If set, dry-run will be skipped [true/false]")]
     skip_dry_run: Option<bool>,
@@ -8190,15 +8135,15 @@ struct DynamicSecretUpdateGithubInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateGitlabInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Gitlab access token")]
     gitlab_access_token: Option<String>,
@@ -8214,7 +8159,7 @@ struct DynamicSecretUpdateGitlabInput {
     gitlab_url: Option<String>,
     #[schemars(description = "Gitlab group name, required for access-type=group")]
     group_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Gitlab project name, required for access-type=project")]
     installation_organization: Option<String>,
@@ -8226,7 +8171,7 @@ struct DynamicSecretUpdateGitlabInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "If set, dry-run will be skipped [true/false]")]
     skip_dry_run: Option<bool>,
@@ -8244,15 +8189,15 @@ struct DynamicSecretUpdateGitlabInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateGkeInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "GKE Service Account key file path")]
     gke_account_key: Option<String>,
@@ -8264,7 +8209,7 @@ struct DynamicSecretUpdateGkeInput {
     gke_cluster_name: Option<String>,
     #[schemars(description = "GKE service account email")]
     gke_service_account_email: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -8274,7 +8219,7 @@ struct DynamicSecretUpdateGkeInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -8313,15 +8258,15 @@ struct DynamicSecretUpdateGoogleWorkspaceInput {
     access_mode: String,
     #[schemars(description = "Admin user email")]
     admin_email: String,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "For externally provided users, denotes the key-name of IdP claim to extract the username from")]
     fixed_user_claim_keyname: Option<String>,
@@ -8330,7 +8275,7 @@ struct DynamicSecretUpdateGoogleWorkspaceInput {
     #[schemars(description = "A group email, relevant only for group access-mode")]
     group_email: Option<String>,
     group_role: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -8340,7 +8285,7 @@ struct DynamicSecretUpdateGoogleWorkspaceInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -8375,7 +8320,7 @@ struct DynamicSecretUpdateGoogleWorkspaceInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateHanaDbInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -8383,9 +8328,9 @@ struct DynamicSecretUpdateHanaDbInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "HanaDb Name")]
     hana_dbname: Option<String>,
@@ -8401,7 +8346,7 @@ struct DynamicSecretUpdateHanaDbInput {
     hanadb_revocation_statements: Option<String>,
     #[schemars(description = "HanaDb Username")]
     hanadb_username: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -8411,7 +8356,7 @@ struct DynamicSecretUpdateHanaDbInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -8454,7 +8399,7 @@ struct DynamicSecretUpdateHanaDbInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateK8sInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -8462,11 +8407,11 @@ struct DynamicSecretUpdateK8sInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -8500,7 +8445,7 @@ struct DynamicSecretUpdateK8sInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -8545,7 +8490,7 @@ struct DynamicSecretUpdateK8sInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateLdapInput {
     provider_type: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Bind DN")]
     bind_dn: Option<String>,
@@ -8557,9 +8502,9 @@ struct DynamicSecretUpdateLdapInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Externally provided username [true/false]")]
     external_username: Option<String>,
@@ -8569,7 +8514,7 @@ struct DynamicSecretUpdateLdapInput {
     group_dn: Option<String>,
     #[schemars(description = "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.")]
     host_provider: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -8583,7 +8528,7 @@ struct DynamicSecretUpdateLdapInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -8636,7 +8581,7 @@ struct DynamicSecretUpdateLdapInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateMongoDbInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -8644,11 +8589,11 @@ struct DynamicSecretUpdateMongoDbInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -8684,7 +8629,7 @@ struct DynamicSecretUpdateMongoDbInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -8727,7 +8672,7 @@ struct DynamicSecretUpdateMongoDbInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateMsSqlInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -8735,11 +8680,11 @@ struct DynamicSecretUpdateMsSqlInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -8765,7 +8710,7 @@ struct DynamicSecretUpdateMsSqlInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -8810,7 +8755,7 @@ struct DynamicSecretUpdateMsSqlInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateMySqlInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -8822,11 +8767,11 @@ struct DynamicSecretUpdateMySqlInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -8850,7 +8795,7 @@ struct DynamicSecretUpdateMySqlInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -8897,7 +8842,7 @@ struct DynamicSecretUpdateMySqlInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateOpenAiInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -8905,11 +8850,11 @@ struct DynamicSecretUpdateOpenAiInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -8919,7 +8864,7 @@ struct DynamicSecretUpdateOpenAiInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -8941,7 +8886,7 @@ struct DynamicSecretUpdateOpenAiInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateOracleDbInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -8953,11 +8898,11 @@ struct DynamicSecretUpdateOracleDbInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -8981,7 +8926,7 @@ struct DynamicSecretUpdateOracleDbInput {
     oracle_service_name: Option<String>,
     #[schemars(description = "Oracle Username")]
     oracle_username: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -9020,17 +8965,17 @@ struct DynamicSecretUpdateOracleDbInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdatePingInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -9040,7 +8985,7 @@ struct DynamicSecretUpdatePingInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Ping Federate administrative port")]
     ping_administrative_port: Option<String>,
@@ -9092,7 +9037,7 @@ struct DynamicSecretUpdatePingInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdatePostgreSqlInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "PostgreSQL Creation statements")]
     creation_statements: Option<String>,
@@ -9102,11 +9047,11 @@ struct DynamicSecretUpdatePostgreSqlInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -9116,7 +9061,7 @@ struct DynamicSecretUpdatePostgreSqlInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -9175,17 +9120,17 @@ struct DynamicSecretUpdatePostgreSqlInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateRabbitMqInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -9195,7 +9140,7 @@ struct DynamicSecretUpdateRabbitMqInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -9253,7 +9198,7 @@ struct DynamicSecretUpdateRdpInput {
     provider_type: Option<String>,
     #[schemars(description = "AllowUserExtendSession")]
     allow_user_extend_session: Option<i64>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Block access to the parent target when using a linked target [true/false]. Empty keeps the existing value on update")]
     block_parent_target_access: Option<String>,
@@ -9263,9 +9208,9 @@ struct DynamicSecretUpdateRdpInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for fixed-user-only=true)")]
     fixed_user_claim_keyname: Option<String>,
@@ -9273,7 +9218,7 @@ struct DynamicSecretUpdateRdpInput {
     fixed_user_only: Option<String>,
     #[schemars(description = "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.")]
     host_provider: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -9283,7 +9228,7 @@ struct DynamicSecretUpdateRdpInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -9348,7 +9293,7 @@ struct DynamicSecretUpdateRdpInput {
 struct DynamicSecretUpdateRedisInput {
     #[schemars(description = "A JSON array list of redis ACL rules to attach to the created user. For available rules see the ACL CAT command https://redis.io/commands/acl-cat By default the user will have permissions to read all keys '[\"~*\", \"+@read\"]'")]
     acl_rules: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -9356,13 +9301,13 @@ struct DynamicSecretUpdateRedisInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Redis Host")]
     host: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -9372,7 +9317,7 @@ struct DynamicSecretUpdateRedisInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Redis Password")]
     password: Option<String>,
@@ -9411,7 +9356,7 @@ struct DynamicSecretUpdateRedisInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct DynamicSecretUpdateRedshiftInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Redshift Creation statements")]
     creation_statements: Option<String>,
@@ -9421,11 +9366,11 @@ struct DynamicSecretUpdateRedshiftInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -9435,7 +9380,7 @@ struct DynamicSecretUpdateRedshiftInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -9486,7 +9431,7 @@ struct DynamicSecretUpdateSnowflakeInput {
     account_password: Option<String>,
     #[schemars(description = "Database Username")]
     account_username: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The authentication mode for the temporary user [password/key]")]
     auth_mode: Option<String>,
@@ -9498,11 +9443,11 @@ struct DynamicSecretUpdateSnowflakeInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -9513,7 +9458,7 @@ struct DynamicSecretUpdateSnowflakeInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -9554,7 +9499,7 @@ struct DynamicSecretUpdateVenafiInput {
     allow_subdomains: Option<bool>,
     #[schemars(description = "Allowed domains")]
     allowed_domains: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Auto generated folder")]
     auto_generated_folder: Option<String>,
@@ -9564,11 +9509,11 @@ struct DynamicSecretUpdateVenafiInput {
     description: Option<String>,
     #[schemars(description = "Automatic admin credentials rotation")]
     enable_admin_rotation: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -9578,7 +9523,7 @@ struct DynamicSecretUpdateVenafiInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -9796,7 +9741,7 @@ struct EventForwarderCreateEmailInput {
     description: Option<String>,
     #[schemars(description = "A comma seperated list of email addresses to send event to")]
     email_to: Option<String>,
-    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
+    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
     event_types: Option<Vec<String>>,
     #[schemars(description = "Rate of periodic runner repetition in hours")]
     every: Option<String>,
@@ -9841,7 +9786,7 @@ struct EventForwarderCreateServiceNowInput {
     client_secret: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
+    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
     event_types: Option<Vec<String>>,
     #[schemars(description = "Rate of periodic runner repetition in hours")]
     every: Option<String>,
@@ -9874,7 +9819,7 @@ struct EventForwarderCreateSlackInput {
     auth_methods_event_source_locations: Option<Vec<String>>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
+    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
     event_types: Option<Vec<String>>,
     #[schemars(description = "Rate of periodic runner repetition in hours")]
     every: Option<String>,
@@ -9905,7 +9850,7 @@ struct EventForwarderCreateTeamsInput {
     auth_methods_event_source_locations: Option<Vec<String>>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
+    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
     event_types: Option<Vec<String>>,
     #[schemars(description = "Rate of periodic runner repetition in hours")]
     every: Option<String>,
@@ -9942,7 +9887,7 @@ struct EventForwarderCreateWebhookInput {
     client_cert_data: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
+    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
     event_types: Option<Vec<String>>,
     #[schemars(description = "Rate of periodic runner repetition in hours")]
     every: Option<String>,
@@ -10009,7 +9954,7 @@ struct EventForwarderUpdateEmailInput {
     email_to: Option<String>,
     #[schemars(description = "Enable/Disable Event Forwarder [true/false]")]
     enable: Option<String>,
-    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
+    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
     event_types: Option<Vec<String>>,
     #[schemars(description = "Event sources")]
     gateways_event_source_locations: Vec<String>,
@@ -10057,7 +10002,7 @@ struct EventForwarderUpdateServiceNowInput {
     description: Option<String>,
     #[schemars(description = "Enable/Disable Event Forwarder [true/false]")]
     enable: Option<String>,
-    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
+    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
     event_types: Option<Vec<String>>,
     #[schemars(description = "Event sources")]
     gateways_event_source_locations: Vec<String>,
@@ -10093,7 +10038,7 @@ struct EventForwarderUpdateSlackInput {
     description: Option<String>,
     #[schemars(description = "Enable/Disable Event Forwarder [true/false]")]
     enable: Option<String>,
-    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
+    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
     event_types: Option<Vec<String>>,
     #[schemars(description = "Event sources")]
     gateways_event_source_locations: Vec<String>,
@@ -10127,7 +10072,7 @@ struct EventForwarderUpdateTeamsInput {
     description: Option<String>,
     #[schemars(description = "Enable/Disable Event Forwarder [true/false]")]
     enable: Option<String>,
-    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
+    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
     event_types: Option<Vec<String>>,
     #[schemars(description = "Event sources")]
     gateways_event_source_locations: Vec<String>,
@@ -10167,7 +10112,7 @@ struct EventForwarderUpdateWebhookInput {
     description: Option<String>,
     #[schemars(description = "Enable/Disable Event Forwarder [true/false]")]
     enable: Option<String>,
-    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, rotated-secret-partial-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
+    #[schemars(description = "List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]")]
     event_types: Option<Vec<String>>,
     #[schemars(description = "Event sources")]
     gateways_event_source_locations: Vec<String>,
@@ -10366,7 +10311,7 @@ struct GatewayCreateAllowedAccessInput {
     json: Option<bool>,
     #[schemars(description = "Allowed access name")]
     name: String,
-    #[schemars(description = "Permissions  Comma-seperated list of permissions for this allowed access. Available permissions: [defaults,classic_keys,automatic_migration,ldap_auth,kerberos_auth,dynamic_secret,k8s_auth,log_forwarding,zero_knowledge_encryption,rotated_secret,caching,event_forwarding,admin,kmip,general,sra_config,hsm,acme,scep,sdr,rotate_secret_value]")]
+    #[schemars(description = "Permissions  Comma-seperated list of permissions for this allowed access. Available permissions: [defaults,targets,classic_keys,automatic_migration,ldap_auth,kerberos_auth,dynamic_secret,k8s_auth,log_forwarding,zero_knowledge_encryption,rotated_secret,caching,event_forwarding,admin,kmip,general,sra_config,hsm,acme,scep,sdr,rotate_secret_value]")]
     permissions: Option<String>,
     #[schemars(description = "Sub claims key/val of sub claims, e.g group=admins,developers")]
     sub_claims: Option<serde_json::Value>,
@@ -10569,7 +10514,7 @@ struct GatewayCreateMigrationInput {
     skip_dry_run: Option<String>,
     #[schemars(description = "Target location in Akeyless for imported secrets")]
     target_location: String,
-    #[schemars(description = "Name of an existing target whose credentials the migration uses instead of typed-in credentials (relevant only for AWS, Azure Key Vault, GCP, HashiCorp Vault and K8s migrations)")]
+    #[schemars(description = "Name of existing target to use to create the migration")]
     target_name: Option<String>,
     #[schemars(description = "Authentication token (see `/auth` and `/configure`)")]
     token: Option<String>,
@@ -10587,19 +10532,19 @@ struct GatewayCreateMigrationInput {
 struct GatewayCreateProducerRedisInput {
     #[schemars(description = "A JSON array list of redis ACL rules to attach to the created user. For available rules see the ACL CAT command https://redis.io/commands/acl-cat By default the user will have permissions to read all keys '[\"~*\", \"+@read\"]'")]
     acl_rules: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Redis Host")]
     host: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -10607,7 +10552,7 @@ struct GatewayCreateProducerRedisInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Redis Password")]
     password: Option<String>,
@@ -10646,7 +10591,7 @@ struct GatewayCreateProducerRedisInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerArtifactoryInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Artifactory Admin Name")]
     artifactory_admin_name: Option<String>,
@@ -10662,11 +10607,11 @@ struct GatewayCreateProducerArtifactoryInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -10674,7 +10619,7 @@ struct GatewayCreateProducerArtifactoryInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -10695,7 +10640,7 @@ struct GatewayCreateProducerArtifactoryInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerAwsInput {
     access_mode: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Access Key ID")]
     aws_access_key_id: Option<String>,
@@ -10717,11 +10662,11 @@ struct GatewayCreateProducerAwsInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -10729,7 +10674,7 @@ struct GatewayCreateProducerAwsInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -10784,7 +10729,7 @@ struct GatewayCreateProducerAwsInput {
 struct GatewayCreateProducerAzureInput {
     #[schemars(description = "Azure App Object Id")]
     app_obj_id: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Azure AD administrative unit (relevant only when azure-user-portal-access=true)")]
     azure_administrative_unit: Option<String>,
@@ -10798,15 +10743,15 @@ struct GatewayCreateProducerAzureInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "FixedUserClaimKeyname")]
     fixed_user_claim_keyname: Option<String>,
     #[schemars(description = "Fixed user")]
     fixed_user_only: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -10814,7 +10759,7 @@ struct GatewayCreateProducerAzureInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -10863,7 +10808,7 @@ struct GatewayCreateProducerAzureInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerCassandraInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Cassandra creation statements")]
     cassandra_creation_statements: Option<String>,
@@ -10879,11 +10824,11 @@ struct GatewayCreateProducerCassandraInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -10891,7 +10836,7 @@ struct GatewayCreateProducerCassandraInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -10930,7 +10875,7 @@ struct GatewayCreateProducerVenafiInput {
     allow_subdomains: Option<bool>,
     #[schemars(description = "Allowed domains")]
     allowed_domains: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Auto generated folder")]
     auto_generated_folder: Option<String>,
@@ -10938,11 +10883,11 @@ struct GatewayCreateProducerVenafiInput {
     delete_protection: Option<String>,
     #[schemars(description = "Automatic admin credentials rotation")]
     enable_admin_rotation: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -10950,7 +10895,7 @@ struct GatewayCreateProducerVenafiInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -10992,7 +10937,7 @@ struct GatewayCreateProducerVenafiInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerChefInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Organizations")]
     chef_orgs: Option<String>,
@@ -11006,11 +10951,11 @@ struct GatewayCreateProducerChefInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -11018,7 +10963,7 @@ struct GatewayCreateProducerChefInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -11051,7 +10996,7 @@ struct GatewayCreateProducerChefInput {
 struct GatewayCreateProducerCustomInput {
     #[schemars(description = "Define rotation interval in days")]
     admin_rotation_interval_days: Option<i64>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "URL of an endpoint that implements /sync/create method, for example https://webhook.example.com/sync/create")]
     create_sync_url: String,
@@ -11059,11 +11004,11 @@ struct GatewayCreateProducerCustomInput {
     delete_protection: Option<String>,
     #[schemars(description = "Should admin credentials be rotated")]
     enable_admin_rotation: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -11071,7 +11016,7 @@ struct GatewayCreateProducerCustomInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Secret payload to be sent with each create/revoke webhook request")]
     payload: Option<String>,
@@ -11097,7 +11042,7 @@ struct GatewayCreateProducerCustomInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerDockerhubInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -11107,11 +11052,11 @@ struct GatewayCreateProducerDockerhubInput {
     dockerhub_token_scopes: Option<String>,
     #[schemars(description = "DockerhubUsername is the name of the user in dockerhub")]
     dockerhub_username: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -11119,7 +11064,7 @@ struct GatewayCreateProducerDockerhubInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -11139,7 +11084,7 @@ struct GatewayCreateProducerDockerhubInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerEksInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -11157,11 +11102,11 @@ struct GatewayCreateProducerEksInput {
     eks_region: Option<String>,
     #[schemars(description = "Secret Access Key")]
     eks_secret_access_key: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -11169,7 +11114,7 @@ struct GatewayCreateProducerEksInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -11206,15 +11151,15 @@ struct GatewayCreateProducerEksInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerGcpInput {
     access_type: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "For externally provided users, denotes the key-name of IdP claim to extract the username from (Relevant only when --access-type=external)")]
     fixed_user_claim_keyname: Option<String>,
@@ -11229,7 +11174,7 @@ struct GatewayCreateProducerGcpInput {
     gcp_sa_email: Option<String>,
     #[schemars(description = "Access token scopes list, e.g. scope1,scope2 (Relevant only when --access-type=sa; required when --gcp-cred-type=token)")]
     gcp_token_scopes: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -11237,7 +11182,7 @@ struct GatewayCreateProducerGcpInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -11273,13 +11218,13 @@ struct GatewayCreateProducerGcpInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerGithubInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Github app id")]
     github_app_id: Option<i64>,
@@ -11287,7 +11232,7 @@ struct GatewayCreateProducerGithubInput {
     github_app_private_key: Option<String>,
     #[schemars(description = "Base URL")]
     github_base_url: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "GitHub application installation id")]
     installation_id: Option<i64>,
@@ -11301,7 +11246,7 @@ struct GatewayCreateProducerGithubInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "If set, dry-run will be skipped [true/false]")]
     skip_dry_run: Option<bool>,
@@ -11323,13 +11268,13 @@ struct GatewayCreateProducerGithubInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerGkeInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "GKE Service Account key file path")]
     gke_account_key: Option<String>,
@@ -11341,7 +11286,7 @@ struct GatewayCreateProducerGkeInput {
     gke_cluster_name: Option<String>,
     #[schemars(description = "GKE service account email")]
     gke_service_account_email: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -11349,7 +11294,7 @@ struct GatewayCreateProducerGkeInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -11385,15 +11330,15 @@ struct GatewayCreateProducerGkeInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerHanaDbInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "HanaDb Name")]
     hana_dbname: Option<String>,
@@ -11409,7 +11354,7 @@ struct GatewayCreateProducerHanaDbInput {
     hanadb_revocation_statements: Option<String>,
     #[schemars(description = "HanaDb Username")]
     hanadb_username: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -11417,7 +11362,7 @@ struct GatewayCreateProducerHanaDbInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -11460,17 +11405,17 @@ struct GatewayCreateProducerHanaDbInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerNativeK8sInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -11502,7 +11447,7 @@ struct GatewayCreateProducerNativeK8sInput {
     k8s_service_account_type: Option<String>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -11547,7 +11492,7 @@ struct GatewayCreateProducerNativeK8sInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerLdapInput {
     provider_type: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Bind DN")]
     bind_dn: Option<String>,
@@ -11557,9 +11502,9 @@ struct GatewayCreateProducerLdapInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Externally provided username [true/false]")]
     external_username: Option<String>,
@@ -11569,7 +11514,7 @@ struct GatewayCreateProducerLdapInput {
     group_dn: Option<String>,
     #[schemars(description = "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.")]
     host_provider: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -11581,7 +11526,7 @@ struct GatewayCreateProducerLdapInput {
     ldap_url: Option<String>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -11634,17 +11579,17 @@ struct GatewayCreateProducerLdapInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerMongoInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -11678,7 +11623,7 @@ struct GatewayCreateProducerMongoInput {
     mongodb_username: Option<String>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -11721,17 +11666,17 @@ struct GatewayCreateProducerMongoInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerMssqlInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -11755,7 +11700,7 @@ struct GatewayCreateProducerMssqlInput {
     mssql_username: Option<String>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -11800,7 +11745,7 @@ struct GatewayCreateProducerMssqlInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerMySqlInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -11810,11 +11755,11 @@ struct GatewayCreateProducerMySqlInput {
     db_server_name: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -11836,7 +11781,7 @@ struct GatewayCreateProducerMySqlInput {
     mysql_username: Option<String>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -11883,7 +11828,7 @@ struct GatewayCreateProducerMySqlInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerOracleDbInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -11893,11 +11838,11 @@ struct GatewayCreateProducerOracleDbInput {
     db_server_name: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -11919,7 +11864,7 @@ struct GatewayCreateProducerOracleDbInput {
     oracle_service_name: Option<String>,
     #[schemars(description = "Oracle Username")]
     oracle_username: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -11958,15 +11903,15 @@ struct GatewayCreateProducerOracleDbInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerPingInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -11974,7 +11919,7 @@ struct GatewayCreateProducerPingInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Ping Federate administrative port")]
     ping_administrative_port: Option<String>,
@@ -12026,7 +11971,7 @@ struct GatewayCreateProducerPingInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerPostgreSqlInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "PostgreSQL Creation statements")]
     creation_statements: Option<String>,
@@ -12034,11 +11979,11 @@ struct GatewayCreateProducerPostgreSqlInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -12046,7 +11991,7 @@ struct GatewayCreateProducerPostgreSqlInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -12105,15 +12050,15 @@ struct GatewayCreateProducerPostgreSqlInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerRabbitMqInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -12121,7 +12066,7 @@ struct GatewayCreateProducerRabbitMqInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -12179,7 +12124,7 @@ struct GatewayCreateProducerRdpInput {
     provider_type: Option<String>,
     #[schemars(description = "AllowUserExtendSession")]
     allow_user_extend_session: Option<i64>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Block access to the parent target when using a linked target [true/false]. Empty keeps the existing value on update")]
     block_parent_target_access: Option<String>,
@@ -12187,9 +12132,9 @@ struct GatewayCreateProducerRdpInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for fixed-user-only=true)")]
     fixed_user_claim_keyname: Option<String>,
@@ -12197,7 +12142,7 @@ struct GatewayCreateProducerRdpInput {
     fixed_user_only: Option<String>,
     #[schemars(description = "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.")]
     host_provider: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -12205,7 +12150,7 @@ struct GatewayCreateProducerRdpInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -12268,7 +12213,7 @@ struct GatewayCreateProducerRdpInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayCreateProducerRedshiftInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Redshift Creation statements")]
     creation_statements: Option<String>,
@@ -12276,11 +12221,11 @@ struct GatewayCreateProducerRedshiftInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -12288,7 +12233,7 @@ struct GatewayCreateProducerRedshiftInput {
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -12339,7 +12284,7 @@ struct GatewayCreateProducerSnowflakeInput {
     account_password: Option<String>,
     #[schemars(description = "Database Username")]
     account_username: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The authentication mode for the temporary user [password/key]")]
     auth_mode: Option<String>,
@@ -12349,11 +12294,11 @@ struct GatewayCreateProducerSnowflakeInput {
     db_name: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -12362,7 +12307,7 @@ struct GatewayCreateProducerSnowflakeInput {
     key_algo: Option<String>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -12447,19 +12392,19 @@ struct GatewayDeleteMigrationInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayDeleteProducerInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Set output format to JSON")]
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "If set, dry-run will be skipped [true/false]")]
     skip_dry_run: Option<bool>,
@@ -12567,19 +12512,19 @@ struct GatewayGetMigrationInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayGetProducerInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Set output format to JSON")]
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "If set, dry-run will be skipped [true/false]")]
     skip_dry_run: Option<bool>,
@@ -12591,19 +12536,19 @@ struct GatewayGetProducerInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayGetTmpUsersInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Set output format to JSON")]
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "If set, dry-run will be skipped [true/false]")]
     skip_dry_run: Option<bool>,
@@ -12705,21 +12650,21 @@ struct GatewayStatusMigrationInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayRevokeTmpUsersInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Host")]
     host: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Set output format to JSON")]
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Revoke All Temp Creds")]
     revoke_all: Option<bool>,
@@ -12752,19 +12697,19 @@ struct RotateSecretInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayStartProducerInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Set output format to JSON")]
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "If set, dry-run will be skipped [true/false]")]
     skip_dry_run: Option<bool>,
@@ -12776,19 +12721,19 @@ struct GatewayStartProducerInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayStopProducerInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Set output format to JSON")]
     json: Option<bool>,
     #[schemars(description = "Dynamic secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "If set, dry-run will be skipped [true/false]")]
     skip_dry_run: Option<bool>,
@@ -12827,7 +12772,7 @@ struct GatewayUpdateAllowedAccessInput {
     name: String,
     #[schemars(description = "New allowed access name")]
     new_name: Option<String>,
-    #[schemars(description = "Permissions  Comma-seperated list of permissions for this allowed access. Available permissions: [defaults,classic_keys,automatic_migration,ldap_auth,kerberos_auth,dynamic_secret,k8s_auth,log_forwarding,zero_knowledge_encryption,rotated_secret,caching,event_forwarding,admin,kmip,general,sra_config,hsm,acme,scep,sdr,rotate_secret_value]")]
+    #[schemars(description = "Permissions  Comma-seperated list of permissions for this allowed access. Available permissions: [defaults,targets,classic_keys,automatic_migration,ldap_auth,kerberos_auth,dynamic_secret,k8s_auth,log_forwarding,zero_knowledge_encryption,rotated_secret,caching,event_forwarding,admin,kmip,general,sra_config,hsm,acme,scep,sdr,rotate_secret_value]")]
     permissions: Option<String>,
     #[schemars(description = "Sub claims key/val of sub claims, e.g group=admins,developers")]
     sub_claims: Option<serde_json::Value>,
@@ -13458,7 +13403,7 @@ struct GatewayUpdateMigrationInput {
     skip_dry_run: Option<String>,
     #[schemars(description = "Target location in Akeyless for imported secrets")]
     target_location: String,
-    #[schemars(description = "Name of an existing target whose credentials the migration uses instead of typed-in credentials (relevant only for AWS, Azure Key Vault, GCP, HashiCorp Vault and K8s migrations)")]
+    #[schemars(description = "Name of existing target to use to create the migration")]
     target_name: Option<String>,
     #[schemars(description = "Authentication token (see `/auth` and `/configure`)")]
     token: Option<String>,
@@ -13472,7 +13417,7 @@ struct GatewayUpdateMigrationInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerArtifactoryInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Artifactory Admin Name")]
     artifactory_admin_name: Option<String>,
@@ -13488,11 +13433,11 @@ struct GatewayUpdateProducerArtifactoryInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -13502,7 +13447,7 @@ struct GatewayUpdateProducerArtifactoryInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -13523,7 +13468,7 @@ struct GatewayUpdateProducerArtifactoryInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerAwsInput {
     access_mode: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Access Key ID")]
     aws_access_key_id: Option<String>,
@@ -13545,11 +13490,11 @@ struct GatewayUpdateProducerAwsInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -13559,7 +13504,7 @@ struct GatewayUpdateProducerAwsInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -13614,7 +13559,7 @@ struct GatewayUpdateProducerAwsInput {
 struct GatewayUpdateProducerAzureInput {
     #[schemars(description = "Azure App Object Id")]
     app_obj_id: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Azure AD administrative unit (relevant only when azure-user-portal-access=true)")]
     azure_administrative_unit: Option<String>,
@@ -13628,15 +13573,15 @@ struct GatewayUpdateProducerAzureInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "FixedUserClaimKeyname")]
     fixed_user_claim_keyname: Option<String>,
     #[schemars(description = "Fixed user")]
     fixed_user_only: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -13646,7 +13591,7 @@ struct GatewayUpdateProducerAzureInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -13695,7 +13640,7 @@ struct GatewayUpdateProducerAzureInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerCassandraInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Cassandra creation statements")]
     cassandra_creation_statements: Option<String>,
@@ -13711,11 +13656,11 @@ struct GatewayUpdateProducerCassandraInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -13725,7 +13670,7 @@ struct GatewayUpdateProducerCassandraInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -13764,7 +13709,7 @@ struct GatewayUpdateProducerVenafiInput {
     allow_subdomains: Option<bool>,
     #[schemars(description = "Allowed domains")]
     allowed_domains: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Auto generated folder")]
     auto_generated_folder: Option<String>,
@@ -13772,11 +13717,11 @@ struct GatewayUpdateProducerVenafiInput {
     delete_protection: Option<String>,
     #[schemars(description = "Automatic admin credentials rotation")]
     enable_admin_rotation: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -13786,7 +13731,7 @@ struct GatewayUpdateProducerVenafiInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -13828,7 +13773,7 @@ struct GatewayUpdateProducerVenafiInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerChefInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Organizations")]
     chef_orgs: Option<String>,
@@ -13842,11 +13787,11 @@ struct GatewayUpdateProducerChefInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -13856,7 +13801,7 @@ struct GatewayUpdateProducerChefInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -13889,7 +13834,7 @@ struct GatewayUpdateProducerChefInput {
 struct GatewayUpdateProducerCustomInput {
     #[schemars(description = "Define rotation interval in days")]
     admin_rotation_interval_days: Option<i64>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "URL of an endpoint that implements /sync/create method, for example https://webhook.example.com/sync/create")]
     create_sync_url: String,
@@ -13897,11 +13842,11 @@ struct GatewayUpdateProducerCustomInput {
     delete_protection: Option<String>,
     #[schemars(description = "Should admin credentials be rotated")]
     enable_admin_rotation: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -13911,7 +13856,7 @@ struct GatewayUpdateProducerCustomInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Secret payload to be sent with each create/revoke webhook request")]
     payload: Option<String>,
@@ -13937,7 +13882,7 @@ struct GatewayUpdateProducerCustomInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerDockerhubInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -13947,11 +13892,11 @@ struct GatewayUpdateProducerDockerhubInput {
     dockerhub_token_scopes: Option<String>,
     #[schemars(description = "DockerhubUsername is the name of the user in dockerhub")]
     dockerhub_username: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -13961,7 +13906,7 @@ struct GatewayUpdateProducerDockerhubInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -13981,7 +13926,7 @@ struct GatewayUpdateProducerDockerhubInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerEksInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -13999,11 +13944,11 @@ struct GatewayUpdateProducerEksInput {
     eks_region: Option<String>,
     #[schemars(description = "Secret Access Key")]
     eks_secret_access_key: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -14013,7 +13958,7 @@ struct GatewayUpdateProducerEksInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -14050,15 +13995,15 @@ struct GatewayUpdateProducerEksInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerGcpInput {
     access_type: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "For externally provided users, denotes the key-name of IdP claim to extract the username from (Relevant only when --access-type=external)")]
     fixed_user_claim_keyname: Option<String>,
@@ -14073,7 +14018,7 @@ struct GatewayUpdateProducerGcpInput {
     gcp_sa_email: Option<String>,
     #[schemars(description = "Access token scopes list, e.g. scope1,scope2 (Relevant only when --access-type=sa; required when --gcp-cred-type=token)")]
     gcp_token_scopes: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -14083,7 +14028,7 @@ struct GatewayUpdateProducerGcpInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -14119,13 +14064,13 @@ struct GatewayUpdateProducerGcpInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerGithubInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Github app id")]
     github_app_id: Option<i64>,
@@ -14133,7 +14078,7 @@ struct GatewayUpdateProducerGithubInput {
     github_app_private_key: Option<String>,
     #[schemars(description = "Base URL")]
     github_base_url: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "GitHub application installation id")]
     installation_id: Option<i64>,
@@ -14149,7 +14094,7 @@ struct GatewayUpdateProducerGithubInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "If set, dry-run will be skipped [true/false]")]
     skip_dry_run: Option<bool>,
@@ -14171,13 +14116,13 @@ struct GatewayUpdateProducerGithubInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerGkeInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "GKE Service Account key file path")]
     gke_account_key: Option<String>,
@@ -14189,7 +14134,7 @@ struct GatewayUpdateProducerGkeInput {
     gke_cluster_name: Option<String>,
     #[schemars(description = "GKE service account email")]
     gke_service_account_email: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -14199,7 +14144,7 @@ struct GatewayUpdateProducerGkeInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -14235,15 +14180,15 @@ struct GatewayUpdateProducerGkeInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerHanaDbInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "HanaDb Name")]
     hana_dbname: Option<String>,
@@ -14259,7 +14204,7 @@ struct GatewayUpdateProducerHanaDbInput {
     hanadb_revocation_statements: Option<String>,
     #[schemars(description = "HanaDb Username")]
     hanadb_username: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -14269,7 +14214,7 @@ struct GatewayUpdateProducerHanaDbInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -14312,17 +14257,17 @@ struct GatewayUpdateProducerHanaDbInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerNativeK8sInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -14356,7 +14301,7 @@ struct GatewayUpdateProducerNativeK8sInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Dynamic producer encryption key")]
     producer_encryption_key_name: Option<String>,
@@ -14401,7 +14346,7 @@ struct GatewayUpdateProducerNativeK8sInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerLdapInput {
     provider_type: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Bind DN")]
     bind_dn: Option<String>,
@@ -14411,9 +14356,9 @@ struct GatewayUpdateProducerLdapInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Externally provided username [true/false]")]
     external_username: Option<String>,
@@ -14423,7 +14368,7 @@ struct GatewayUpdateProducerLdapInput {
     group_dn: Option<String>,
     #[schemars(description = "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.")]
     host_provider: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -14437,7 +14382,7 @@ struct GatewayUpdateProducerLdapInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -14490,17 +14435,17 @@ struct GatewayUpdateProducerLdapInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerMongoInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -14536,7 +14481,7 @@ struct GatewayUpdateProducerMongoInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -14579,17 +14524,17 @@ struct GatewayUpdateProducerMongoInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerMssqlInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -14615,7 +14560,7 @@ struct GatewayUpdateProducerMssqlInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -14660,7 +14605,7 @@ struct GatewayUpdateProducerMssqlInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerMySqlInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -14670,11 +14615,11 @@ struct GatewayUpdateProducerMySqlInput {
     db_server_name: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -14698,7 +14643,7 @@ struct GatewayUpdateProducerMySqlInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -14745,7 +14690,7 @@ struct GatewayUpdateProducerMySqlInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerOracleDbInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
@@ -14755,11 +14700,11 @@ struct GatewayUpdateProducerOracleDbInput {
     db_server_name: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -14783,7 +14728,7 @@ struct GatewayUpdateProducerOracleDbInput {
     oracle_service_name: Option<String>,
     #[schemars(description = "Oracle Username")]
     oracle_username: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -14822,15 +14767,15 @@ struct GatewayUpdateProducerOracleDbInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerPingInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -14840,7 +14785,7 @@ struct GatewayUpdateProducerPingInput {
     name: String,
     #[schemars(description = "Dynamic secret New name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Ping Federate administrative port")]
     ping_administrative_port: Option<String>,
@@ -14892,7 +14837,7 @@ struct GatewayUpdateProducerPingInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerPostgreSqlInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "PostgreSQL Creation statements")]
     creation_statements: Option<String>,
@@ -14900,11 +14845,11 @@ struct GatewayUpdateProducerPostgreSqlInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -14914,7 +14859,7 @@ struct GatewayUpdateProducerPostgreSqlInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -14973,15 +14918,15 @@ struct GatewayUpdateProducerPostgreSqlInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerRabbitMqInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -14991,7 +14936,7 @@ struct GatewayUpdateProducerRabbitMqInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -15049,7 +14994,7 @@ struct GatewayUpdateProducerRdpInput {
     provider_type: Option<String>,
     #[schemars(description = "AllowUserExtendSession")]
     allow_user_extend_session: Option<i64>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Block access to the parent target when using a linked target [true/false]. Empty keeps the existing value on update")]
     block_parent_target_access: Option<String>,
@@ -15057,9 +15002,9 @@ struct GatewayUpdateProducerRdpInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for fixed-user-only=true)")]
     fixed_user_claim_keyname: Option<String>,
@@ -15067,7 +15012,7 @@ struct GatewayUpdateProducerRdpInput {
     fixed_user_only: Option<String>,
     #[schemars(description = "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.")]
     host_provider: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -15077,7 +15022,7 @@ struct GatewayUpdateProducerRdpInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -15142,19 +15087,19 @@ struct GatewayUpdateProducerRdpInput {
 struct GatewayUpdateProducerRedisInput {
     #[schemars(description = "A JSON array list of redis ACL rules to attach to the created user. For available rules see the ACL CAT command https://redis.io/commands/acl-cat By default the user will have permissions to read all keys '[\"~*\", \"+@read\"]'")]
     acl_rules: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Customize how temporary usernames are generated using go template")]
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Redis Host")]
     host: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -15164,7 +15109,7 @@ struct GatewayUpdateProducerRedisInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "Redis Password")]
     password: Option<String>,
@@ -15203,7 +15148,7 @@ struct GatewayUpdateProducerRedisInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateProducerRedshiftInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Redshift Creation statements")]
     creation_statements: Option<String>,
@@ -15211,11 +15156,11 @@ struct GatewayUpdateProducerRedshiftInput {
     custom_username_template: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -15225,7 +15170,7 @@ struct GatewayUpdateProducerRedshiftInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -15276,7 +15221,7 @@ struct GatewayUpdateProducerSnowflakeInput {
     account_password: Option<String>,
     #[schemars(description = "Database Username")]
     account_username: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The authentication mode for the temporary user [password/key]")]
     auth_mode: Option<String>,
@@ -15286,11 +15231,11 @@ struct GatewayUpdateProducerSnowflakeInput {
     db_name: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -15301,7 +15246,7 @@ struct GatewayUpdateProducerSnowflakeInput {
     name: String,
     #[schemars(description = "Dynamic secret name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -15336,15 +15281,15 @@ struct GatewayUpdateProducerSnowflakeInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateTmpUsersInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.")]
     ara_enabled: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Host")]
     host: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Set output format to JSON")]
     json: Option<bool>,
@@ -15352,7 +15297,7 @@ struct GatewayUpdateTmpUsersInput {
     name: String,
     #[schemars(description = "New TTL in Minutes")]
     new_ttl_min: i64,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "If set, dry-run will be skipped [true/false]")]
     skip_dry_run: Option<bool>,
@@ -15366,21 +15311,21 @@ struct GatewayUpdateTmpUsersInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct GatewayUpdateRemoteAccessInput {
-    #[schemars(description = "Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts [true/false]")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts [true/false]")]
     allow_agent_forwarding: Option<String>,
-    #[schemars(description = "Allow SSH port forwarding through the bastion [true/false]")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Allow SSH port forwarding through the bastion [true/false]")]
     allow_port_forwarding: Option<String>,
-    #[schemars(description = "Access ID allowed to open Remote Access sessions. Repeat the flag to list several. When the list is not empty, only the listed access IDs can connect. Pass an empty value to clear the list")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Access ID allowed to open Remote Access sessions. Repeat the flag to list several. When the list is not empty, only the listed access IDs can connect. Pass an empty value to clear the list")]
     allowed_access_ids: Option<Vec<String>>,
     #[schemars(description = "Specify a valid SSH-URL to tunnel to SSH session")]
     allowed_ssh_url: Option<String>,
     #[schemars(description = "List of valid URLs to redirect from the Portal back to the remote access server (in a comma-delimited list)")]
     allowed_urls: Option<String>,
-    #[schemars(description = "Access ID refused Remote Access sessions, even when allowed. Repeat the flag to list several. Pass an empty value to clear the list")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Access ID refused Remote Access sessions, even when allowed. Repeat the flag to list several. Pass an empty value to clear the list")]
     blocked_access_ids: Option<Vec<String>>,
-    #[schemars(description = "Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts [true/false]")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts [true/false]")]
     capture_keystrokes: Option<String>,
-    #[schemars(description = "Include the target's terminal output in SSH session logs. When set to false, only executed commands are recorded [true/false]")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Include the target's terminal output in SSH session logs. When set to false, only executed commands are recorded [true/false]")]
     capture_output: Option<String>,
     #[schemars(description = "Default session TTL in minutes")]
     default_session_ttl_minutes: Option<String>,
@@ -15394,9 +15339,9 @@ struct GatewayUpdateRemoteAccessInput {
     keyboard_layout: Option<String>,
     #[schemars(description = "Signs SSH certificates using legacy ssh-rsa-cert-01@openssh.com signing algorithm [true/false]")]
     legacy_ssh_algorithm: Option<String>,
-    #[schemars(description = "An additional RE2 regular expression for redacting values from SSH session logs. Repeat the flag to add more patterns, or pass an empty value to remove all custom patterns")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. An additional RE2 regular expression for redacting values from SSH session logs. Repeat the flag to add more patterns, or pass an empty value to remove all custom patterns")]
     mask_patterns: Option<Vec<String>>,
-    #[schemars(description = "Redact values that match known secret formats in SSH session logs, replacing them with [masked] [true/false]")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Redact values that match known secret formats in SSH session logs, replacing them with [masked] [true/false]")]
     mask_secrets: Option<String>,
     #[schemars(description = "Specify the usernameSubClaim that exists inside the IDP JWT, e.g. email")]
     rdp_target_configuration: Option<String>,
@@ -15861,9 +15806,9 @@ struct GenerateIntermediateCaInput {
     common_name: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
-    #[schemars(description = "Optional destination path, used only when SCEP is provisioned, for certificates issued by the new issuer through regular PKI issuance. SCEP-issued certificates are never stored. Not derived from the CA certificate item path.")]
+    #[schemars(description = "Destination path for SCEP-issued leaf certificates. Not derived from the CA certificate item path.")]
     destination_path: Option<String>,
-    #[schemars(description = "Enable SCEP issuance for static or dynamic challenge type")]
+    #[schemars(description = "Enable the fixed SCEP Stage 1 profile")]
     enable_scep: Option<bool>,
     #[schemars(description = "Extended key usage for future leaf issuance (serverauth / clientauth / codesigning)")]
     extended_key_usage: Option<String>,
@@ -15875,11 +15820,11 @@ struct GenerateIntermediateCaInput {
     name: String,
     #[schemars(description = "Parent PKI certificate issuer name")]
     parent_ca_name: Option<String>,
-    #[schemars(description = "Existing Azure target to associate for dynamic SCEP mode")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Existing Azure target to associate for dynamic SCEP mode")]
     scep_azure_target: Option<String>,
-    #[schemars(description = "SCEP challenge type. Supported values: static and dynamic")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. SCEP challenge type. Supported values: static and dynamic")]
     scep_challenge_type: Option<String>,
-    #[schemars(description = "SCEP static challenge password. Request-only; never returned. Not allowed for intune.")]
+    #[schemars(description = "SCEP static challenge password. Request-only; never returned")]
     scep_password: Option<String>,
     #[schemars(description = "The number of fragments that the DFC key will be split into")]
     split_level: Option<i64>,
@@ -16551,9 +16496,9 @@ struct ListItemsInput {
     accessibility: Option<String>,
     #[schemars(description = "Filter by item name/username/website or part of it")]
     advanced_filter: Option<String>,
-    #[schemars(description = "Filter by items that are AI connectors. Folders under the path are still listed. An older gateway or SaaS ignores it and returns the unfiltered list, which --minimal-view cannot reveal because it omits the marker.")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Filter by items that are AI connectors. Folders under the path are still listed. An older gateway or SaaS ignores it and returns the unfiltered list, which --minimal-view cannot reveal because it omits the marker.")]
     ai_connector_only: Option<bool>,
-    #[schemars(description = "Filter by AI connectors that an ARA rule lets the caller use")]
+    #[schemars(description = "Filter by items with ARA functionality enabled")]
     ara_only: Option<bool>,
     #[schemars(description = "Retrieve all items using pagination, when disabled retrieving only first 1000 items")]
     auto_pagination: Option<String>,
@@ -16573,7 +16518,6 @@ struct ListItemsInput {
     path: Option<String>,
     #[schemars(description = "Filter by items with SRA functionality enabled")]
     sra_only: Option<bool>,
-    #[schemars(description = "The item sub types to filter by: generic, password, file, a dynamic secret type (e.g. aws, mysql) or a rotated secret target type. Items match when any value matches. A rotated secret on a linked target matches linked, not its parent target type.")]
     sub_types: Option<Vec<String>>,
     #[schemars(description = "Filter by item tag")]
     tag: Option<String>,
@@ -16649,7 +16593,7 @@ struct ListTargetsInput {
     pagination_token: Option<String>,
     #[schemars(description = "Authentication token (see `/auth` and `/configure`)")]
     token: Option<String>,
-    #[schemars(description = "The target types list . In case it is empty, all types of targets will be returned. options: [hanadb cassandra aws alicloud ssh gke eks mysql mongodb snowflake mssql redshift artifactory azure rabbitmq k8s venafi gcp oracle dockerhub cloudflare ldap github chef web salesforce postgres lets-encrypt google-trust digicert acme]")]
+    #[schemars(description = "The target types list . In case it is empty, all types of targets will be returned. options: [hanadb cassandra aws alicloud ssh gke eks mysql mongodb snowflake mssql redshift artifactory azure rabbitmq k8s venafi gcp oracle dockerhub cloudflare ldap github chef web salesforce postgres]")]
     r#type: Option<Vec<String>>,
     #[schemars(description = "The universal identity token, Required only for universal_identity authentication")]
     uid_token: Option<String>,
@@ -16956,22 +16900,22 @@ struct RotateOidcClientSecretInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateAerospikeInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -16986,7 +16930,7 @@ struct RotatedSecretCreateAerospikeInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -17027,20 +16971,20 @@ struct RotatedSecretCreateAliCloudInput {
     access_key: Option<String>,
     #[schemars(description = "AliCloud RAM user AccessKey ID to rotate (relevant only for rotator-type=access-key). On create with authentication-credentials=use-target-creds it may be empty, then Akeyless creates the AccessKey on the RAM user of the target and manages it")]
     access_key_id: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Enable graceful rotation (keep both versions temporarily). When enabled, a new secret version is created while the previous version is kept for the grace period, so both versions exist for a limited time. [true/false]")]
     grace_rotation: Option<String>,
@@ -17050,7 +16994,7 @@ struct RotatedSecretCreateAliCloudInput {
     grace_rotation_interval: Option<String>,
     #[schemars(description = "When to create the new version relative to the rotation date [after/before]")]
     grace_rotation_timing: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -17065,7 +17009,7 @@ struct RotatedSecretCreateAliCloudInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -17102,22 +17046,22 @@ struct RotatedSecretCreateAwsInput {
     api_id: Option<String>,
     #[schemars(description = "API key to rotate (relevant only for rotator-type=api-key)")]
     api_key: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
     #[schemars(description = "Aws Region")]
     aws_region: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Enable graceful rotation (keep both versions temporarily). When enabled, a new secret version is created while the previous version is kept for the grace period, so both versions exist for a limited time. [true/false]")]
     grace_rotation: Option<String>,
@@ -17127,7 +17071,7 @@ struct RotatedSecretCreateAwsInput {
     grace_rotation_interval: Option<String>,
     #[schemars(description = "When to create the new version relative to the rotation date [after/before]")]
     grace_rotation_timing: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -17144,11 +17088,11 @@ struct RotatedSecretCreateAwsInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -17195,20 +17139,20 @@ struct RotatedSecretCreateAzureInput {
     api_key: Option<String>,
     #[schemars(description = "Id of the azure app that hold the serect to be rotated (relevant only for rotator-type=api-key)")]
     application_id: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "If set, explicitly provide the storage account details [true/false]")]
     explicitly_set_sa: Option<String>,
@@ -17220,7 +17164,7 @@ struct RotatedSecretCreateAzureInput {
     grace_rotation_interval: Option<String>,
     #[schemars(description = "When to create the new version relative to the rotation date [after/before]")]
     grace_rotation_timing: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -17237,7 +17181,7 @@ struct RotatedSecretCreateAzureInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The password for the user principal name to rotate (relevant only for rotator-type=password)")]
     password: Option<String>,
@@ -17247,7 +17191,7 @@ struct RotatedSecretCreateAzureInput {
     resource_group_name: Option<String>,
     #[schemars(description = "The name of the storage account (only relevant when explicitly-set-sa=true)")]
     resource_name: Option<String>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -17294,22 +17238,22 @@ struct RotatedSecretCreateAzureInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateCassandraInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -17324,7 +17268,7 @@ struct RotatedSecretCreateCassandraInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -17362,12 +17306,12 @@ struct RotatedSecretCreateCassandraInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateCustomInput {
     provider_type: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Secret payload to be sent with rotation request")]
     custom_payload: Option<String>,
@@ -17375,15 +17319,15 @@ struct RotatedSecretCreateCustomInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Enable password policy")]
     enable_password_policy: Option<String>,
     #[schemars(description = "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.")]
     host_provider: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -17400,11 +17344,11 @@ struct RotatedSecretCreateCustomInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -17463,7 +17407,7 @@ struct RotatedSecretCreateCustomInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateDockerhubInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
@@ -17472,11 +17416,11 @@ struct RotatedSecretCreateDockerhubInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -17491,7 +17435,7 @@ struct RotatedSecretCreateDockerhubInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -17522,22 +17466,22 @@ struct RotatedSecretCreateDockerhubInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateF5BigIpInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -17552,7 +17496,7 @@ struct RotatedSecretCreateF5BigIpInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -17589,20 +17533,20 @@ struct RotatedSecretCreateF5BigIpInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateGcpInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Base64-encoded service account private key text")]
     gcp_key: Option<String>,
@@ -17618,7 +17562,7 @@ struct RotatedSecretCreateGcpInput {
     grace_rotation_interval: Option<String>,
     #[schemars(description = "When to create the new version relative to the rotation date [after/before]")]
     grace_rotation_timing: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -17633,7 +17577,7 @@ struct RotatedSecretCreateGcpInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -17666,22 +17610,22 @@ struct RotatedSecretCreateGcpInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateHanadbInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -17696,7 +17640,7 @@ struct RotatedSecretCreateHanadbInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -17733,18 +17677,18 @@ struct RotatedSecretCreateHanadbInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateHashiVaultInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     auto_rotate: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -17759,7 +17703,7 @@ struct RotatedSecretCreateHashiVaultInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -17791,24 +17735,24 @@ struct RotatedSecretCreateHashiVaultInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateLdapInput {
     provider_type: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.")]
     host_provider: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -17825,11 +17769,11 @@ struct RotatedSecretCreateLdapInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -17890,22 +17834,22 @@ struct RotatedSecretCreateLdapInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateMongodbInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -17922,11 +17866,11 @@ struct RotatedSecretCreateMongodbInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -17973,22 +17917,22 @@ struct RotatedSecretCreateMongodbInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateMssqlInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -18005,11 +17949,11 @@ struct RotatedSecretCreateMssqlInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -18058,22 +18002,22 @@ struct RotatedSecretCreateMssqlInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateMysqlInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -18090,11 +18034,11 @@ struct RotatedSecretCreateMysqlInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -18141,22 +18085,22 @@ struct RotatedSecretCreateMysqlInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateOktaInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Okta uses the SSWS token from the target.")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object.")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -18171,7 +18115,7 @@ struct RotatedSecretCreateOktaInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -18212,22 +18156,22 @@ struct RotatedSecretCreateOpenAiInput {
     api_key: Option<String>,
     #[schemars(description = "Admin API key ID to rotate (relevant only for rotator-type=api-key)")]
     api_key_id: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -18242,7 +18186,7 @@ struct RotatedSecretCreateOpenAiInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -18275,22 +18219,22 @@ struct RotatedSecretCreateOpenAiInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateOracledbInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -18307,11 +18251,11 @@ struct RotatedSecretCreateOracledbInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -18354,22 +18298,22 @@ struct RotatedSecretCreateOracledbInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreatePostgresqlInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -18386,11 +18330,11 @@ struct RotatedSecretCreatePostgresqlInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -18439,22 +18383,22 @@ struct RotatedSecretCreatePostgresqlInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateRedisInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -18469,7 +18413,7 @@ struct RotatedSecretCreateRedisInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -18506,22 +18450,22 @@ struct RotatedSecretCreateRedisInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateRedshiftInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -18538,11 +18482,11 @@ struct RotatedSecretCreateRedshiftInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -18583,22 +18527,22 @@ struct RotatedSecretCreateRedshiftInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateSnowflakeInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -18613,7 +18557,7 @@ struct RotatedSecretCreateSnowflakeInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -18656,22 +18600,22 @@ struct RotatedSecretCreateSnowflakeInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateSplunkInput {
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Token audience for Splunk token creation (required for rotator-type=token)")]
     audience: Option<String>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Token expiration date in YYYY-MM-DD format (required for rotator-type=token when manual rotation is selected and no existing token is provided). Time will be set to 00:00 UTC.")]
     expiration_date: Option<String>,
@@ -18679,7 +18623,7 @@ struct RotatedSecretCreateSplunkInput {
     hec_token: Option<String>,
     #[schemars(description = "Splunk HEC input name to manage  (required for rotator-type=hec-token)")]
     hec_token_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -18694,7 +18638,7 @@ struct RotatedSecretCreateSplunkInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -18736,24 +18680,24 @@ struct RotatedSecretCreateSplunkInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateSshInput {
     provider_type: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.")]
     host_provider: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -18774,13 +18718,13 @@ struct RotatedSecretCreateSshInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
     #[schemars(description = "The path to the public key that will be rotated on the server")]
     public_key_remote_path: Option<String>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -18852,24 +18796,24 @@ struct RotatedSecretCreateSshInput {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct RotatedSecretCreateWindowsInput {
     provider_type: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.")]
     host_provider: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -18886,11 +18830,11 @@ struct RotatedSecretCreateWindowsInput {
     max_versions: Option<String>,
     #[schemars(description = "Rotated secret name")]
     name: String,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -19119,22 +19063,22 @@ struct RotatedSecretSyncInput {
 struct RotatedSecretUpdateAerospikeInput {
     #[schemars(description = "List of the new tags that will be attached to this item. To specify multiple tags use argument multiple times: --add-tag Tag1 --add-tag Tag2")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -19153,7 +19097,7 @@ struct RotatedSecretUpdateAerospikeInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -19192,20 +19136,20 @@ struct RotatedSecretUpdateAliCloudInput {
     access_key_id: Option<String>,
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Enable graceful rotation (keep both versions temporarily). When enabled, a new secret version is created while the previous version is kept for the grace period, so both versions exist for a limited time. [true/false]")]
     grace_rotation: Option<String>,
@@ -19215,7 +19159,7 @@ struct RotatedSecretUpdateAliCloudInput {
     grace_rotation_interval: Option<String>,
     #[schemars(description = "When to create the new version relative to the rotation date [after/before]")]
     grace_rotation_timing: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -19234,7 +19178,7 @@ struct RotatedSecretUpdateAliCloudInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -19269,22 +19213,22 @@ struct RotatedSecretUpdateAwsInput {
     api_id: Option<String>,
     #[schemars(description = "API key to rotate (relevant only for rotator-type=api-key)")]
     api_key: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
     #[schemars(description = "Aws Region")]
     aws_region: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Enable graceful rotation (keep both versions temporarily). When enabled, a new secret version is created while the previous version is kept for the grace period, so both versions exist for a limited time. [true/false]")]
     grace_rotation: Option<String>,
@@ -19294,7 +19238,7 @@ struct RotatedSecretUpdateAwsInput {
     grace_rotation_interval: Option<String>,
     #[schemars(description = "When to create the new version relative to the rotation date [after/before]")]
     grace_rotation_timing: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -19315,13 +19259,13 @@ struct RotatedSecretUpdateAwsInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
     #[schemars(description = "List of the existent tags that will be removed from this item")]
     rm_tag: Option<Vec<String>>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -19364,20 +19308,20 @@ struct RotatedSecretUpdateAzureInput {
     api_key: Option<String>,
     #[schemars(description = "Id of the azure app that hold the serect to be rotated (relevant only for rotator-type=api-key)")]
     application_id: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "If set, explicitly provide the storage account details [true/false]")]
     explicitly_set_sa: Option<String>,
@@ -19389,7 +19333,7 @@ struct RotatedSecretUpdateAzureInput {
     grace_rotation_interval: Option<String>,
     #[schemars(description = "When to create the new version relative to the rotation date [after/before]")]
     grace_rotation_timing: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -19410,7 +19354,7 @@ struct RotatedSecretUpdateAzureInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The password for the user principal name to rotate (relevant only for rotator-type=password)")]
     password: Option<String>,
@@ -19422,7 +19366,7 @@ struct RotatedSecretUpdateAzureInput {
     resource_name: Option<String>,
     #[schemars(description = "List of the existent tags that will be removed from this item")]
     rm_tag: Option<Vec<String>>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -19465,22 +19409,22 @@ struct RotatedSecretUpdateAzureInput {
 struct RotatedSecretUpdateCassandraInput {
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -19499,7 +19443,7 @@ struct RotatedSecretUpdateCassandraInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -19535,12 +19479,12 @@ struct RotatedSecretUpdateCustomInput {
     provider_type: Option<String>,
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Secret payload to be sent with rotation request")]
     custom_payload: Option<String>,
@@ -19548,15 +19492,15 @@ struct RotatedSecretUpdateCustomInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Enable password policy")]
     enable_password_policy: Option<String>,
     #[schemars(description = "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.")]
     host_provider: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -19577,13 +19521,13 @@ struct RotatedSecretUpdateCustomInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
     #[schemars(description = "List of the existent tags that will be removed from this item")]
     rm_tag: Option<Vec<String>>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -19640,7 +19584,7 @@ struct RotatedSecretUpdateCustomInput {
 struct RotatedSecretUpdateDockerhubInput {
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
@@ -19649,11 +19593,11 @@ struct RotatedSecretUpdateDockerhubInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -19672,7 +19616,7 @@ struct RotatedSecretUpdateDockerhubInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -19703,20 +19647,20 @@ struct RotatedSecretUpdateDockerhubInput {
 struct RotatedSecretUpdateGcpInput {
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Base64-encoded service account private key text")]
     gcp_key: Option<String>,
@@ -19732,7 +19676,7 @@ struct RotatedSecretUpdateGcpInput {
     grace_rotation_interval: Option<String>,
     #[schemars(description = "When to create the new version relative to the rotation date [after/before]")]
     grace_rotation_timing: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -19751,7 +19695,7 @@ struct RotatedSecretUpdateGcpInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -19784,22 +19728,22 @@ struct RotatedSecretUpdateGcpInput {
 struct RotatedSecretUpdateHanadbInput {
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -19818,7 +19762,7 @@ struct RotatedSecretUpdateHanadbInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -19853,18 +19797,18 @@ struct RotatedSecretUpdateHanadbInput {
 struct RotatedSecretUpdateHashiVaultInput {
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     auto_rotate: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -19883,7 +19827,7 @@ struct RotatedSecretUpdateHashiVaultInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -19915,24 +19859,24 @@ struct RotatedSecretUpdateLdapInput {
     provider_type: Option<String>,
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.")]
     host_provider: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -19953,13 +19897,13 @@ struct RotatedSecretUpdateLdapInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
     #[schemars(description = "List of the existent tags that will be removed from this item")]
     rm_tag: Option<Vec<String>>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -20016,22 +19960,22 @@ struct RotatedSecretUpdateLdapInput {
 struct RotatedSecretUpdateMongodbInput {
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -20052,13 +19996,13 @@ struct RotatedSecretUpdateMongodbInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
     #[schemars(description = "List of the existent tags that will be removed from this item")]
     rm_tag: Option<Vec<String>>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -20101,22 +20045,22 @@ struct RotatedSecretUpdateMongodbInput {
 struct RotatedSecretUpdateMssqlInput {
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -20137,13 +20081,13 @@ struct RotatedSecretUpdateMssqlInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
     #[schemars(description = "List of the existent tags that will be removed from this item")]
     rm_tag: Option<Vec<String>>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -20188,22 +20132,22 @@ struct RotatedSecretUpdateMssqlInput {
 struct RotatedSecretUpdateMysqlInput {
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -20224,13 +20168,13 @@ struct RotatedSecretUpdateMysqlInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
     #[schemars(description = "List of the existent tags that will be removed from this item")]
     rm_tag: Option<Vec<String>>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -20273,22 +20217,22 @@ struct RotatedSecretUpdateMysqlInput {
 struct RotatedSecretUpdateOktaInput {
     #[schemars(description = "List of the new tags that will be attached to this item. To specify multiple tags use argument multiple times: --add-tag Tag1 --add-tag Tag2")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Okta uses the SSWS token from the target.")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -20307,7 +20251,7 @@ struct RotatedSecretUpdateOktaInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -20346,22 +20290,22 @@ struct RotatedSecretUpdateOpenAiInput {
     api_key: Option<String>,
     #[schemars(description = "Admin API key ID to update (relevant only for rotator-type=api-key)")]
     api_key_id: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -20380,7 +20324,7 @@ struct RotatedSecretUpdateOpenAiInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -20411,22 +20355,22 @@ struct RotatedSecretUpdateOpenAiInput {
 struct RotatedSecretUpdateOracledbInput {
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -20447,13 +20391,13 @@ struct RotatedSecretUpdateOracledbInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
     #[schemars(description = "List of the existent tags that will be removed from this item")]
     rm_tag: Option<Vec<String>>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -20492,22 +20436,22 @@ struct RotatedSecretUpdateOracledbInput {
 struct RotatedSecretUpdatePostgresqlInput {
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -20528,13 +20472,13 @@ struct RotatedSecretUpdatePostgresqlInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
     #[schemars(description = "List of the existent tags that will be removed from this item")]
     rm_tag: Option<Vec<String>>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -20579,22 +20523,22 @@ struct RotatedSecretUpdatePostgresqlInput {
 struct RotatedSecretUpdateRedisInput {
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -20613,7 +20557,7 @@ struct RotatedSecretUpdateRedisInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -20648,22 +20592,22 @@ struct RotatedSecretUpdateRedisInput {
 struct RotatedSecretUpdateRedshiftInput {
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -20684,13 +20628,13 @@ struct RotatedSecretUpdateRedshiftInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
     #[schemars(description = "List of the existent tags that will be removed from this item")]
     rm_tag: Option<Vec<String>>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -20727,22 +20671,22 @@ struct RotatedSecretUpdateRedshiftInput {
 struct RotatedSecretUpdateSnowflakeInput {
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -20761,7 +20705,7 @@ struct RotatedSecretUpdateSnowflakeInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -20802,28 +20746,28 @@ struct RotatedSecretUpdateSnowflakeInput {
 struct RotatedSecretUpdateSplunkInput {
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "Token audience for Splunk token creation (relevant only for rotator-type=token)")]
     audience: Option<String>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Token expiration date in YYYY-MM-DD format (relevant only for rotator-type=token when manual rotation is selected). Time will be set to 00:00 UTC.")]
     expiration_date: Option<String>,
     #[schemars(description = "For rotator-type=hec-token, optionally set/replace the stored HEC token value.")]
     hec_token: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -20842,7 +20786,7 @@ struct RotatedSecretUpdateSplunkInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -20878,24 +20822,24 @@ struct RotatedSecretUpdateSshInput {
     provider_type: Option<String>,
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.")]
     host_provider: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -20920,7 +20864,7 @@ struct RotatedSecretUpdateSshInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
@@ -20928,7 +20872,7 @@ struct RotatedSecretUpdateSshInput {
     public_key_remote_path: Option<String>,
     #[schemars(description = "List of the existent tags that will be removed from this item")]
     rm_tag: Option<Vec<String>>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -20998,24 +20942,24 @@ struct RotatedSecretUpdateWindowsInput {
     provider_type: Option<String>,
     #[schemars(description = "List of the new tags that will be attached to this item")]
     add_tag: Option<Vec<String>>,
-    #[schemars(description = "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.")]
+    #[schemars(description = "Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.")]
     ara_enabled: Option<bool>,
     #[schemars(description = "The credentials to connect with use-user-creds/use-target-creds")]
     authentication_credentials: Option<String>,
     auto_rotate: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.")]
+    #[schemars(description = "EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.")]
     enable_agentic_runtime_authority: Option<bool>,
-    #[schemars(description = "Deprecated, use update-item. Turns on AI Quorum checks for this item.")]
+    #[schemars(description = "Turns on AI Quorum checks for this item.")]
     enable_ai_quorum: Option<bool>,
     #[schemars(description = "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.")]
     host_provider: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
+    #[schemars(description = "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)")]
     input_rule: Option<Vec<String>>,
     #[schemars(description = "Additional custom fields to associate with the item")]
     item_custom_fields: Option<serde_json::Value>,
@@ -21036,13 +20980,13 @@ struct RotatedSecretUpdateWindowsInput {
     name: String,
     #[schemars(description = "New item name")]
     new_name: Option<String>,
-    #[schemars(description = "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
+    #[schemars(description = "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)")]
     output_rule: Option<Vec<String>>,
     #[schemars(description = "The length of the password to be generated")]
     password_length: Option<String>,
     #[schemars(description = "List of the existent tags that will be removed from this item")]
     rm_tag: Option<Vec<String>>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -21414,62 +21358,6 @@ struct StaticSecretSyncInput {
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
-struct TargetCreateGenericAcmeInput {
-    #[schemars(description = "Base64-encoded PEM CA certificate(s) used to verify a private or self-hosted ACME server. When set, it replaces the system trust store")]
-    acme_ca_certificate: Option<String>,
-    #[schemars(description = "ACME challenge type. Options: [dns/http/none]")]
-    acme_challenge: Option<String>,
-    #[schemars(description = "ACME directory URL (https)")]
-    acme_url: String,
-    #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
-    delete_protection: Option<String>,
-    #[schemars(description = "Description of the object")]
-    description: Option<String>,
-    #[schemars(description = "Fixed wait after TXT publish (e.g. 30s, 2m). If omitted with pre-check on, no extra sleep (polling only). If omitted with --dns-skip-precheck, gateway uses 30s. DNS challenge only")]
-    dns_propagation_wait: Option<String>,
-    #[schemars(description = "Custom DNS resolvers (ip:port) for DNS-01. Repeat for multiple. If omitted, Lego uses /etc/resolv.conf or Google Public DNS. DNS challenge only")]
-    dns_resolvers: Option<Vec<String>>,
-    #[schemars(description = "Skip DNS TXT pre-check before CA validation. If --dns-propagation-wait is omitted and this flag is set, gateway waits 30s before CA validation. DNS challenge only")]
-    dns_skip_precheck: Option<bool>,
-    #[schemars(description = "Name of existing cloud target for DNS credentials. Required when challenge type is dns. Supported providers: AWS, Azure, GCP, Cloudflare, custom-dns")]
-    dns_target_creds: Option<String>,
-    #[schemars(description = "Per-query DNS lookup timeout during pre-check (e.g. 10s), not total poll time. If omitted with pre-check on, Lego library default applies (10s per query on Linux). Ignored when --dns-skip-precheck is set. DNS challenge only")]
-    dns_timeout: Option<String>,
-    #[schemars(description = "Cloudflare DNS zone identifier. Required when DNS credentials target is Cloudflare")]
-    dns_zone: Option<String>,
-    #[schemars(description = "External Account Binding HMAC key (base64url)")]
-    eab_hmac_key: Option<String>,
-    #[schemars(description = "External Account Binding key identifier")]
-    eab_key_id: Option<String>,
-    #[schemars(description = "Email address for ACME account registration")]
-    email: String,
-    #[schemars(description = "GCP Cloud DNS project ID. Optional and can be derived from service account")]
-    gcp_project: Option<String>,
-    #[schemars(description = "AWS Route53 hosted zone ID. Required when DNS credentials target is AWS")]
-    hosted_zone: Option<String>,
-    #[schemars(description = "Set output format to JSON")]
-    json: Option<bool>,
-    #[schemars(description = "The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)")]
-    key: Option<String>,
-    #[schemars(description = "Lock this secret after each successful value read")]
-    lock_on_read: Option<String>,
-    #[schemars(description = "Lock TTL in minutes")]
-    lock_ttl: Option<String>,
-    #[schemars(description = "Set the maximum number of versions, limited by the account settings defaults.")]
-    max_versions: Option<String>,
-    #[schemars(description = "Target name")]
-    name: String,
-    #[schemars(description = "Azure resource group name. Required when DNS credentials target is Azure")]
-    resource_group: Option<String>,
-    #[schemars(description = "Rotate this secret after it is unlocked")]
-    rotate_on_unlock: Option<String>,
-    #[schemars(description = "Authentication token (see `/auth` and `/configure`)")]
-    token: Option<String>,
-    #[schemars(description = "The universal identity token, Required only for universal_identity authentication")]
-    uid_token: Option<String>,
-}
-
-#[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct TargetCreateAerospikeInput {
     #[schemars(description = "Username of an account with the user-admin role")]
     admin_username: Option<String>,
@@ -21533,7 +21421,7 @@ struct TargetCreateAliCloudInput {
     access_key: Option<String>,
     #[schemars(description = "AliCloud RAM access key ID")]
     access_key_id: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -21575,7 +21463,7 @@ struct TargetCreateAnthropicInput {
     anthropic_url: Option<String>,
     #[schemars(description = "API key for Anthropic")]
     api_key: Option<String>,
-    #[schemars(description = "Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity")]
     compliance_key: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -21605,7 +21493,7 @@ struct TargetCreateAnthropicInput {
     wif_azure_audience: Option<String>,
     #[schemars(description = "Federation rule ID (fdrl_...), required with use-gw-cloud-identity")]
     wif_federation_rule_id: Option<String>,
-    #[schemars(description = "Where the Gateway reads its identity token: file (default), kubernetes, gcp, aws or azure")]
+    #[schemars(description = "Where the Gateway reads its identity token: file (default), gcp, aws or azure")]
     wif_identity_token_source: Option<String>,
     #[schemars(description = "Anthropic organization ID (UUID), required with use-gw-cloud-identity")]
     wif_organization_id: Option<String>,
@@ -21709,7 +21597,7 @@ struct TargetCreateAwsInput {
     access_key: String,
     #[schemars(description = "AWS access key ID")]
     access_key_id: String,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -21755,7 +21643,7 @@ struct TargetCreateAzureInput {
     client_secret: Option<String>,
     #[schemars(description = "Type of connection [credentials/cloud-identity]")]
     connection_type: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -21968,15 +21856,17 @@ struct TargetCreateDbInput {
     mongodb_uri_options: Option<String>,
     #[schemars(description = "Target name")]
     name: String,
-    #[schemars(description = "Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.")]
     oracle_failover_timeout: Option<i64>,
     #[schemars(description = "Oracle db service name")]
     oracle_service_name: Option<String>,
-    #[schemars(description = "Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.")]
     oracle_standby_host: Option<String>,
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect")]
     oracle_standby_port: Option<String>,
-    #[schemars(description = "Remove the standby and return the target to Single Host mode (update only).")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Remove the standby and return the target to Single Host mode (update only).")]
     oracle_standby_remove: Option<bool>,
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect")]
     oracle_standby_service: Option<String>,
     #[schemars(description = "Oracle Wallet login type (password/mtls)")]
     oracle_wallet_login_type: Option<String>,
@@ -22068,7 +21958,7 @@ struct TargetCreateDigiCertInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct TargetCreateDockerhubInput {
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -22139,7 +22029,7 @@ struct TargetCreateEksInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct TargetCreateF5BigIpInput {
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -22540,7 +22430,7 @@ struct TargetCreateGrokInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct TargetCreateHashiVaultInput {
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -22654,7 +22544,7 @@ struct TargetCreateLdapInput {
     bind_dn: String,
     #[schemars(description = "Bind DN Password")]
     bind_dn_password: String,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -22773,7 +22663,7 @@ struct TargetCreateLinkedInput {
 struct TargetCreateOktaInput {
     #[schemars(description = "Okta API token")]
     api_token: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -23000,7 +22890,7 @@ struct TargetCreateSectigoInput {
 struct TargetCreateSplunkInput {
     #[schemars(description = "Splunk token audience (required when using token authentication for rotation)")]
     audience: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -23040,7 +22930,7 @@ struct TargetCreateSplunkInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct TargetCreateSshInput {
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -23080,7 +22970,7 @@ struct TargetCreateSshInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct TargetCreateWebInput {
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -23114,7 +23004,7 @@ struct TargetCreateWindowsInput {
     certificate: Option<String>,
     #[schemars(description = "Type of connection to Windows Server [credentials/parent-target]")]
     connection_type: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -23257,66 +23147,6 @@ struct TargetListInput {
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
-struct TargetUpdateGenericAcmeInput {
-    #[schemars(description = "Base64-encoded PEM CA certificate(s) used to verify a private or self-hosted ACME server. When set, it replaces the system trust store")]
-    acme_ca_certificate: Option<String>,
-    #[schemars(description = "ACME challenge type. Options: [dns/http/none]")]
-    acme_challenge: Option<String>,
-    #[schemars(description = "ACME directory URL (https). Cannot be updated: when given it must equal the stored value")]
-    acme_url: Option<String>,
-    #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
-    delete_protection: Option<String>,
-    #[schemars(description = "Description of the object")]
-    description: Option<String>,
-    #[schemars(description = "Fixed wait after TXT publish (e.g. 30s, 2m). If omitted with pre-check on, no extra sleep (polling only). If omitted with --dns-skip-precheck, gateway uses 30s. DNS challenge only")]
-    dns_propagation_wait: Option<String>,
-    #[schemars(description = "Custom DNS resolvers (ip:port) for DNS-01. Repeat for multiple. If omitted, Lego uses /etc/resolv.conf or Google Public DNS. DNS challenge only")]
-    dns_resolvers: Option<Vec<String>>,
-    #[schemars(description = "Skip DNS TXT pre-check before CA validation. If --dns-propagation-wait is omitted and this flag is set, gateway waits 30s before CA validation. DNS challenge only")]
-    dns_skip_precheck: Option<bool>,
-    #[schemars(description = "Name of existing cloud target for DNS credentials. Required when challenge type is dns. Supported providers: AWS, Azure, GCP, Cloudflare, custom-dns")]
-    dns_target_creds: Option<String>,
-    #[schemars(description = "Per-query DNS lookup timeout during pre-check (e.g. 10s), not total poll time. If omitted with pre-check on, Lego library default applies (10s per query on Linux). Ignored when --dns-skip-precheck is set. DNS challenge only")]
-    dns_timeout: Option<String>,
-    #[schemars(description = "Cloudflare DNS zone identifier. Required when DNS credentials target is Cloudflare")]
-    dns_zone: Option<String>,
-    #[schemars(description = "External Account Binding HMAC key (base64url)")]
-    eab_hmac_key: Option<String>,
-    #[schemars(description = "External Account Binding key identifier")]
-    eab_key_id: Option<String>,
-    #[schemars(description = "Email address for ACME account registration")]
-    email: Option<String>,
-    #[schemars(description = "GCP Cloud DNS project ID. Optional and can be derived from service account")]
-    gcp_project: Option<String>,
-    #[schemars(description = "AWS Route53 hosted zone ID. Required when DNS credentials target is AWS")]
-    hosted_zone: Option<String>,
-    #[schemars(description = "Set output format to JSON")]
-    json: Option<bool>,
-    #[schemars(description = "Whether to keep previous version [true/false]. If not set, use default according to account settings")]
-    keep_prev_version: Option<String>,
-    #[schemars(description = "The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)")]
-    key: Option<String>,
-    #[schemars(description = "Lock this secret after each successful value read")]
-    lock_on_read: Option<String>,
-    #[schemars(description = "Lock TTL in minutes")]
-    lock_ttl: Option<String>,
-    #[schemars(description = "Set the maximum number of versions, limited by the account settings defaults.")]
-    max_versions: Option<String>,
-    #[schemars(description = "Target name")]
-    name: String,
-    #[schemars(description = "New target name")]
-    new_name: Option<String>,
-    #[schemars(description = "Azure resource group name. Required when DNS credentials target is Azure")]
-    resource_group: Option<String>,
-    #[schemars(description = "Rotate this secret after it is unlocked")]
-    rotate_on_unlock: Option<String>,
-    #[schemars(description = "Authentication token (see `/auth` and `/configure`)")]
-    token: Option<String>,
-    #[schemars(description = "The universal identity token, Required only for universal_identity authentication")]
-    uid_token: Option<String>,
-}
-
-#[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct TargetUpdateAerospikeInput {
     #[schemars(description = "Username of an account with the user-admin role")]
     admin_username: Option<String>,
@@ -23386,7 +23216,7 @@ struct TargetUpdateAliCloudInput {
     access_key: Option<String>,
     #[schemars(description = "AliCloud RAM access key ID")]
     access_key_id: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -23432,7 +23262,7 @@ struct TargetUpdateAnthropicInput {
     anthropic_url: Option<String>,
     #[schemars(description = "API key for Anthropic")]
     api_key: Option<String>,
-    #[schemars(description = "Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity")]
     compliance_key: Option<String>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -23468,7 +23298,7 @@ struct TargetUpdateAnthropicInput {
     wif_azure_audience: Option<String>,
     #[schemars(description = "Federation rule ID (fdrl_...), required with use-gw-cloud-identity")]
     wif_federation_rule_id: Option<String>,
-    #[schemars(description = "Where the Gateway reads its identity token: file (default), kubernetes, gcp, aws or azure")]
+    #[schemars(description = "Where the Gateway reads its identity token: file (default), gcp, aws or azure")]
     wif_identity_token_source: Option<String>,
     #[schemars(description = "Anthropic organization ID (UUID), required with use-gw-cloud-identity")]
     wif_organization_id: Option<String>,
@@ -23580,7 +23410,7 @@ struct TargetUpdateAwsInput {
     access_key: String,
     #[schemars(description = "AWS access key ID")]
     access_key_id: String,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -23630,7 +23460,7 @@ struct TargetUpdateAzureInput {
     client_secret: Option<String>,
     #[schemars(description = "Type of connection [credentials/cloud-identity]")]
     connection_type: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -23871,15 +23701,17 @@ struct TargetUpdateDbInput {
     name: String,
     #[schemars(description = "New target name")]
     new_name: Option<String>,
-    #[schemars(description = "Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.")]
     oracle_failover_timeout: Option<i64>,
     #[schemars(description = "Oracle db service name")]
     oracle_service_name: Option<String>,
-    #[schemars(description = "Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.")]
     oracle_standby_host: Option<String>,
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect")]
     oracle_standby_port: Option<String>,
-    #[schemars(description = "Remove the standby and return the target to Single Host mode (update only).")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Remove the standby and return the target to Single Host mode (update only).")]
     oracle_standby_remove: Option<bool>,
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect")]
     oracle_standby_service: Option<String>,
     #[schemars(description = "Oracle Wallet login type (password/mtls)")]
     oracle_wallet_login_type: Option<String>,
@@ -23975,7 +23807,7 @@ struct TargetUpdateDigiCertInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct TargetUpdateDockerhubInput {
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -24054,7 +23886,7 @@ struct TargetUpdateEksInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct TargetUpdateF5BigIpInput {
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -24503,7 +24335,7 @@ struct TargetUpdateGrokInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct TargetUpdateHashiVaultInput {
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -24629,7 +24461,7 @@ struct TargetUpdateLdapInput {
     bind_dn: String,
     #[schemars(description = "Bind DN Password")]
     bind_dn_password: String,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -24764,7 +24596,7 @@ struct TargetUpdateLinkedInput {
 struct TargetUpdateOktaInput {
     #[schemars(description = "Okta API token")]
     api_token: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -25015,7 +24847,7 @@ struct TargetUpdateSectigoInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct TargetUpdateSshInput {
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -25059,7 +24891,7 @@ struct TargetUpdateSshInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct TargetUpdateWebInput {
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -25097,7 +24929,7 @@ struct TargetUpdateWindowsInput {
     certificate: Option<String>,
     #[schemars(description = "Type of connection to Windows Server [credentials/parent-target]")]
     connection_type: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Protection from accidental deletion of this object [true/false]")]
     delete_protection: Option<String>,
@@ -26118,7 +25950,7 @@ struct UpdateAwsTargetInput {
     access_key_id: String,
     #[schemars(description = "Deprecated - use description")]
     comment: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -26196,7 +26028,7 @@ struct UpdateAzureTargetInput {
     comment: Option<String>,
     #[schemars(description = "Type of connection [credentials/cloud-identity]")]
     connection_type: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -26345,15 +26177,17 @@ struct UpdateDbTargetInput {
     name: String,
     #[schemars(description = "New target name")]
     new_name: Option<String>,
-    #[schemars(description = "Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.")]
     oracle_failover_timeout: Option<i64>,
     #[schemars(description = "Oracle db service name")]
     oracle_service_name: Option<String>,
-    #[schemars(description = "Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.")]
     oracle_standby_host: Option<String>,
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect")]
     oracle_standby_port: Option<String>,
-    #[schemars(description = "Remove the standby and return the target to Single Host mode (update only).")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Remove the standby and return the target to Single Host mode (update only).")]
     oracle_standby_remove: Option<bool>,
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect")]
     oracle_standby_service: Option<String>,
     #[schemars(description = "Oracle Wallet login type (password/mtls)")]
     oracle_wallet_login_type: Option<String>,
@@ -26416,7 +26250,7 @@ struct UpdateDbTargetDetailsInput {
 struct UpdateDockerhubTargetInput {
     #[schemars(description = "Deprecated - use description")]
     comment: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -26535,7 +26369,7 @@ struct UpdateEventForwarderInput {
 struct UpdateF5BigIpTargetInput {
     #[schemars(description = "Deprecated - use description")]
     comment: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -26884,7 +26718,7 @@ struct UpdateGroupInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct UpdateHashiVaultTargetInput {
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -26972,7 +26806,7 @@ struct UpdateItemInput {
     output_rule: Option<Vec<String>>,
     #[schemars(description = "List of the existent tags that will be removed from this item")]
     rm_tag: Option<Vec<String>>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -27107,7 +26941,7 @@ struct UpdateLdapTargetInput {
     bind_dn_password: String,
     #[schemars(description = "Deprecated - use description")]
     comment: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -27419,7 +27253,7 @@ struct UpdatePkiCertIssuerInput {
     delete_protection: Option<String>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
-    #[schemars(description = "A path in which to save generated certificates. SCEP-issued certificates are never stored.")]
+    #[schemars(description = "A path in which to save generated certificates")]
     destination_path: Option<String>,
     #[schemars(description = "If set, generation of wildcard certificates will be disabled.")]
     disable_wildcards: Option<bool>,
@@ -27467,13 +27301,13 @@ struct UpdatePkiCertIssuerInput {
     province: Option<String>,
     #[schemars(description = "List of the existent tags that will be removed from this item")]
     rm_tag: Option<Vec<String>>,
-    #[schemars(description = "Existing Azure target to associate in dynamic mode")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Existing Azure target to associate in dynamic mode")]
     scep_azure_target: Option<String>,
-    #[schemars(description = "SCEP challenge type. Supported values: static and dynamic")]
+    #[schemars(description = "SCEP challenge type. Only static is supported in this stage")]
     scep_challenge_type: Option<String>,
     #[schemars(description = "SCEP static challenge password. Request-only; never returned by Describe")]
     scep_password: Option<String>,
-    #[schemars(description = "SCEP RA key name (intune mode only)")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. SCEP RA key name (intune mode only)")]
     scep_ra_key_name: Option<String>,
     #[schemars(description = "Number of days before expiration to renew certificates")]
     scheduled_renew: Option<i64>,
@@ -27664,7 +27498,7 @@ struct UpdateRotatedSecretInput {
     new_version: Option<bool>,
     #[schemars(description = "List of the existent tags that will be removed from this item")]
     rm_tag: Option<Vec<String>>,
-    #[schemars(description = "Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]")]
+    #[schemars(description = "StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.")]
     rotate_after_disconnect: Option<String>,
     #[schemars(description = "Rotate this secret after it is unlocked")]
     rotate_on_unlock: Option<String>,
@@ -27816,7 +27650,7 @@ struct UpdateSalesforceTargetInput {
 struct UpdateSecretValInput {
     #[schemars(description = "for personal password manager")]
     accessibility: Option<String>,
-    #[schemars(description = "Additional fields, for type 'password' or for a json/key-value format secret")]
+    #[schemars(description = "For Password Management use, additional fields")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Secret format [text/json/key-value] (relevant only for type 'generic')")]
     format: Option<String>,
@@ -27914,7 +27748,7 @@ struct UpdateSshCertIssuerInput {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct UpdateSshTargetInput {
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -28024,7 +27858,7 @@ struct UpdateTargetDetailsInput {
 struct UpdateWebTargetInput {
     #[schemars(description = "Deprecated - use description")]
     comment: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -28081,7 +27915,7 @@ struct UpdateWindowsTargetInput {
     certificate: Option<String>,
     #[schemars(description = "Type of connection to Windows Server [credentials/parent-target]")]
     connection_type: Option<String>,
-    #[schemars(description = "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
+    #[schemars(description = "Deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect. Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2")]
     custom_field: Option<serde_json::Value>,
     #[schemars(description = "Description of the object")]
     description: Option<String>,
@@ -28666,60 +28500,6 @@ impl AkeylessMcpMcp {
         };
         match self.client.account_custom_field_update(&req).await {
             Ok(result) => format::format_account_custom_field_update(&result),
-            Err(e) => kotae::Answer::blind(e.to_string()).render(),
-        }
-    }
-
-    #[tool(description = "ai_connector_add operation")]
-    async fn ai_connector_add(&self, Parameters(input): Parameters<AiConnectorAddInput>) -> String {
-        let req = crate::api::types::AiConnectorAdd {
-            ara_allowed_host: input.ara_allowed_host.clone(),
-            ara_allowed_target: input.ara_allowed_target.clone(),
-            ara_enabled: input.ara_enabled.clone(),
-            ara_host_provider: input.ara_host_provider.clone(),
-            enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
-            enable_ai_quorum: input.enable_ai_quorum.clone(),
-            input_rule: input.input_rule.clone(),
-            json: input.json.clone(),
-            name: input.name.clone(),
-            output_rule: input.output_rule.clone(),
-            token: input.token.clone(),
-            uid_token: input.uid_token.clone(),
-        };
-        match self.client.ai_connector_add(&req).await {
-            Ok(result) => format::format_ai_connector_add(&result),
-            Err(e) => kotae::Answer::blind(e.to_string()).render(),
-        }
-    }
-
-    #[tool(description = "ai_connector_list operation")]
-    async fn ai_connector_list(&self, Parameters(input): Parameters<AiConnectorListInput>) -> String {
-        let req = crate::api::types::AiConnectorList {
-            auto_pagination: input.auto_pagination.clone(),
-            filter: input.filter.clone(),
-            json: input.json.clone(),
-            pagination_token: input.pagination_token.clone(),
-            path: input.path.clone(),
-            tag: input.tag.clone(),
-            token: input.token.clone(),
-            uid_token: input.uid_token.clone(),
-        };
-        match self.client.ai_connector_list(&req).await {
-            Ok(result) => format::format_ai_connector_list(&result),
-            Err(e) => kotae::Answer::blind(e.to_string()).render(),
-        }
-    }
-
-    #[tool(description = "ai_connector_remove operation")]
-    async fn ai_connector_remove(&self, Parameters(input): Parameters<AiConnectorRemoveInput>) -> String {
-        let req = crate::api::types::AiConnectorRemove {
-            json: input.json.clone(),
-            name: input.name.clone(),
-            token: input.token.clone(),
-            uid_token: input.uid_token.clone(),
-        };
-        match self.client.ai_connector_remove(&req).await {
-            Ok(result) => format::format_ai_connector_remove(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
         }
     }
@@ -30558,7 +30338,7 @@ impl AkeylessMcpMcp {
             access_key: input.access_key.clone(),
             access_key_id: input.access_key_id.clone(),
             comment: input.comment.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             generate_external_id: input.generate_external_id.clone(),
             json: input.json.clone(),
@@ -30575,10 +30355,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             use_gw_cloud_identity: input.use_gw_cloud_identity.clone(),
         };
-        match self.client.create_aws_target(&req).await {
+        let mut answer = match self.client.create_aws_target(&req).await {
             Ok(result) => format::format_create_aws_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "create_azure_target operation")]
@@ -30589,7 +30373,7 @@ impl AkeylessMcpMcp {
             client_secret: input.client_secret.clone(),
             comment: input.comment.clone(),
             connection_type: input.connection_type.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             json: input.json.clone(),
             key: input.key.clone(),
@@ -30606,10 +30390,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             use_gw_cloud_identity: input.use_gw_cloud_identity.clone(),
         };
-        match self.client.create_azure_target(&req).await {
+        let mut answer = match self.client.create_azure_target(&req).await {
             Ok(result) => format::format_create_azure_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "create_certificate operation")]
@@ -30707,12 +30495,12 @@ impl AkeylessMcpMcp {
             mongodb_default_auth_db: input.mongodb_default_auth_db.clone(),
             mongodb_uri_options: input.mongodb_uri_options.clone(),
             name: input.name.clone(),
-            oracle_failover_timeout: input.oracle_failover_timeout.clone(),
+            oracle_failover_timeout: None,
             oracle_service_name: input.oracle_service_name.clone(),
-            oracle_standby_host: input.oracle_standby_host.clone(),
-            oracle_standby_port: input.oracle_standby_port.clone(),
-            oracle_standby_remove: input.oracle_standby_remove.clone(),
-            oracle_standby_service: input.oracle_standby_service.clone(),
+            oracle_standby_host: None,
+            oracle_standby_port: None,
+            oracle_standby_remove: None,
+            oracle_standby_service: None,
             oracle_wallet_login_type: input.oracle_wallet_login_type.clone(),
             oracle_wallet_p12_file_data: input.oracle_wallet_p12_file_data.clone(),
             oracle_wallet_sso_file_data: input.oracle_wallet_sso_file_data.clone(),
@@ -30730,10 +30518,26 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             user_name: input.user_name.clone(),
         };
-        match self.client.create_db_target(&req).await {
+        let mut answer = match self.client.create_db_target(&req).await {
             Ok(result) => format::format_create_db_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.oracle_failover_timeout.is_some() {
+            answer = format!("{answer}\nwarning: oracle_failover_timeout is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        if input.oracle_standby_host.is_some() {
+            answer = format!("{answer}\nwarning: oracle_standby_host is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.oracle_standby_port.is_some() {
+            answer = format!("{answer}\nwarning: oracle_standby_port is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.oracle_standby_remove.is_some() {
+            answer = format!("{answer}\nwarning: oracle_standby_remove is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.oracle_standby_service.is_some() {
+            answer = format!("{answer}\nwarning: oracle_standby_service is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        answer
     }
 
     #[tool(description = "create_dfc_key operation")]
@@ -30777,7 +30581,7 @@ impl AkeylessMcpMcp {
     async fn create_dockerhub_target(&self, Parameters(input): Parameters<CreateDockerhubTargetInput>) -> String {
         let req = crate::api::types::CreateDockerhubTarget {
             comment: input.comment.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             dockerhub_password: input.dockerhub_password.clone(),
             dockerhub_username: input.dockerhub_username.clone(),
@@ -30791,10 +30595,14 @@ impl AkeylessMcpMcp {
             token: input.token.clone(),
             uid_token: input.uid_token.clone(),
         };
-        match self.client.create_dockerhub_target(&req).await {
+        let mut answer = match self.client.create_dockerhub_target(&req).await {
             Ok(result) => format::format_create_dockerhub_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "create_dynamic_secret operation")]
@@ -30901,7 +30709,7 @@ impl AkeylessMcpMcp {
     async fn create_f5_big_ip_target(&self, Parameters(input): Parameters<CreateF5BigIpTargetInput>) -> String {
         let req = crate::api::types::CreateF5BigIpTarget {
             comment: input.comment.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             json: input.json.clone(),
             key: input.key.clone(),
@@ -30916,10 +30724,14 @@ impl AkeylessMcpMcp {
             url: input.url.clone(),
             username: input.username.clone(),
         };
-        match self.client.create_f5_big_ip_target(&req).await {
+        let mut answer = match self.client.create_f5_big_ip_target(&req).await {
             Ok(result) => format::format_create_f5_big_ip_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "create_gcp_target operation")]
@@ -31123,7 +30935,7 @@ impl AkeylessMcpMcp {
     #[tool(description = "create_hashi_vault_target operation")]
     async fn create_hashi_vault_target(&self, Parameters(input): Parameters<CreateHashiVaultTargetInput>) -> String {
         let req = crate::api::types::CreateHashiVaultTarget {
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             hashi_url: input.hashi_url.clone(),
             json: input.json.clone(),
@@ -31138,10 +30950,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             vault_token: input.vault_token.clone(),
         };
-        match self.client.create_hashi_vault_target(&req).await {
+        let mut answer = match self.client.create_hashi_vault_target(&req).await {
             Ok(result) => format::format_create_hashi_vault_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "create_native_k8s_target operation")]
@@ -31210,7 +31026,7 @@ impl AkeylessMcpMcp {
             bind_dn: input.bind_dn.clone(),
             bind_dn_password: input.bind_dn_password.clone(),
             comment: input.comment.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             json: input.json.clone(),
             key: input.key.clone(),
@@ -31227,10 +31043,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             username: input.username.clone(),
         };
-        match self.client.createldap_target(&req).await {
+        let mut answer = match self.client.createldap_target(&req).await {
             Ok(result) => format::format_createldap_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "create_linked_target operation")]
@@ -31462,10 +31282,10 @@ impl AkeylessMcpMcp {
             postal_code: input.postal_code.clone(),
             protect_certificates: input.protect_certificates.clone(),
             province: input.province.clone(),
-            scep_azure_target: input.scep_azure_target.clone(),
+            scep_azure_target: None,
             scep_challenge_type: input.scep_challenge_type.clone(),
             scep_password: input.scep_password.clone(),
-            scep_ra_key_name: input.scep_ra_key_name.clone(),
+            scep_ra_key_name: None,
             scheduled_renew: input.scheduled_renew.clone(),
             server_flag: input.server_flag.clone(),
             signer_key_name: input.signer_key_name.clone(),
@@ -31476,10 +31296,17 @@ impl AkeylessMcpMcp {
             ttl: input.ttl.clone(),
             uid_token: input.uid_token.clone(),
         };
-        match self.client.create_pki_cert_issuer(&req).await {
+        let mut answer = match self.client.create_pki_cert_issuer(&req).await {
             Ok(result) => format::format_create_pki_cert_issuer(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.scep_azure_target.is_some() {
+            answer = format!("{answer}\nwarning: scep_azure_target is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        if input.scep_ra_key_name.is_some() {
+            answer = format!("{answer}\nwarning: scep_ra_key_name is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        answer
     }
 
     #[tool(description = "create_rabbit_mq_target operation")]
@@ -31735,7 +31562,7 @@ impl AkeylessMcpMcp {
     async fn create_ssh_target(&self, Parameters(input): Parameters<CreateSshTargetInput>) -> String {
         let req = crate::api::types::CreateSshTarget {
             comment: input.comment.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             host: input.host.clone(),
             json: input.json.clone(),
@@ -31753,10 +31580,14 @@ impl AkeylessMcpMcp {
             token: input.token.clone(),
             uid_token: input.uid_token.clone(),
         };
-        match self.client.create_ssh_target(&req).await {
+        let mut answer = match self.client.create_ssh_target(&req).await {
             Ok(result) => format::format_create_ssh_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "create_tokenizer operation")]
@@ -31847,7 +31678,7 @@ impl AkeylessMcpMcp {
     async fn create_web_target(&self, Parameters(input): Parameters<CreateWebTargetInput>) -> String {
         let req = crate::api::types::CreateWebTarget {
             comment: input.comment.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             json: input.json.clone(),
             key: input.key.clone(),
@@ -31860,10 +31691,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             url: input.url.clone(),
         };
-        match self.client.create_web_target(&req).await {
+        let mut answer = match self.client.create_web_target(&req).await {
             Ok(result) => format::format_create_web_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "create_windows_target operation")]
@@ -31871,7 +31706,7 @@ impl AkeylessMcpMcp {
         let req = crate::api::types::CreateWindowsTarget {
             certificate: input.certificate.clone(),
             connection_type: input.connection_type.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             domain: input.domain.clone(),
             hostname: input.hostname.clone(),
@@ -31890,10 +31725,14 @@ impl AkeylessMcpMcp {
             use_tls: input.use_tls.clone(),
             username: input.username.clone(),
         };
-        match self.client.create_windows_target(&req).await {
+        let mut answer = match self.client.create_windows_target(&req).await {
             Ok(result) => format::format_create_windows_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "create_zero_ssl_target operation")]
@@ -39055,31 +38894,56 @@ impl AkeylessMcpMcp {
     #[tool(description = "gateway_update_remote_access operation")]
     async fn gateway_update_remote_access(&self, Parameters(input): Parameters<GatewayUpdateRemoteAccessInput>) -> String {
         let req = crate::api::types::GatewayUpdateRemoteAccess {
-            allow_agent_forwarding: input.allow_agent_forwarding.clone(),
-            allow_port_forwarding: input.allow_port_forwarding.clone(),
-            allowed_access_ids: input.allowed_access_ids.clone(),
+            allow_agent_forwarding: None,
+            allow_port_forwarding: None,
+            allowed_access_ids: None,
             allowed_ssh_url: input.allowed_ssh_url.clone(),
             allowed_urls: input.allowed_urls.clone(),
-            blocked_access_ids: input.blocked_access_ids.clone(),
-            capture_keystrokes: input.capture_keystrokes.clone(),
-            capture_output: input.capture_output.clone(),
+            blocked_access_ids: None,
+            capture_keystrokes: None,
+            capture_output: None,
             default_session_ttl_minutes: input.default_session_ttl_minutes.clone(),
             hide_session_recording: input.hide_session_recording.clone(),
             json: input.json.clone(),
             kexalgs: input.kexalgs.clone(),
             keyboard_layout: input.keyboard_layout.clone(),
             legacy_ssh_algorithm: input.legacy_ssh_algorithm.clone(),
-            mask_patterns: input.mask_patterns.clone(),
-            mask_secrets: input.mask_secrets.clone(),
+            mask_patterns: None,
+            mask_secrets: None,
             rdp_target_configuration: input.rdp_target_configuration.clone(),
             ssh_target_configuration: input.ssh_target_configuration.clone(),
             token: input.token.clone(),
             uid_token: input.uid_token.clone(),
         };
-        match self.client.gateway_update_remote_access(&req).await {
+        let mut answer = match self.client.gateway_update_remote_access(&req).await {
             Ok(result) => format::format_gateway_update_remote_access(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.allow_agent_forwarding.is_some() {
+            answer = format!("{answer}\nwarning: allow_agent_forwarding is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        if input.allow_port_forwarding.is_some() {
+            answer = format!("{answer}\nwarning: allow_port_forwarding is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.allowed_access_ids.is_some() {
+            answer = format!("{answer}\nwarning: allowed_access_ids is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.blocked_access_ids.is_some() {
+            answer = format!("{answer}\nwarning: blocked_access_ids is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.capture_keystrokes.is_some() {
+            answer = format!("{answer}\nwarning: capture_keystrokes is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.capture_output.is_some() {
+            answer = format!("{answer}\nwarning: capture_output is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.mask_patterns.is_some() {
+            answer = format!("{answer}\nwarning: mask_patterns is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.mask_secrets.is_some() {
+            answer = format!("{answer}\nwarning: mask_secrets is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        answer
     }
 
     #[tool(description = "gateway_update_remote_access_desktop_app operation")]
@@ -39457,18 +39321,25 @@ impl AkeylessMcpMcp {
             max_path_len: input.max_path_len.clone(),
             name: input.name.clone(),
             parent_ca_name: input.parent_ca_name.clone(),
-            scep_azure_target: input.scep_azure_target.clone(),
-            scep_challenge_type: input.scep_challenge_type.clone(),
+            scep_azure_target: None,
+            scep_challenge_type: None,
             scep_password: input.scep_password.clone(),
             split_level: input.split_level.clone(),
             token: input.token.clone(),
             ttl: input.ttl.clone(),
             uid_token: input.uid_token.clone(),
         };
-        match self.client.generate_intermediate_ca(&req).await {
+        let mut answer = match self.client.generate_intermediate_ca(&req).await {
             Ok(result) => format::format_generate_intermediate_ca(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.scep_azure_target.is_some() {
+            answer = format!("{answer}\nwarning: scep_azure_target is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        if input.scep_challenge_type.is_some() {
+            answer = format!("{answer}\nwarning: scep_challenge_type is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        answer
     }
 
     #[tool(description = "get_account_logo operation")]
@@ -40178,7 +40049,7 @@ impl AkeylessMcpMcp {
         let req = crate::api::types::ListItems {
             accessibility: input.accessibility.clone(),
             advanced_filter: input.advanced_filter.clone(),
-            ai_connector_only: input.ai_connector_only.clone(),
+            ai_connector_only: None,
             ara_only: input.ara_only.clone(),
             auto_pagination: input.auto_pagination.clone(),
             current_folder: input.current_folder.clone(),
@@ -40195,10 +40066,14 @@ impl AkeylessMcpMcp {
             r#type: input.r#type.clone(),
             uid_token: input.uid_token.clone(),
         };
-        match self.client.list_items(&req).await {
+        let mut answer = match self.client.list_items(&req).await {
             Ok(result) => format::format_list_items(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.ai_connector_only.is_some() {
+            answer = format!("{answer}\nwarning: ai_connector_only is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "list_roles operation")]
@@ -40593,7 +40468,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -40625,10 +40500,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_aerospike(&req).await {
+        let mut answer = match self.client.rotated_secret_create_aerospike(&req).await {
             Ok(result) => format::format_rotated_secret_create_aerospike(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_ali_cloud operation")]
@@ -40639,7 +40518,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -40673,10 +40552,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_ali_cloud(&req).await {
+        let mut answer = match self.client.rotated_secret_create_ali_cloud(&req).await {
             Ok(result) => format::format_rotated_secret_create_ali_cloud(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_aws operation")]
@@ -40688,7 +40571,7 @@ impl AkeylessMcpMcp {
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
             aws_region: input.aws_region.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -40729,10 +40612,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_aws(&req).await {
+        let mut answer = match self.client.rotated_secret_create_aws(&req).await {
             Ok(result) => format::format_rotated_secret_create_aws(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_azure operation")]
@@ -40744,7 +40631,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -40792,10 +40679,14 @@ impl AkeylessMcpMcp {
             use_special_characters: input.use_special_characters.clone(),
             username: input.username.clone(),
         };
-        match self.client.rotated_secret_create_azure(&req).await {
+        let mut answer = match self.client.rotated_secret_create_azure(&req).await {
             Ok(result) => format::format_rotated_secret_create_azure(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_cassandra operation")]
@@ -40804,7 +40695,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -40836,10 +40727,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_cassandra(&req).await {
+        let mut answer = match self.client.rotated_secret_create_cassandra(&req).await {
             Ok(result) => format::format_rotated_secret_create_cassandra(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_custom operation")]
@@ -40849,7 +40744,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             custom_payload: input.custom_payload.clone(),
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
@@ -40898,10 +40793,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_custom(&req).await {
+        let mut answer = match self.client.rotated_secret_create_custom(&req).await {
             Ok(result) => format::format_rotated_secret_create_custom(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_dockerhub operation")]
@@ -40950,7 +40849,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -40982,10 +40881,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_f5_big_ip(&req).await {
+        let mut answer = match self.client.rotated_secret_create_f5_big_ip(&req).await {
             Ok(result) => format::format_rotated_secret_create_f5_big_ip(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_gcp operation")]
@@ -40994,7 +40897,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -41031,10 +40934,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_gcp(&req).await {
+        let mut answer = match self.client.rotated_secret_create_gcp(&req).await {
             Ok(result) => format::format_rotated_secret_create_gcp(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_hanadb operation")]
@@ -41043,7 +40950,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -41075,10 +40982,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_hanadb(&req).await {
+        let mut answer = match self.client.rotated_secret_create_hanadb(&req).await {
             Ok(result) => format::format_rotated_secret_create_hanadb(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_hashi_vault operation")]
@@ -41127,7 +41038,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -41175,10 +41086,14 @@ impl AkeylessMcpMcp {
             user_attribute: input.user_attribute.clone(),
             user_dn: input.user_dn.clone(),
         };
-        match self.client.rotated_secret_create_ldap(&req).await {
+        let mut answer = match self.client.rotated_secret_create_ldap(&req).await {
             Ok(result) => format::format_rotated_secret_create_ldap(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_mongodb operation")]
@@ -41187,7 +41102,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -41227,10 +41142,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_mongodb(&req).await {
+        let mut answer = match self.client.rotated_secret_create_mongodb(&req).await {
             Ok(result) => format::format_rotated_secret_create_mongodb(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_mssql operation")]
@@ -41239,7 +41158,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -41280,10 +41199,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_mssql(&req).await {
+        let mut answer = match self.client.rotated_secret_create_mssql(&req).await {
             Ok(result) => format::format_rotated_secret_create_mssql(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_mysql operation")]
@@ -41292,7 +41215,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -41332,10 +41255,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_mysql(&req).await {
+        let mut answer = match self.client.rotated_secret_create_mysql(&req).await {
             Ok(result) => format::format_rotated_secret_create_mysql(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_okta operation")]
@@ -41344,7 +41271,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -41376,10 +41303,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_okta(&req).await {
+        let mut answer = match self.client.rotated_secret_create_okta(&req).await {
             Ok(result) => format::format_rotated_secret_create_okta(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_open_ai operation")]
@@ -41390,7 +41321,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -41420,10 +41351,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_open_ai(&req).await {
+        let mut answer = match self.client.rotated_secret_create_open_ai(&req).await {
             Ok(result) => format::format_rotated_secret_create_open_ai(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_oracledb operation")]
@@ -41432,7 +41367,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -41470,10 +41405,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_oracledb(&req).await {
+        let mut answer = match self.client.rotated_secret_create_oracledb(&req).await {
             Ok(result) => format::format_rotated_secret_create_oracledb(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_postgresql operation")]
@@ -41482,7 +41421,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -41523,10 +41462,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_postgresql(&req).await {
+        let mut answer = match self.client.rotated_secret_create_postgresql(&req).await {
             Ok(result) => format::format_rotated_secret_create_postgresql(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_redis operation")]
@@ -41535,7 +41478,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -41567,10 +41510,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_redis(&req).await {
+        let mut answer = match self.client.rotated_secret_create_redis(&req).await {
             Ok(result) => format::format_rotated_secret_create_redis(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_redshift operation")]
@@ -41579,7 +41526,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -41616,10 +41563,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_redshift(&req).await {
+        let mut answer = match self.client.rotated_secret_create_redshift(&req).await {
             Ok(result) => format::format_rotated_secret_create_redshift(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_snowflake operation")]
@@ -41628,7 +41579,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -41663,10 +41614,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_snowflake(&req).await {
+        let mut answer = match self.client.rotated_secret_create_snowflake(&req).await {
             Ok(result) => format::format_rotated_secret_create_snowflake(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_splunk operation")]
@@ -41676,7 +41631,7 @@ impl AkeylessMcpMcp {
             audience: input.audience.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -41713,10 +41668,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_splunk(&req).await {
+        let mut answer = match self.client.rotated_secret_create_splunk(&req).await {
             Ok(result) => format::format_rotated_secret_create_splunk(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_ssh operation")]
@@ -41726,7 +41685,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -41782,10 +41741,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_ssh(&req).await {
+        let mut answer = match self.client.rotated_secret_create_ssh(&req).await {
             Ok(result) => format::format_rotated_secret_create_ssh(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_create_windows operation")]
@@ -41795,7 +41758,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -41840,10 +41803,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_create_windows(&req).await {
+        let mut answer = match self.client.rotated_secret_create_windows(&req).await {
             Ok(result) => format::format_rotated_secret_create_windows(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_delete operation")]
@@ -42011,7 +41978,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -42043,10 +42010,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_aerospike(&req).await {
+        let mut answer = match self.client.rotated_secret_update_aerospike(&req).await {
             Ok(result) => format::format_rotated_secret_update_aerospike(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_ali_cloud operation")]
@@ -42058,7 +42029,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -42092,10 +42063,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_ali_cloud(&req).await {
+        let mut answer = match self.client.rotated_secret_update_ali_cloud(&req).await {
             Ok(result) => format::format_rotated_secret_update_ali_cloud(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_aws operation")]
@@ -42108,7 +42083,7 @@ impl AkeylessMcpMcp {
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
             aws_region: input.aws_region.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -42149,10 +42124,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_aws(&req).await {
+        let mut answer = match self.client.rotated_secret_update_aws(&req).await {
             Ok(result) => format::format_rotated_secret_update_aws(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_azure operation")]
@@ -42165,7 +42144,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -42213,10 +42192,14 @@ impl AkeylessMcpMcp {
             use_special_characters: input.use_special_characters.clone(),
             username: input.username.clone(),
         };
-        match self.client.rotated_secret_update_azure(&req).await {
+        let mut answer = match self.client.rotated_secret_update_azure(&req).await {
             Ok(result) => format::format_rotated_secret_update_azure(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_cassandra operation")]
@@ -42226,7 +42209,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -42258,10 +42241,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_cassandra(&req).await {
+        let mut answer = match self.client.rotated_secret_update_cassandra(&req).await {
             Ok(result) => format::format_rotated_secret_update_cassandra(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_custom operation")]
@@ -42272,7 +42259,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             custom_payload: input.custom_payload.clone(),
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
@@ -42322,10 +42309,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_custom(&req).await {
+        let mut answer = match self.client.rotated_secret_update_custom(&req).await {
             Ok(result) => format::format_rotated_secret_update_custom(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_dockerhub operation")]
@@ -42377,7 +42368,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -42415,10 +42406,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_gcp(&req).await {
+        let mut answer = match self.client.rotated_secret_update_gcp(&req).await {
             Ok(result) => format::format_rotated_secret_update_gcp(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_hanadb operation")]
@@ -42428,7 +42423,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -42460,10 +42455,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_hanadb(&req).await {
+        let mut answer = match self.client.rotated_secret_update_hanadb(&req).await {
             Ok(result) => format::format_rotated_secret_update_hanadb(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_hashi_vault operation")]
@@ -42515,7 +42514,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -42563,10 +42562,14 @@ impl AkeylessMcpMcp {
             user_attribute: input.user_attribute.clone(),
             user_dn: input.user_dn.clone(),
         };
-        match self.client.rotated_secret_update_ldap(&req).await {
+        let mut answer = match self.client.rotated_secret_update_ldap(&req).await {
             Ok(result) => format::format_rotated_secret_update_ldap(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_mongodb operation")]
@@ -42576,7 +42579,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -42616,10 +42619,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_mongodb(&req).await {
+        let mut answer = match self.client.rotated_secret_update_mongodb(&req).await {
             Ok(result) => format::format_rotated_secret_update_mongodb(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_mssql operation")]
@@ -42629,7 +42636,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -42670,10 +42677,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_mssql(&req).await {
+        let mut answer = match self.client.rotated_secret_update_mssql(&req).await {
             Ok(result) => format::format_rotated_secret_update_mssql(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_mysql operation")]
@@ -42683,7 +42694,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -42723,10 +42734,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_mysql(&req).await {
+        let mut answer = match self.client.rotated_secret_update_mysql(&req).await {
             Ok(result) => format::format_rotated_secret_update_mysql(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_okta operation")]
@@ -42736,7 +42751,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -42768,10 +42783,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_okta(&req).await {
+        let mut answer = match self.client.rotated_secret_update_okta(&req).await {
             Ok(result) => format::format_rotated_secret_update_okta(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_open_ai operation")]
@@ -42783,7 +42802,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -42813,10 +42832,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_open_ai(&req).await {
+        let mut answer = match self.client.rotated_secret_update_open_ai(&req).await {
             Ok(result) => format::format_rotated_secret_update_open_ai(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_oracledb operation")]
@@ -42826,7 +42849,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -42864,10 +42887,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_oracledb(&req).await {
+        let mut answer = match self.client.rotated_secret_update_oracledb(&req).await {
             Ok(result) => format::format_rotated_secret_update_oracledb(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_postgresql operation")]
@@ -42877,7 +42904,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -42918,10 +42945,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_postgresql(&req).await {
+        let mut answer = match self.client.rotated_secret_update_postgresql(&req).await {
             Ok(result) => format::format_rotated_secret_update_postgresql(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_redis operation")]
@@ -42931,7 +42962,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -42963,10 +42994,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_redis(&req).await {
+        let mut answer = match self.client.rotated_secret_update_redis(&req).await {
             Ok(result) => format::format_rotated_secret_update_redis(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_redshift operation")]
@@ -42976,7 +43011,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -43013,10 +43048,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_redshift(&req).await {
+        let mut answer = match self.client.rotated_secret_update_redshift(&req).await {
             Ok(result) => format::format_rotated_secret_update_redshift(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_snowflake operation")]
@@ -43026,7 +43065,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -43061,10 +43100,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_snowflake(&req).await {
+        let mut answer = match self.client.rotated_secret_update_snowflake(&req).await {
             Ok(result) => format::format_rotated_secret_update_snowflake(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_splunk operation")]
@@ -43075,7 +43118,7 @@ impl AkeylessMcpMcp {
             audience: input.audience.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -43109,10 +43152,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_splunk(&req).await {
+        let mut answer = match self.client.rotated_secret_update_splunk(&req).await {
             Ok(result) => format::format_rotated_secret_update_splunk(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_ssh operation")]
@@ -43123,7 +43170,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -43180,10 +43227,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_ssh(&req).await {
+        let mut answer = match self.client.rotated_secret_update_ssh(&req).await {
             Ok(result) => format::format_rotated_secret_update_ssh(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "rotated_secret_update_windows operation")]
@@ -43194,7 +43245,7 @@ impl AkeylessMcpMcp {
             ara_enabled: input.ara_enabled.clone(),
             authentication_credentials: input.authentication_credentials.clone(),
             auto_rotate: input.auto_rotate.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             enable_agentic_runtime_authority: input.enable_agentic_runtime_authority.clone(),
@@ -43240,10 +43291,14 @@ impl AkeylessMcpMcp {
             use_numbers: input.use_numbers.clone(),
             use_special_characters: input.use_special_characters.clone(),
         };
-        match self.client.rotated_secret_update_windows(&req).await {
+        let mut answer = match self.client.rotated_secret_update_windows(&req).await {
             Ok(result) => format::format_rotated_secret_update_windows(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "runtime_authority operation")]
@@ -43519,42 +43574,6 @@ impl AkeylessMcpMcp {
         }
     }
 
-    #[tool(description = "target_create_generic_acme operation")]
-    async fn target_create_generic_acme(&self, Parameters(input): Parameters<TargetCreateGenericAcmeInput>) -> String {
-        let req = crate::api::types::TargetCreateGenericAcme {
-            acme_ca_certificate: input.acme_ca_certificate.clone(),
-            acme_challenge: input.acme_challenge.clone(),
-            acme_url: input.acme_url.clone(),
-            delete_protection: input.delete_protection.clone(),
-            description: input.description.clone(),
-            dns_propagation_wait: input.dns_propagation_wait.clone(),
-            dns_resolvers: input.dns_resolvers.clone(),
-            dns_skip_precheck: input.dns_skip_precheck.clone(),
-            dns_target_creds: input.dns_target_creds.clone(),
-            dns_timeout: input.dns_timeout.clone(),
-            dns_zone: input.dns_zone.clone(),
-            eab_hmac_key: input.eab_hmac_key.clone(),
-            eab_key_id: input.eab_key_id.clone(),
-            email: input.email.clone(),
-            gcp_project: input.gcp_project.clone(),
-            hosted_zone: input.hosted_zone.clone(),
-            json: input.json.clone(),
-            key: input.key.clone(),
-            lock_on_read: input.lock_on_read.clone(),
-            lock_ttl: input.lock_ttl.clone(),
-            max_versions: input.max_versions.clone(),
-            name: input.name.clone(),
-            resource_group: input.resource_group.clone(),
-            rotate_on_unlock: input.rotate_on_unlock.clone(),
-            token: input.token.clone(),
-            uid_token: input.uid_token.clone(),
-        };
-        match self.client.target_create_generic_acme(&req).await {
-            Ok(result) => format::format_target_create_generic_acme(&result),
-            Err(e) => kotae::Answer::blind(e.to_string()).render(),
-        }
-    }
-
     #[tool(description = "target_create_aerospike operation")]
     async fn target_create_aerospike(&self, Parameters(input): Parameters<TargetCreateAerospikeInput>) -> String {
         let req = crate::api::types::TargetCreateAerospike {
@@ -43597,7 +43616,7 @@ impl AkeylessMcpMcp {
         let req = crate::api::types::TargetCreateAliCloud {
             access_key: input.access_key.clone(),
             access_key_id: input.access_key_id.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             generate_external_id: input.generate_external_id.clone(),
@@ -43615,10 +43634,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             use_gw_cloud_identity: input.use_gw_cloud_identity.clone(),
         };
-        match self.client.target_create_ali_cloud(&req).await {
+        let mut answer = match self.client.target_create_ali_cloud(&req).await {
             Ok(result) => format::format_target_create_ali_cloud(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_create_anthropic operation")]
@@ -43626,7 +43649,7 @@ impl AkeylessMcpMcp {
         let req = crate::api::types::TargetCreateAnthropic {
             anthropic_url: input.anthropic_url.clone(),
             api_key: input.api_key.clone(),
-            compliance_key: input.compliance_key.clone(),
+            compliance_key: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             json: input.json.clone(),
@@ -43646,10 +43669,14 @@ impl AkeylessMcpMcp {
             wif_service_account_id: input.wif_service_account_id.clone(),
             wif_workspace_id: input.wif_workspace_id.clone(),
         };
-        match self.client.target_create_anthropic(&req).await {
+        let mut answer = match self.client.target_create_anthropic(&req).await {
             Ok(result) => format::format_target_create_anthropic(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.compliance_key.is_some() {
+            answer = format!("{answer}\nwarning: compliance_key is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_create_artifactory operation")]
@@ -43717,7 +43744,7 @@ impl AkeylessMcpMcp {
         let req = crate::api::types::TargetCreateAws {
             access_key: input.access_key.clone(),
             access_key_id: input.access_key_id.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             generate_external_id: input.generate_external_id.clone(),
@@ -43735,10 +43762,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             use_gw_cloud_identity: input.use_gw_cloud_identity.clone(),
         };
-        match self.client.target_create_aws(&req).await {
+        let mut answer = match self.client.target_create_aws(&req).await {
             Ok(result) => format::format_target_create_aws(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_create_azure operation")]
@@ -43748,7 +43779,7 @@ impl AkeylessMcpMcp {
             client_id: input.client_id.clone(),
             client_secret: input.client_secret.clone(),
             connection_type: input.connection_type.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             json: input.json.clone(),
@@ -43766,10 +43797,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             use_gw_cloud_identity: input.use_gw_cloud_identity.clone(),
         };
-        match self.client.target_create_azure(&req).await {
+        let mut answer = match self.client.target_create_azure(&req).await {
             Ok(result) => format::format_target_create_azure(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_create_bedrock operation")]
@@ -43897,12 +43932,12 @@ impl AkeylessMcpMcp {
             mongodb_default_auth_db: input.mongodb_default_auth_db.clone(),
             mongodb_uri_options: input.mongodb_uri_options.clone(),
             name: input.name.clone(),
-            oracle_failover_timeout: input.oracle_failover_timeout.clone(),
+            oracle_failover_timeout: None,
             oracle_service_name: input.oracle_service_name.clone(),
-            oracle_standby_host: input.oracle_standby_host.clone(),
-            oracle_standby_port: input.oracle_standby_port.clone(),
-            oracle_standby_remove: input.oracle_standby_remove.clone(),
-            oracle_standby_service: input.oracle_standby_service.clone(),
+            oracle_standby_host: None,
+            oracle_standby_port: None,
+            oracle_standby_remove: None,
+            oracle_standby_service: None,
             oracle_wallet_login_type: input.oracle_wallet_login_type.clone(),
             oracle_wallet_p12_file_data: input.oracle_wallet_p12_file_data.clone(),
             oracle_wallet_sso_file_data: input.oracle_wallet_sso_file_data.clone(),
@@ -43920,10 +43955,26 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             user_name: input.user_name.clone(),
         };
-        match self.client.target_create_db(&req).await {
+        let mut answer = match self.client.target_create_db(&req).await {
             Ok(result) => format::format_target_create_db(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.oracle_failover_timeout.is_some() {
+            answer = format!("{answer}\nwarning: oracle_failover_timeout is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        if input.oracle_standby_host.is_some() {
+            answer = format!("{answer}\nwarning: oracle_standby_host is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.oracle_standby_port.is_some() {
+            answer = format!("{answer}\nwarning: oracle_standby_port is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.oracle_standby_remove.is_some() {
+            answer = format!("{answer}\nwarning: oracle_standby_remove is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.oracle_standby_service.is_some() {
+            answer = format!("{answer}\nwarning: oracle_standby_service is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        answer
     }
 
     #[tool(description = "target_create_digi_cert operation")]
@@ -43966,7 +44017,7 @@ impl AkeylessMcpMcp {
     #[tool(description = "target_create_dockerhub operation")]
     async fn target_create_dockerhub(&self, Parameters(input): Parameters<TargetCreateDockerhubInput>) -> String {
         let req = crate::api::types::TargetCreateDockerhub {
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             dockerhub_password: input.dockerhub_password.clone(),
@@ -43981,10 +44032,14 @@ impl AkeylessMcpMcp {
             token: input.token.clone(),
             uid_token: input.uid_token.clone(),
         };
-        match self.client.target_create_dockerhub(&req).await {
+        let mut answer = match self.client.target_create_dockerhub(&req).await {
             Ok(result) => format::format_target_create_dockerhub(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_create_eks operation")]
@@ -44018,7 +44073,7 @@ impl AkeylessMcpMcp {
     #[tool(description = "target_create_f5_big_ip operation")]
     async fn target_create_f5_big_ip(&self, Parameters(input): Parameters<TargetCreateF5BigIpInput>) -> String {
         let req = crate::api::types::TargetCreateF5BigIp {
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             json: input.json.clone(),
@@ -44034,10 +44089,14 @@ impl AkeylessMcpMcp {
             url: input.url.clone(),
             username: input.username.clone(),
         };
-        match self.client.target_create_f5_big_ip(&req).await {
+        let mut answer = match self.client.target_create_f5_big_ip(&req).await {
             Ok(result) => format::format_target_create_f5_big_ip(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_create_gcp operation")]
@@ -44308,7 +44367,7 @@ impl AkeylessMcpMcp {
     #[tool(description = "target_create_hashi_vault operation")]
     async fn target_create_hashi_vault(&self, Parameters(input): Parameters<TargetCreateHashiVaultInput>) -> String {
         let req = crate::api::types::TargetCreateHashiVault {
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             hashi_url: input.hashi_url.clone(),
@@ -44324,10 +44383,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             vault_token: input.vault_token.clone(),
         };
-        match self.client.target_create_hashi_vault(&req).await {
+        let mut answer = match self.client.target_create_hashi_vault(&req).await {
             Ok(result) => format::format_target_create_hashi_vault(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_create_k8s operation")]
@@ -44389,7 +44452,7 @@ impl AkeylessMcpMcp {
         let req = crate::api::types::TargetCreateLdap {
             bind_dn: input.bind_dn.clone(),
             bind_dn_password: input.bind_dn_password.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             json: input.json.clone(),
@@ -44407,10 +44470,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             username: input.username.clone(),
         };
-        match self.client.target_create_ldap(&req).await {
+        let mut answer = match self.client.target_create_ldap(&req).await {
             Ok(result) => format::format_target_create_ldap(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_create_lets_encrypt operation")]
@@ -44474,7 +44541,7 @@ impl AkeylessMcpMcp {
     async fn target_create_okta(&self, Parameters(input): Parameters<TargetCreateOktaInput>) -> String {
         let req = crate::api::types::TargetCreateOkta {
             api_token: input.api_token.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             json: input.json.clone(),
@@ -44488,10 +44555,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             url: input.url.clone(),
         };
-        match self.client.target_create_okta(&req).await {
+        let mut answer = match self.client.target_create_okta(&req).await {
             Ok(result) => format::format_target_create_okta(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_create_open_ai operation")]
@@ -44637,7 +44708,7 @@ impl AkeylessMcpMcp {
     async fn target_create_splunk(&self, Parameters(input): Parameters<TargetCreateSplunkInput>) -> String {
         let req = crate::api::types::TargetCreateSplunk {
             audience: input.audience.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             json: input.json.clone(),
@@ -44656,16 +44727,20 @@ impl AkeylessMcpMcp {
             use_tls: input.use_tls.clone(),
             username: input.username.clone(),
         };
-        match self.client.target_create_splunk(&req).await {
+        let mut answer = match self.client.target_create_splunk(&req).await {
             Ok(result) => format::format_target_create_splunk(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_create_ssh operation")]
     async fn target_create_ssh(&self, Parameters(input): Parameters<TargetCreateSshInput>) -> String {
         let req = crate::api::types::TargetCreateSsh {
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             host: input.host.clone(),
@@ -44684,16 +44759,20 @@ impl AkeylessMcpMcp {
             token: input.token.clone(),
             uid_token: input.uid_token.clone(),
         };
-        match self.client.target_create_ssh(&req).await {
+        let mut answer = match self.client.target_create_ssh(&req).await {
             Ok(result) => format::format_target_create_ssh(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_create_web operation")]
     async fn target_create_web(&self, Parameters(input): Parameters<TargetCreateWebInput>) -> String {
         let req = crate::api::types::TargetCreateWeb {
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             json: input.json.clone(),
@@ -44707,10 +44786,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             url: input.url.clone(),
         };
-        match self.client.target_create_web(&req).await {
+        let mut answer = match self.client.target_create_web(&req).await {
             Ok(result) => format::format_target_create_web(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_create_windows operation")]
@@ -44718,7 +44801,7 @@ impl AkeylessMcpMcp {
         let req = crate::api::types::TargetCreateWindows {
             certificate: input.certificate.clone(),
             connection_type: input.connection_type.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             domain: input.domain.clone(),
@@ -44738,10 +44821,14 @@ impl AkeylessMcpMcp {
             use_tls: input.use_tls.clone(),
             username: input.username.clone(),
         };
-        match self.client.target_create_windows(&req).await {
+        let mut answer = match self.client.target_create_windows(&req).await {
             Ok(result) => format::format_target_create_windows(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_create_zero_ssl operation")]
@@ -44835,44 +44922,6 @@ impl AkeylessMcpMcp {
         }
     }
 
-    #[tool(description = "target_update_generic_acme operation")]
-    async fn target_update_generic_acme(&self, Parameters(input): Parameters<TargetUpdateGenericAcmeInput>) -> String {
-        let req = crate::api::types::TargetUpdateGenericAcme {
-            acme_ca_certificate: input.acme_ca_certificate.clone(),
-            acme_challenge: input.acme_challenge.clone(),
-            acme_url: input.acme_url.clone(),
-            delete_protection: input.delete_protection.clone(),
-            description: input.description.clone(),
-            dns_propagation_wait: input.dns_propagation_wait.clone(),
-            dns_resolvers: input.dns_resolvers.clone(),
-            dns_skip_precheck: input.dns_skip_precheck.clone(),
-            dns_target_creds: input.dns_target_creds.clone(),
-            dns_timeout: input.dns_timeout.clone(),
-            dns_zone: input.dns_zone.clone(),
-            eab_hmac_key: input.eab_hmac_key.clone(),
-            eab_key_id: input.eab_key_id.clone(),
-            email: input.email.clone(),
-            gcp_project: input.gcp_project.clone(),
-            hosted_zone: input.hosted_zone.clone(),
-            json: input.json.clone(),
-            keep_prev_version: input.keep_prev_version.clone(),
-            key: input.key.clone(),
-            lock_on_read: input.lock_on_read.clone(),
-            lock_ttl: input.lock_ttl.clone(),
-            max_versions: input.max_versions.clone(),
-            name: input.name.clone(),
-            new_name: input.new_name.clone(),
-            resource_group: input.resource_group.clone(),
-            rotate_on_unlock: input.rotate_on_unlock.clone(),
-            token: input.token.clone(),
-            uid_token: input.uid_token.clone(),
-        };
-        match self.client.target_update_generic_acme(&req).await {
-            Ok(result) => format::format_target_update_generic_acme(&result),
-            Err(e) => kotae::Answer::blind(e.to_string()).render(),
-        }
-    }
-
     #[tool(description = "target_update_aerospike operation")]
     async fn target_update_aerospike(&self, Parameters(input): Parameters<TargetUpdateAerospikeInput>) -> String {
         let req = crate::api::types::TargetUpdateAerospike {
@@ -44918,7 +44967,7 @@ impl AkeylessMcpMcp {
         let req = crate::api::types::TargetUpdateAliCloud {
             access_key: input.access_key.clone(),
             access_key_id: input.access_key_id.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             generate_external_id: input.generate_external_id.clone(),
@@ -44938,10 +44987,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             use_gw_cloud_identity: input.use_gw_cloud_identity.clone(),
         };
-        match self.client.target_update_ali_cloud(&req).await {
+        let mut answer = match self.client.target_update_ali_cloud(&req).await {
             Ok(result) => format::format_target_update_ali_cloud(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_update_anthropic operation")]
@@ -44949,7 +45002,7 @@ impl AkeylessMcpMcp {
         let req = crate::api::types::TargetUpdateAnthropic {
             anthropic_url: input.anthropic_url.clone(),
             api_key: input.api_key.clone(),
-            compliance_key: input.compliance_key.clone(),
+            compliance_key: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             json: input.json.clone(),
@@ -44972,10 +45025,14 @@ impl AkeylessMcpMcp {
             wif_service_account_id: input.wif_service_account_id.clone(),
             wif_workspace_id: input.wif_workspace_id.clone(),
         };
-        match self.client.target_update_anthropic(&req).await {
+        let mut answer = match self.client.target_update_anthropic(&req).await {
             Ok(result) => format::format_target_update_anthropic(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.compliance_key.is_some() {
+            answer = format!("{answer}\nwarning: compliance_key is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_update_artifactory operation")]
@@ -45047,7 +45104,7 @@ impl AkeylessMcpMcp {
         let req = crate::api::types::TargetUpdateAws {
             access_key: input.access_key.clone(),
             access_key_id: input.access_key_id.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             generate_external_id: input.generate_external_id.clone(),
@@ -45067,10 +45124,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             use_gw_cloud_identity: input.use_gw_cloud_identity.clone(),
         };
-        match self.client.target_update_aws(&req).await {
+        let mut answer = match self.client.target_update_aws(&req).await {
             Ok(result) => format::format_target_update_aws(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_update_azure operation")]
@@ -45080,7 +45141,7 @@ impl AkeylessMcpMcp {
             client_id: input.client_id.clone(),
             client_secret: input.client_secret.clone(),
             connection_type: input.connection_type.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             json: input.json.clone(),
@@ -45100,10 +45161,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             use_gw_cloud_identity: input.use_gw_cloud_identity.clone(),
         };
-        match self.client.target_update_azure(&req).await {
+        let mut answer = match self.client.target_update_azure(&req).await {
             Ok(result) => format::format_target_update_azure(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_update_bedrock operation")]
@@ -45243,12 +45308,12 @@ impl AkeylessMcpMcp {
             mongodb_uri_options: input.mongodb_uri_options.clone(),
             name: input.name.clone(),
             new_name: input.new_name.clone(),
-            oracle_failover_timeout: input.oracle_failover_timeout.clone(),
+            oracle_failover_timeout: None,
             oracle_service_name: input.oracle_service_name.clone(),
-            oracle_standby_host: input.oracle_standby_host.clone(),
-            oracle_standby_port: input.oracle_standby_port.clone(),
-            oracle_standby_remove: input.oracle_standby_remove.clone(),
-            oracle_standby_service: input.oracle_standby_service.clone(),
+            oracle_standby_host: None,
+            oracle_standby_port: None,
+            oracle_standby_remove: None,
+            oracle_standby_service: None,
             oracle_wallet_login_type: input.oracle_wallet_login_type.clone(),
             oracle_wallet_p12_file_data: input.oracle_wallet_p12_file_data.clone(),
             oracle_wallet_sso_file_data: input.oracle_wallet_sso_file_data.clone(),
@@ -45266,10 +45331,26 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             user_name: input.user_name.clone(),
         };
-        match self.client.target_update_db(&req).await {
+        let mut answer = match self.client.target_update_db(&req).await {
             Ok(result) => format::format_target_update_db(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.oracle_failover_timeout.is_some() {
+            answer = format!("{answer}\nwarning: oracle_failover_timeout is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        if input.oracle_standby_host.is_some() {
+            answer = format!("{answer}\nwarning: oracle_standby_host is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.oracle_standby_port.is_some() {
+            answer = format!("{answer}\nwarning: oracle_standby_port is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.oracle_standby_remove.is_some() {
+            answer = format!("{answer}\nwarning: oracle_standby_remove is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.oracle_standby_service.is_some() {
+            answer = format!("{answer}\nwarning: oracle_standby_service is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        answer
     }
 
     #[tool(description = "target_update_digi_cert operation")]
@@ -45314,7 +45395,7 @@ impl AkeylessMcpMcp {
     #[tool(description = "target_update_dockerhub operation")]
     async fn target_update_dockerhub(&self, Parameters(input): Parameters<TargetUpdateDockerhubInput>) -> String {
         let req = crate::api::types::TargetUpdateDockerhub {
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             dockerhub_password: input.dockerhub_password.clone(),
@@ -45331,10 +45412,14 @@ impl AkeylessMcpMcp {
             token: input.token.clone(),
             uid_token: input.uid_token.clone(),
         };
-        match self.client.target_update_dockerhub(&req).await {
+        let mut answer = match self.client.target_update_dockerhub(&req).await {
             Ok(result) => format::format_target_update_dockerhub(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_update_eks operation")]
@@ -45370,7 +45455,7 @@ impl AkeylessMcpMcp {
     #[tool(description = "target_update_f5_big_ip operation")]
     async fn target_update_f5_big_ip(&self, Parameters(input): Parameters<TargetUpdateF5BigIpInput>) -> String {
         let req = crate::api::types::TargetUpdateF5BigIp {
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             json: input.json.clone(),
@@ -45388,10 +45473,14 @@ impl AkeylessMcpMcp {
             url: input.url.clone(),
             username: input.username.clone(),
         };
-        match self.client.target_update_f5_big_ip(&req).await {
+        let mut answer = match self.client.target_update_f5_big_ip(&req).await {
             Ok(result) => format::format_target_update_f5_big_ip(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_update_gcp operation")]
@@ -45684,7 +45773,7 @@ impl AkeylessMcpMcp {
     #[tool(description = "target_update_hashi_vault operation")]
     async fn target_update_hashi_vault(&self, Parameters(input): Parameters<TargetUpdateHashiVaultInput>) -> String {
         let req = crate::api::types::TargetUpdateHashiVault {
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             hashi_url: input.hashi_url.clone(),
@@ -45702,10 +45791,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             vault_token: input.vault_token.clone(),
         };
-        match self.client.target_update_hashi_vault(&req).await {
+        let mut answer = match self.client.target_update_hashi_vault(&req).await {
             Ok(result) => format::format_target_update_hashi_vault(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_update_k8s operation")]
@@ -45771,7 +45864,7 @@ impl AkeylessMcpMcp {
         let req = crate::api::types::TargetUpdateLdap {
             bind_dn: input.bind_dn.clone(),
             bind_dn_password: input.bind_dn_password.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             json: input.json.clone(),
@@ -45791,10 +45884,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             username: input.username.clone(),
         };
-        match self.client.target_update_ldap(&req).await {
+        let mut answer = match self.client.target_update_ldap(&req).await {
             Ok(result) => format::format_target_update_ldap(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_update_lets_encrypt operation")]
@@ -45864,7 +45961,7 @@ impl AkeylessMcpMcp {
     async fn target_update_okta(&self, Parameters(input): Parameters<TargetUpdateOktaInput>) -> String {
         let req = crate::api::types::TargetUpdateOkta {
             api_token: input.api_token.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             json: input.json.clone(),
@@ -45880,10 +45977,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             url: input.url.clone(),
         };
-        match self.client.target_update_okta(&req).await {
+        let mut answer = match self.client.target_update_okta(&req).await {
             Ok(result) => format::format_target_update_okta(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_update_open_ai operation")]
@@ -46039,7 +46140,7 @@ impl AkeylessMcpMcp {
     #[tool(description = "target_update_ssh operation")]
     async fn target_update_ssh(&self, Parameters(input): Parameters<TargetUpdateSshInput>) -> String {
         let req = crate::api::types::TargetUpdateSsh {
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             host: input.host.clone(),
@@ -46060,16 +46161,20 @@ impl AkeylessMcpMcp {
             token: input.token.clone(),
             uid_token: input.uid_token.clone(),
         };
-        match self.client.target_update_ssh(&req).await {
+        let mut answer = match self.client.target_update_ssh(&req).await {
             Ok(result) => format::format_target_update_ssh(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_update_web operation")]
     async fn target_update_web(&self, Parameters(input): Parameters<TargetUpdateWebInput>) -> String {
         let req = crate::api::types::TargetUpdateWeb {
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             json: input.json.clone(),
@@ -46085,10 +46190,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             url: input.url.clone(),
         };
-        match self.client.target_update_web(&req).await {
+        let mut answer = match self.client.target_update_web(&req).await {
             Ok(result) => format::format_target_update_web(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_update_windows operation")]
@@ -46096,7 +46205,7 @@ impl AkeylessMcpMcp {
         let req = crate::api::types::TargetUpdateWindows {
             certificate: input.certificate.clone(),
             connection_type: input.connection_type.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             delete_protection: input.delete_protection.clone(),
             description: input.description.clone(),
             domain: input.domain.clone(),
@@ -46118,10 +46227,14 @@ impl AkeylessMcpMcp {
             use_tls: input.use_tls.clone(),
             username: input.username.clone(),
         };
-        match self.client.target_update_windows(&req).await {
+        let mut answer = match self.client.target_update_windows(&req).await {
             Ok(result) => format::format_target_update_windows(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "target_update_zero_ssl operation")]
@@ -46821,7 +46934,7 @@ impl AkeylessMcpMcp {
             access_key: input.access_key.clone(),
             access_key_id: input.access_key_id.clone(),
             comment: input.comment.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             generate_external_id: input.generate_external_id.clone(),
             json: input.json.clone(),
@@ -46841,10 +46954,14 @@ impl AkeylessMcpMcp {
             update_version: input.update_version.clone(),
             use_gw_cloud_identity: input.use_gw_cloud_identity.clone(),
         };
-        match self.client.update_aws_target(&req).await {
+        let mut answer = match self.client.update_aws_target(&req).await {
             Ok(result) => format::format_update_aws_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "update_aws_target_details operation")]
@@ -46876,7 +46993,7 @@ impl AkeylessMcpMcp {
             client_secret: input.client_secret.clone(),
             comment: input.comment.clone(),
             connection_type: input.connection_type.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             json: input.json.clone(),
             keep_prev_version: input.keep_prev_version.clone(),
@@ -46896,10 +47013,14 @@ impl AkeylessMcpMcp {
             update_version: input.update_version.clone(),
             use_gw_cloud_identity: input.use_gw_cloud_identity.clone(),
         };
-        match self.client.update_azure_target(&req).await {
+        let mut answer = match self.client.update_azure_target(&req).await {
             Ok(result) => format::format_update_azure_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "update_certificate_value operation")]
@@ -46977,12 +47098,12 @@ impl AkeylessMcpMcp {
             mongodb_uri_options: input.mongodb_uri_options.clone(),
             name: input.name.clone(),
             new_name: input.new_name.clone(),
-            oracle_failover_timeout: input.oracle_failover_timeout.clone(),
+            oracle_failover_timeout: None,
             oracle_service_name: input.oracle_service_name.clone(),
-            oracle_standby_host: input.oracle_standby_host.clone(),
-            oracle_standby_port: input.oracle_standby_port.clone(),
-            oracle_standby_remove: input.oracle_standby_remove.clone(),
-            oracle_standby_service: input.oracle_standby_service.clone(),
+            oracle_standby_host: None,
+            oracle_standby_port: None,
+            oracle_standby_remove: None,
+            oracle_standby_service: None,
             oracle_wallet_login_type: input.oracle_wallet_login_type.clone(),
             oracle_wallet_p12_file_data: input.oracle_wallet_p12_file_data.clone(),
             oracle_wallet_sso_file_data: input.oracle_wallet_sso_file_data.clone(),
@@ -47001,10 +47122,26 @@ impl AkeylessMcpMcp {
             update_version: input.update_version.clone(),
             user_name: input.user_name.clone(),
         };
-        match self.client.update_db_target(&req).await {
+        let mut answer = match self.client.update_db_target(&req).await {
             Ok(result) => format::format_update_db_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.oracle_failover_timeout.is_some() {
+            answer = format!("{answer}\nwarning: oracle_failover_timeout is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        if input.oracle_standby_host.is_some() {
+            answer = format!("{answer}\nwarning: oracle_standby_host is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.oracle_standby_port.is_some() {
+            answer = format!("{answer}\nwarning: oracle_standby_port is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.oracle_standby_remove.is_some() {
+            answer = format!("{answer}\nwarning: oracle_standby_remove is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        if input.oracle_standby_service.is_some() {
+            answer = format!("{answer}\nwarning: oracle_standby_service is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        answer
     }
 
     #[tool(description = "update_db_target_details operation")]
@@ -47035,7 +47172,7 @@ impl AkeylessMcpMcp {
     async fn update_dockerhub_target(&self, Parameters(input): Parameters<UpdateDockerhubTargetInput>) -> String {
         let req = crate::api::types::UpdateDockerhubTarget {
             comment: input.comment.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             dockerhub_password: input.dockerhub_password.clone(),
             dockerhub_username: input.dockerhub_username.clone(),
@@ -47052,10 +47189,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             update_version: input.update_version.clone(),
         };
-        match self.client.update_dockerhub_target(&req).await {
+        let mut answer = match self.client.update_dockerhub_target(&req).await {
             Ok(result) => format::format_update_dockerhub_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "update_eks_target operation")]
@@ -47119,7 +47260,7 @@ impl AkeylessMcpMcp {
     async fn update_f5_big_ip_target(&self, Parameters(input): Parameters<UpdateF5BigIpTargetInput>) -> String {
         let req = crate::api::types::UpdateF5BigIpTarget {
             comment: input.comment.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             json: input.json.clone(),
             keep_prev_version: input.keep_prev_version.clone(),
@@ -47137,10 +47278,14 @@ impl AkeylessMcpMcp {
             url: input.url.clone(),
             username: input.username.clone(),
         };
-        match self.client.update_f5_big_ip_target(&req).await {
+        let mut answer = match self.client.update_f5_big_ip_target(&req).await {
             Ok(result) => format::format_update_f5_big_ip_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "update_gcp_target operation")]
@@ -47367,7 +47512,7 @@ impl AkeylessMcpMcp {
     #[tool(description = "update_hashi_vault_target operation")]
     async fn update_hashi_vault_target(&self, Parameters(input): Parameters<UpdateHashiVaultTargetInput>) -> String {
         let req = crate::api::types::UpdateHashiVaultTarget {
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             hashi_url: input.hashi_url.clone(),
             json: input.json.clone(),
@@ -47385,10 +47530,14 @@ impl AkeylessMcpMcp {
             update_version: input.update_version.clone(),
             vault_token: input.vault_token.clone(),
         };
-        match self.client.update_hashi_vault_target(&req).await {
+        let mut answer = match self.client.update_hashi_vault_target(&req).await {
             Ok(result) => format::format_update_hashi_vault_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "update_item operation")]
@@ -47504,7 +47653,7 @@ impl AkeylessMcpMcp {
             bind_dn: input.bind_dn.clone(),
             bind_dn_password: input.bind_dn_password.clone(),
             comment: input.comment.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             json: input.json.clone(),
             keep_prev_version: input.keep_prev_version.clone(),
@@ -47524,10 +47673,14 @@ impl AkeylessMcpMcp {
             update_version: input.update_version.clone(),
             username: input.username.clone(),
         };
-        match self.client.update_ldap_target(&req).await {
+        let mut answer = match self.client.update_ldap_target(&req).await {
             Ok(result) => format::format_update_ldap_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "update_ldap_target_details operation")]
@@ -47754,10 +47907,10 @@ impl AkeylessMcpMcp {
             protect_certificates: input.protect_certificates.clone(),
             province: input.province.clone(),
             rm_tag: input.rm_tag.clone(),
-            scep_azure_target: input.scep_azure_target.clone(),
+            scep_azure_target: None,
             scep_challenge_type: input.scep_challenge_type.clone(),
             scep_password: input.scep_password.clone(),
-            scep_ra_key_name: input.scep_ra_key_name.clone(),
+            scep_ra_key_name: None,
             scheduled_renew: input.scheduled_renew.clone(),
             server_flag: input.server_flag.clone(),
             signer_key_name: input.signer_key_name.clone(),
@@ -47767,10 +47920,17 @@ impl AkeylessMcpMcp {
             ttl: input.ttl.clone(),
             uid_token: input.uid_token.clone(),
         };
-        match self.client.update_pki_cert_issuer(&req).await {
+        let mut answer = match self.client.update_pki_cert_issuer(&req).await {
             Ok(result) => format::format_update_pki_cert_issuer(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.scep_azure_target.is_some() {
+            answer = format!("{answer}\nwarning: scep_azure_target is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        if input.scep_ra_key_name.is_some() {
+            answer = format!("{answer}\nwarning: scep_ra_key_name is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
+        }
+        answer
     }
 
     #[tool(description = "update_rabbit_mq_target operation")]
@@ -48062,7 +48222,7 @@ impl AkeylessMcpMcp {
     #[tool(description = "update_ssh_target operation")]
     async fn update_ssh_target(&self, Parameters(input): Parameters<UpdateSshTargetInput>) -> String {
         let req = crate::api::types::UpdateSshTarget {
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             host: input.host.clone(),
             json: input.json.clone(),
@@ -48083,10 +48243,14 @@ impl AkeylessMcpMcp {
             uid_token: input.uid_token.clone(),
             update_version: input.update_version.clone(),
         };
-        match self.client.update_ssh_target(&req).await {
+        let mut answer = match self.client.update_ssh_target(&req).await {
             Ok(result) => format::format_update_ssh_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "update_ssh_target_details operation")]
@@ -48149,7 +48313,7 @@ impl AkeylessMcpMcp {
     async fn update_web_target(&self, Parameters(input): Parameters<UpdateWebTargetInput>) -> String {
         let req = crate::api::types::UpdateWebTarget {
             comment: input.comment.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             json: input.json.clone(),
             keep_prev_version: input.keep_prev_version.clone(),
@@ -48165,10 +48329,14 @@ impl AkeylessMcpMcp {
             update_version: input.update_version.clone(),
             url: input.url.clone(),
         };
-        match self.client.update_web_target(&req).await {
+        let mut answer = match self.client.update_web_target(&req).await {
             Ok(result) => format::format_update_web_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "update_web_target_details operation")]
@@ -48194,7 +48362,7 @@ impl AkeylessMcpMcp {
         let req = crate::api::types::UpdateWindowsTarget {
             certificate: input.certificate.clone(),
             connection_type: input.connection_type.clone(),
-            custom_field: input.custom_field.clone(),
+            custom_field: None,
             description: input.description.clone(),
             domain: input.domain.clone(),
             hostname: input.hostname.clone(),
@@ -48216,10 +48384,14 @@ impl AkeylessMcpMcp {
             use_tls: input.use_tls.clone(),
             username: input.username.clone(),
         };
-        match self.client.update_windows_target(&req).await {
+        let mut answer = match self.client.update_windows_target(&req).await {
             Ok(result) => format::format_update_windows_target(&result),
             Err(e) => kotae::Answer::blind(e.to_string()).render(),
+        };
+        if input.custom_field.is_some() {
+            answer = format!("{answer}\nwarning: custom_field is deprecated, has no effect: removed in v5.0.42 (since 2026-12-11). removed from the API in v5.0.42; deprecated, has no effect");
         }
+        answer
     }
 
     #[tool(description = "update_zero_ssl_target operation")]
