@@ -54,14 +54,42 @@ pub fn format_account_custom_field_get(data: &AccountCustomFieldGetOutput) -> St
     out
 }
 
-pub fn format_account_custom_field_list(data: &AccountCustomFieldListOutput) -> String {
-    let mut out = String::with_capacity(512);
-    out
+pub fn format_account_custom_field_list(data: &ListAccountCustomFieldOutput) -> String {
+    format!("{:#?}", data)
 }
 
 pub fn format_account_custom_field_update(data: &AccountCustomFieldUpdateOutput) -> String {
     let mut out = String::with_capacity(512);
     out
+}
+
+pub fn format_ai_connector_add(data: &AiConnectorOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.name {
+        let _ = writeln!(out, "Name: {v}");
+    }
+    out
+}
+
+pub fn format_ai_connector_list(data: &ListItemsInPathOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.folders {
+        let _ = writeln!(out, "Folders: {} items", v.len());
+    }
+    if let Some(ref v) = data.has_next {
+        let _ = writeln!(out, "Has Next: {v}");
+    }
+    if let Some(ref v) = data.items {
+        let _ = writeln!(out, "Items: {} items", v.len());
+    }
+    if let Some(ref v) = data.next_page {
+        let _ = writeln!(out, "Next Page: {v}");
+    }
+    out
+}
+
+pub fn format_ai_connector_remove(data: &AiConnectorOutput) -> String {
+    format_ai_connector_add(data)
 }
 
 pub fn format_alias_details(data: &DeleteRoleOutput) -> String {
@@ -91,7 +119,7 @@ pub fn format_auth(data: &AuthOutput) -> String {
         let _ = writeln!(out, "Complete Auth Link: {v}");
     }
     if let Some(ref v) = data.creds {
-        let _ = writeln!(out, "Creds: {v}");
+        let _ = writeln!(out, "Creds: {v:?}");
     }
     if let Some(ref v) = data.expiration {
         let _ = writeln!(out, "Expiration: {v}");
@@ -102,7 +130,7 @@ pub fn format_auth(data: &AuthOutput) -> String {
     out
 }
 
-pub fn format_auth_method_create_api_key(data: &AuthMethodCreateOutput) -> String {
+pub fn format_auth_method_create_ali_cloud(data: &AuthMethodCreateOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.access_id {
         let _ = writeln!(out, "Access Id: {v}");
@@ -116,59 +144,66 @@ pub fn format_auth_method_create_api_key(data: &AuthMethodCreateOutput) -> Strin
     if let Some(ref v) = data.prv_key {
         let _ = writeln!(out, "Prv Key: {v}");
     }
+    if let Some(ref v) = data.scim_base_url {
+        let _ = writeln!(out, "Scim Base Url: {v}");
+    }
     out
 }
 
+pub fn format_auth_method_create_api_key(data: &AuthMethodCreateOutput) -> String {
+    format_auth_method_create_ali_cloud(data)
+}
+
 pub fn format_auth_method_create_aws_iam(data: &AuthMethodCreateOutput) -> String {
-    format_auth_method_create_api_key(data)
+    format_auth_method_create_ali_cloud(data)
 }
 
 pub fn format_auth_method_create_azure_ad(data: &AuthMethodCreateOutput) -> String {
-    format_auth_method_create_api_key(data)
+    format_auth_method_create_ali_cloud(data)
 }
 
 pub fn format_auth_method_create_cert(data: &AuthMethodCreateOutput) -> String {
-    format_auth_method_create_api_key(data)
+    format_auth_method_create_ali_cloud(data)
 }
 
 pub fn format_auth_method_create_email(data: &AuthMethodCreateOutput) -> String {
-    format_auth_method_create_api_key(data)
+    format_auth_method_create_ali_cloud(data)
 }
 
 pub fn format_auth_method_create_gcp(data: &AuthMethodCreateOutput) -> String {
-    format_auth_method_create_api_key(data)
+    format_auth_method_create_ali_cloud(data)
 }
 
 pub fn format_auth_method_create_k8s(data: &AuthMethodCreateOutput) -> String {
-    format_auth_method_create_api_key(data)
+    format_auth_method_create_ali_cloud(data)
 }
 
 pub fn format_auth_method_create_kerberos(data: &AuthMethodCreateOutput) -> String {
-    format_auth_method_create_api_key(data)
+    format_auth_method_create_ali_cloud(data)
 }
 
 pub fn format_auth_method_create_ldap(data: &AuthMethodCreateOutput) -> String {
-    format_auth_method_create_api_key(data)
+    format_auth_method_create_ali_cloud(data)
 }
 
 pub fn format_auth_method_create_oauth2(data: &AuthMethodCreateOutput) -> String {
-    format_auth_method_create_api_key(data)
+    format_auth_method_create_ali_cloud(data)
 }
 
 pub fn format_auth_method_create_oci(data: &AuthMethodCreateOutput) -> String {
-    format_auth_method_create_api_key(data)
+    format_auth_method_create_ali_cloud(data)
 }
 
 pub fn format_auth_method_create_oidc(data: &AuthMethodCreateOutput) -> String {
-    format_auth_method_create_api_key(data)
+    format_auth_method_create_ali_cloud(data)
 }
 
 pub fn format_auth_method_create_saml(data: &AuthMethodCreateOutput) -> String {
-    format_auth_method_create_api_key(data)
+    format_auth_method_create_ali_cloud(data)
 }
 
 pub fn format_auth_method_create_universal_identity(data: &AuthMethodCreateOutput) -> String {
-    format_auth_method_create_api_key(data)
+    format_auth_method_create_ali_cloud(data)
 }
 
 pub fn format_auth_method_delete(data: &AuthMethodDeleteOutput) -> String {
@@ -188,19 +223,19 @@ pub fn format_auth_method_get(data: &AuthMethod) -> String {
         let _ = writeln!(out, "Access Date Display: {v}");
     }
     if let Some(ref v) = data.access_info {
-        let _ = writeln!(out, "Access Info: {v}");
+        let _ = writeln!(out, "Access Info: {v:?}");
     }
     if let Some(ref v) = data.account_id {
         let _ = writeln!(out, "Account Id: {v}");
     }
     if let Some(ref v) = data.associated_gw_ids {
-        let _ = writeln!(out, "Associated Gw Ids: {v}");
+        let _ = writeln!(out, "Associated Gw Ids: {} items", v.len());
     }
     if let Some(ref v) = data.auth_method_access_id {
         let _ = writeln!(out, "Auth Method Access Id: {v}");
     }
     if let Some(ref v) = data.auth_method_additional_data {
-        let _ = writeln!(out, "Auth Method Additional Data: {v}");
+        let _ = writeln!(out, "Auth Method Additional Data: {v:?}");
     }
     if let Some(ref v) = data.auth_method_id {
         let _ = writeln!(out, "Auth Method Id: {v}");
@@ -209,10 +244,13 @@ pub fn format_auth_method_get(data: &AuthMethod) -> String {
         let _ = writeln!(out, "Auth Method Name: {v}");
     }
     if let Some(ref v) = data.auth_method_roles_assoc {
-        let _ = writeln!(out, "Auth Method Roles Assoc: {v}");
+        let _ = writeln!(out, "Auth Method Roles Assoc: {} items", v.len());
+    }
+    if let Some(ref v) = data.bookmark_login_url_template {
+        let _ = writeln!(out, "Bookmark Login Url Template: {v}");
     }
     if let Some(ref v) = data.client_permissions {
-        let _ = writeln!(out, "Client Permissions: {v}");
+        let _ = writeln!(out, "Client Permissions: {} items", v.len());
     }
     if let Some(ref v) = data.creation_date {
         let _ = writeln!(out, "Creation Date: {v}");
@@ -224,7 +262,7 @@ pub fn format_auth_method_get(data: &AuthMethod) -> String {
         let _ = writeln!(out, "Description: {v}");
     }
     if let Some(ref v) = data.expiration_events {
-        let _ = writeln!(out, "Expiration Events: {v}");
+        let _ = writeln!(out, "Expiration Events: {} items", v.len());
     }
     if let Some(ref v) = data.is_approved {
         let _ = writeln!(out, "Is Approved: {v}");
@@ -232,13 +270,19 @@ pub fn format_auth_method_get(data: &AuthMethod) -> String {
     if let Some(ref v) = data.modification_date {
         let _ = writeln!(out, "Modification Date: {v}");
     }
+    if let Some(ref v) = data.owner {
+        let _ = writeln!(out, "Owner: {v}");
+    }
+    if let Some(ref v) = data.uid_expiration_events {
+        let _ = writeln!(out, "Uid Expiration Events: {} items", v.len());
+    }
     out
 }
 
 pub fn format_auth_method_list(data: &ListAuthMethodsOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.auth_methods {
-        let _ = writeln!(out, "Auth Methods: {v}");
+        let _ = writeln!(out, "Auth Methods: {} items", v.len());
     }
     if let Some(ref v) = data.next_page {
         let _ = writeln!(out, "Next Page: {v}");
@@ -246,7 +290,7 @@ pub fn format_auth_method_list(data: &ListAuthMethodsOutput) -> String {
     out
 }
 
-pub fn format_auth_method_update_api_key(data: &AuthMethodUpdateOutput) -> String {
+pub fn format_auth_method_update_ali_cloud(data: &AuthMethodUpdateOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.name {
         let _ = writeln!(out, "Name: {v}");
@@ -254,68 +298,75 @@ pub fn format_auth_method_update_api_key(data: &AuthMethodUpdateOutput) -> Strin
     if let Some(ref v) = data.prv_key {
         let _ = writeln!(out, "Prv Key: {v}");
     }
+    if let Some(ref v) = data.scim_base_url {
+        let _ = writeln!(out, "Scim Base Url: {v}");
+    }
     out
 }
 
+pub fn format_auth_method_update_api_key(data: &AuthMethodUpdateOutput) -> String {
+    format_auth_method_update_ali_cloud(data)
+}
+
 pub fn format_auth_method_update_aws_iam(data: &AuthMethodUpdateOutput) -> String {
-    format_auth_method_update_api_key(data)
+    format_auth_method_update_ali_cloud(data)
 }
 
 pub fn format_auth_method_update_azure_ad(data: &AuthMethodUpdateOutput) -> String {
-    format_auth_method_update_api_key(data)
+    format_auth_method_update_ali_cloud(data)
 }
 
 pub fn format_auth_method_update_cert(data: &AuthMethodUpdateOutput) -> String {
-    format_auth_method_update_api_key(data)
+    format_auth_method_update_ali_cloud(data)
 }
 
 pub fn format_auth_method_update_email(data: &AuthMethodUpdateOutput) -> String {
-    format_auth_method_update_api_key(data)
+    format_auth_method_update_ali_cloud(data)
 }
 
 pub fn format_auth_method_update_gcp(data: &AuthMethodUpdateOutput) -> String {
-    format_auth_method_update_api_key(data)
+    format_auth_method_update_ali_cloud(data)
 }
 
 pub fn format_auth_method_update_k8s(data: &AuthMethodUpdateOutput) -> String {
-    format_auth_method_update_api_key(data)
+    format_auth_method_update_ali_cloud(data)
 }
 
 pub fn format_auth_method_update_kerberos(data: &AuthMethodCreateOutput) -> String {
-    format_auth_method_create_api_key(data)
+    format_auth_method_create_ali_cloud(data)
 }
 
 pub fn format_auth_method_update_ldap(data: &AuthMethodUpdateOutput) -> String {
-    format_auth_method_update_api_key(data)
+    format_auth_method_update_ali_cloud(data)
 }
 
 pub fn format_auth_method_update_oauth2(data: &AuthMethodUpdateOutput) -> String {
-    format_auth_method_update_api_key(data)
+    format_auth_method_update_ali_cloud(data)
 }
 
 pub fn format_auth_method_update_oci(data: &AuthMethodUpdateOutput) -> String {
-    format_auth_method_update_api_key(data)
+    format_auth_method_update_ali_cloud(data)
 }
 
 pub fn format_auth_method_update_oidc(data: &AuthMethodUpdateOutput) -> String {
-    format_auth_method_update_api_key(data)
+    format_auth_method_update_ali_cloud(data)
 }
 
 pub fn format_auth_method_update_saml(data: &AuthMethodUpdateOutput) -> String {
-    format_auth_method_update_api_key(data)
+    format_auth_method_update_ali_cloud(data)
 }
 
 pub fn format_auth_method_update_universal_identity(data: &AuthMethodUpdateOutput) -> String {
-    format_auth_method_update_api_key(data)
+    format_auth_method_update_ali_cloud(data)
 }
 
 pub fn format_calc_password_security_info(data: &PasswordSecurityInfo) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.breach_info {
-        let _ = writeln!(out, "Breach Info: {v}");
+        let _ = writeln!(out, "Breach Info: {v:?}");
     }
     if let Some(ref v) = data.score_info {
-        let _ = writeln!(out, "Score Info: {v}");
+        let _ = writeln!(out, "Score Info: {v:?}");
     }
     out
 }
@@ -323,13 +374,21 @@ pub fn format_calc_password_security_info(data: &PasswordSecurityInfo) -> String
 pub fn format_certificate_discovery(data: &CertificateDiscoveryOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.results {
-        let _ = writeln!(out, "Results: {v}");
+        let _ = writeln!(out, "Results: {v:?}");
     }
     out
 }
 
 pub fn format_change_admin_account_password(data: &serde_json::Value) -> String {
     format!("{:#?}", data)
+}
+
+pub fn format_client_event(data: &ClientEventOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.response {
+        let _ = writeln!(out, "Response: {v}");
+    }
+    out
 }
 
 pub fn format_configure(data: &ConfigureOutput) -> String {
@@ -532,7 +591,7 @@ pub fn format_create_db_target(data: &CreateDbTargetOutput) -> String {
 pub fn format_create_dfc_key(data: &CreateDfcKeyOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.fragment_results {
-        let _ = writeln!(out, "Fragment Results: {v}");
+        let _ = writeln!(out, "Fragment Results: {} items", v.len());
     }
     out
 }
@@ -573,6 +632,14 @@ pub fn format_create_event_forwarder(data: &CreateEventForwarderOutput) -> Strin
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.event_forwarder_id {
         let _ = writeln!(out, "Event Forwarder Id: {v}");
+    }
+    out
+}
+
+pub fn format_create_f5_big_ip_target(data: &CreateF5BigIpTargetOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.target_id {
+        let _ = writeln!(out, "Target Id: {v}");
     }
     out
 }
@@ -669,7 +736,7 @@ pub fn format_create_key(data: &CreateKeyOutput) -> String {
         let _ = writeln!(out, "Display Id: {v}");
     }
     if let Some(ref v) = data.fragment_results {
-        let _ = writeln!(out, "Fragment Results: {v}");
+        let _ = writeln!(out, "Fragment Results: {} items", v.len());
     }
     if let Some(ref v) = data.item_id {
         let _ = writeln!(out, "Item Id: {v}");
@@ -691,6 +758,22 @@ pub fn format_create_linked_target(data: &CreateLinkedTargetOutput) -> String {
         let _ = writeln!(out, "Target Id: {v}");
     }
     out
+}
+
+pub fn format_create_mcp_secret_bearer_token(data: &CreateSecretOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.name {
+        let _ = writeln!(out, "Name: {v}");
+    }
+    out
+}
+
+pub fn format_create_mcp_secret_o_auth_auth_code(data: &CreateSecretOutput) -> String {
+    format_create_mcp_secret_bearer_token(data)
+}
+
+pub fn format_create_mcp_secret_o_auth_client_creds(data: &CreateSecretOutput) -> String {
+    format_create_mcp_secret_bearer_token(data)
 }
 
 pub fn format_create_oidc_app(data: &CreateOidcAppOutput) -> String {
@@ -737,6 +820,9 @@ pub fn format_create_pki_cert_issuer(data: &CreatePkiCertIssuerOutput) -> String
     if let Some(ref v) = data.name {
         let _ = writeln!(out, "Name: {v}");
     }
+    if let Some(ref v) = data.ra_key_name {
+        let _ = writeln!(out, "Ra Key Name: {v}");
+    }
     out
 }
 
@@ -770,11 +856,7 @@ pub fn format_create_salesforce_target(data: &CreateSalesforceTargetOutput) -> S
 }
 
 pub fn format_create_secret(data: &CreateSecretOutput) -> String {
-    let mut out = String::with_capacity(512);
-    if let Some(ref v) = data.name {
-        let _ = writeln!(out, "Name: {v}");
-    }
-    out
+    format_create_mcp_secret_bearer_token(data)
 }
 
 pub fn format_create_ssh_cert_issuer(data: &CreateSshCertIssuerOutput) -> String {
@@ -911,19 +993,22 @@ pub fn format_describe_item(data: &Item) -> String {
         let _ = writeln!(out, "Auto Rotate: {v}");
     }
     if let Some(ref v) = data.bastion_details {
-        let _ = writeln!(out, "Bastion Details: {v}");
+        let _ = writeln!(out, "Bastion Details: {v:?}");
+    }
+    if let Some(ref v) = data.cert_issuer_scep_ra_key_name {
+        let _ = writeln!(out, "Cert Issuer Scep Ra Key Name: {v}");
     }
     if let Some(ref v) = data.cert_issuer_signer_key_name {
         let _ = writeln!(out, "Cert Issuer Signer Key Name: {v}");
     }
     if let Some(ref v) = data.certificate_issue_details {
-        let _ = writeln!(out, "Certificate Issue Details: {v}");
+        let _ = writeln!(out, "Certificate Issue Details: {v:?}");
     }
     if let Some(ref v) = data.certificates {
         let _ = writeln!(out, "Certificates: {v}");
     }
     if let Some(ref v) = data.client_permissions {
-        let _ = writeln!(out, "Client Permissions: {v}");
+        let _ = writeln!(out, "Client Permissions: {} items", v.len());
     }
     if let Some(ref v) = data.creation_date {
         let _ = writeln!(out, "Creation Date: {v}");
@@ -940,8 +1025,11 @@ pub fn format_describe_item(data: &Item) -> String {
     if let Some(ref v) = data.display_id {
         let _ = writeln!(out, "Display Id: {v}");
     }
+    if let Some(ref v) = data.file_download {
+        let _ = writeln!(out, "File Download: {v:?}");
+    }
     if let Some(ref v) = data.gateway_details {
-        let _ = writeln!(out, "Gateway Details: {v}");
+        let _ = writeln!(out, "Gateway Details: {} items", v.len());
     }
     if let Some(ref v) = data.is_access_request_enabled {
         let _ = writeln!(out, "Is Access Request Enabled: {v}");
@@ -953,10 +1041,10 @@ pub fn format_describe_item(data: &Item) -> String {
         let _ = writeln!(out, "Item Accessibility: {v}");
     }
     if let Some(ref v) = data.item_custom_fields_details {
-        let _ = writeln!(out, "Item Custom Fields Details: {v}");
+        let _ = writeln!(out, "Item Custom Fields Details: {} items", v.len());
     }
     if let Some(ref v) = data.item_general_info {
-        let _ = writeln!(out, "Item General Info: {v}");
+        let _ = writeln!(out, "Item General Info: {v:?}");
     }
     if let Some(ref v) = data.item_id {
         let _ = writeln!(out, "Item Id: {v}");
@@ -977,16 +1065,19 @@ pub fn format_describe_item(data: &Item) -> String {
         let _ = writeln!(out, "Item Sub Type: {v}");
     }
     if let Some(ref v) = data.item_tags {
-        let _ = writeln!(out, "Item Tags: {v}");
+        let _ = writeln!(out, "Item Tags: {} items", v.len());
     }
     if let Some(ref v) = data.item_targets_assoc {
-        let _ = writeln!(out, "Item Targets Assoc: {v}");
+        let _ = writeln!(out, "Item Targets Assoc: {} items", v.len());
     }
     if let Some(ref v) = data.item_type {
         let _ = writeln!(out, "Item Type: {v}");
     }
     if let Some(ref v) = data.item_versions {
-        let _ = writeln!(out, "Item Versions: {v}");
+        let _ = writeln!(out, "Item Versions: {} items", v.len());
+    }
+    if let Some(ref v) = data.last_access_request_status {
+        let _ = writeln!(out, "Last Access Request Status: {v}");
     }
     if let Some(ref v) = data.last_rotation_date {
         let _ = writeln!(out, "Last Rotation Date: {v}");
@@ -995,7 +1086,10 @@ pub fn format_describe_item(data: &Item) -> String {
         let _ = writeln!(out, "Last Version: {v}");
     }
     if let Some(ref v) = data.linked_details {
-        let _ = writeln!(out, "Linked Details: {v}");
+        let _ = writeln!(out, "Linked Details: {v:?}");
+    }
+    if let Some(ref v) = data.locking_info {
+        let _ = writeln!(out, "Locking Info: {v:?}");
     }
     if let Some(ref v) = data.modification_date {
         let _ = writeln!(out, "Modification Date: {v}");
@@ -1015,14 +1109,17 @@ pub fn format_describe_item(data: &Item) -> String {
     if let Some(ref v) = data.rotation_interval {
         let _ = writeln!(out, "Rotation Interval: {v}");
     }
+    if let Some(ref v) = data.rotator_target_with_customer_fragment {
+        let _ = writeln!(out, "Rotator Target With Customer Fragment: {v}");
+    }
     if let Some(ref v) = data.shared_by {
-        let _ = writeln!(out, "Shared By: {v}");
+        let _ = writeln!(out, "Shared By: {v:?}");
     }
     if let Some(ref v) = data.target_versions {
-        let _ = writeln!(out, "Target Versions: {v}");
+        let _ = writeln!(out, "Target Versions: {} items", v.len());
     }
     if let Some(ref v) = data.usc_sync_associated_items {
-        let _ = writeln!(out, "Usc Sync Associated Items: {v}");
+        let _ = writeln!(out, "Usc Sync Associated Items: {} items", v.len());
     }
     if let Some(ref v) = data.with_customer_fragment {
         let _ = writeln!(out, "With Customer Fragment: {v}");
@@ -1033,7 +1130,7 @@ pub fn format_describe_item(data: &Item) -> String {
 pub fn format_describe_permissions(data: &DescribePermissionsOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.client_permissions {
-        let _ = writeln!(out, "Client Permissions: {v}");
+        let _ = writeln!(out, "Client Permissions: {} items", v.len());
     }
     out
 }
@@ -1047,7 +1144,7 @@ pub fn format_describe_assoc(data: &RoleAssociationDetails) -> String {
         let _ = writeln!(out, "Auth Method Name: {v}");
     }
     if let Some(ref v) = data.auth_method_sub_claims {
-        let _ = writeln!(out, "Auth Method Sub Claims: {v}");
+        let _ = writeln!(out, "Auth Method Sub Claims: {v:?}");
     }
     if let Some(ref v) = data.is_subclaims_with_operator {
         let _ = writeln!(out, "Is Subclaims With Operator: {v}");
@@ -1064,7 +1161,7 @@ pub fn format_describe_assoc(data: &RoleAssociationDetails) -> String {
 pub fn format_describe_sub_claims(data: &DescribeSubClaimsOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.sub_claims {
-        let _ = writeln!(out, "Sub Claims: {v}");
+        let _ = writeln!(out, "Sub Claims: {v:?}");
     }
     out
 }
@@ -1081,120 +1178,128 @@ pub fn format_detokenize_batch(data: &DetokenizeOutput) -> String {
     format_detokenize(data)
 }
 
-pub fn format_dynamic_secret_create_artifactory(data: &DynamicSecretCreateOutput) -> String {
+pub fn format_dynamic_secret_create_aerospike(data: &DynamicSecretCreateOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.dynamic_secret_details {
-        let _ = writeln!(out, "Dynamic Secret Details: {v}");
+        let _ = writeln!(out, "Dynamic Secret Details: {v:?}");
     }
     out
 }
 
+pub fn format_dynamic_secret_create_ali_cloud(data: &DynamicSecretCreateOutput) -> String {
+    format_dynamic_secret_create_aerospike(data)
+}
+
+pub fn format_dynamic_secret_create_artifactory(data: &DynamicSecretCreateOutput) -> String {
+    format_dynamic_secret_create_aerospike(data)
+}
+
 pub fn format_dynamic_secret_create_aws(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_azure(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_cassandra(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_custom(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_dockerhub(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_eks(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_gcp(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_github(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_gitlab(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_gke(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_google_workspace(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_hana_db(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_k8s(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_ldap(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_mongo_db(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_ms_sql(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_my_sql(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_open_ai(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_oracle_db(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_ping(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_postgre_sql(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_rabbit_mq(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_rdp(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_redis(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_redshift(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_snowflake(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_create_venafi(data: &DynamicSecretCreateOutput) -> String {
-    format_dynamic_secret_create_artifactory(data)
+    format_dynamic_secret_create_aerospike(data)
 }
 
 pub fn format_dynamic_secret_delete(data: &DynamicSecretDeleteOutput) -> String {
@@ -1207,11 +1312,17 @@ pub fn format_dynamic_secret_delete(data: &DynamicSecretDeleteOutput) -> String 
 
 pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
     let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.access_key {
+        let _ = writeln!(out, "Access Key: {v}");
+    }
+    if let Some(ref v) = data.access_key_id {
+        let _ = writeln!(out, "Access Key Id: {v}");
+    }
     if let Some(ref v) = data.access_token_manager_id {
         let _ = writeln!(out, "Access Token Manager Id: {v}");
     }
     if let Some(ref v) = data.acl_rules {
-        let _ = writeln!(out, "Acl Rules: {v}");
+        let _ = writeln!(out, "Acl Rules: {} items", v.len());
     }
     if let Some(ref v) = data.active {
         let _ = writeln!(out, "Active: {v}");
@@ -1227,6 +1338,93 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
     }
     if let Some(ref v) = data.administrative_port {
         let _ = writeln!(out, "Administrative Port: {v}");
+    }
+    if let Some(ref v) = data.aerospike_admin_username {
+        let _ = writeln!(out, "Aerospike Admin Username: {v}");
+    }
+    if let Some(ref v) = data.aerospike_client_certificate {
+        let _ = writeln!(out, "Aerospike Client Certificate: {v}");
+    }
+    if let Some(ref v) = data.aerospike_client_id {
+        let _ = writeln!(out, "Aerospike Client Id: {v}");
+    }
+    if let Some(ref v) = data.aerospike_client_private_key {
+        let _ = writeln!(out, "Aerospike Client Private Key: {v}");
+    }
+    if let Some(ref v) = data.aerospike_client_secret {
+        let _ = writeln!(out, "Aerospike Client Secret: {v}");
+    }
+    if let Some(ref v) = data.aerospike_cloud {
+        let _ = writeln!(out, "Aerospike Cloud: {v}");
+    }
+    if let Some(ref v) = data.aerospike_cluster_id {
+        let _ = writeln!(out, "Aerospike Cluster Id: {v}");
+    }
+    if let Some(ref v) = data.aerospike_db_server_name {
+        let _ = writeln!(out, "Aerospike Db Server Name: {v}");
+    }
+    if let Some(ref v) = data.aerospike_enable_mtls {
+        let _ = writeln!(out, "Aerospike Enable Mtls: {v}");
+    }
+    if let Some(ref v) = data.aerospike_hostname {
+        let _ = writeln!(out, "Aerospike Hostname: {v}");
+    }
+    if let Some(ref v) = data.aerospike_namespace {
+        let _ = writeln!(out, "Aerospike Namespace: {v}");
+    }
+    if let Some(ref v) = data.aerospike_password {
+        let _ = writeln!(out, "Aerospike Password: {v}");
+    }
+    if let Some(ref v) = data.aerospike_port {
+        let _ = writeln!(out, "Aerospike Port: {v}");
+    }
+    if let Some(ref v) = data.aerospike_roles {
+        let _ = writeln!(out, "Aerospike Roles: {} items", v.len());
+    }
+    if let Some(ref v) = data.aerospike_skip_server_name_validation {
+        let _ = writeln!(out, "Aerospike Skip Server Name Validation: {v}");
+    }
+    if let Some(ref v) = data.aerospike_ssl_connection_certificate {
+        let _ = writeln!(out, "Aerospike Ssl Connection Certificate: {v}");
+    }
+    if let Some(ref v) = data.aerospike_ssl_connection_mode {
+        let _ = writeln!(out, "Aerospike Ssl Connection Mode: {v}");
+    }
+    if let Some(ref v) = data.agentic_rules {
+        let _ = writeln!(out, "Agentic Rules: {v:?}");
+    }
+    if let Some(ref v) = data.alicloud_access_mode {
+        let _ = writeln!(out, "Alicloud Access Mode: {v}");
+    }
+    if let Some(ref v) = data.alicloud_external_id {
+        let _ = writeln!(out, "Alicloud External Id: {v}");
+    }
+    if let Some(ref v) = data.alicloud_role_arns {
+        let _ = writeln!(out, "Alicloud Role Arns: {v}");
+    }
+    if let Some(ref v) = data.alicloud_session_policy {
+        let _ = writeln!(out, "Alicloud Session Policy: {v}");
+    }
+    if let Some(ref v) = data.alicloud_set_source_identity {
+        let _ = writeln!(out, "Alicloud Set Source Identity: {v}");
+    }
+    if let Some(ref v) = data.alicloud_site {
+        let _ = writeln!(out, "Alicloud Site: {v}");
+    }
+    if let Some(ref v) = data.alicloud_user_console_access {
+        let _ = writeln!(out, "Alicloud User Console Access: {v}");
+    }
+    if let Some(ref v) = data.alicloud_user_groups {
+        let _ = writeln!(out, "Alicloud User Groups: {v}");
+    }
+    if let Some(ref v) = data.alicloud_user_inline_policy {
+        let _ = writeln!(out, "Alicloud User Inline Policy: {v}");
+    }
+    if let Some(ref v) = data.alicloud_user_policies {
+        let _ = writeln!(out, "Alicloud User Policies: {v}");
+    }
+    if let Some(ref v) = data.alicloud_user_programmatic_access {
+        let _ = writeln!(out, "Alicloud User Programmatic Access: {v}");
     }
     if let Some(ref v) = data.api_key {
         let _ = writeln!(out, "Api Key: {v}");
@@ -1248,6 +1446,9 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
     }
     if let Some(ref v) = data.artifactory_token_scope {
         let _ = writeln!(out, "Artifactory Token Scope: {v}");
+    }
+    if let Some(ref v) = data.auth_mode {
+        let _ = writeln!(out, "Auth Mode: {v}");
     }
     if let Some(ref v) = data.authorization_port {
         let _ = writeln!(out, "Authorization Port: {v}");
@@ -1284,6 +1485,9 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
     }
     if let Some(ref v) = data.aws_user_groups {
         let _ = writeln!(out, "Aws User Groups: {v}");
+    }
+    if let Some(ref v) = data.aws_user_name {
+        let _ = writeln!(out, "Aws User Name: {v}");
     }
     if let Some(ref v) = data.aws_user_policies {
         let _ = writeln!(out, "Aws User Policies: {v}");
@@ -1339,6 +1543,9 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
     if let Some(ref v) = data.azure_username {
         let _ = writeln!(out, "Azure Username: {v}");
     }
+    if let Some(ref v) = data.block_parent_target_access {
+        let _ = writeln!(out, "Block Parent Target Access: {v}");
+    }
     if let Some(ref v) = data.cassandra_creation_statements {
         let _ = writeln!(out, "Cassandra Creation Statements: {v}");
     }
@@ -1369,6 +1576,15 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
     if let Some(ref v) = data.client_authentication_type {
         let _ = writeln!(out, "Client Authentication Type: {v}");
     }
+    if let Some(ref v) = data.client_certificate {
+        let _ = writeln!(out, "Client Certificate: {v}");
+    }
+    if let Some(ref v) = data.client_key_passphrase {
+        let _ = writeln!(out, "Client Key Passphrase: {v}");
+    }
+    if let Some(ref v) = data.client_private_key {
+        let _ = writeln!(out, "Client Private Key: {v}");
+    }
     if let Some(ref v) = data.cloud_service_provider {
         let _ = writeln!(out, "Cloud Service Provider: {v}");
     }
@@ -1380,6 +1596,9 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
     }
     if let Some(ref v) = data.create_sync_url {
         let _ = writeln!(out, "Create Sync Url: {v}");
+    }
+    if let Some(ref v) = data.custom_fields {
+        let _ = writeln!(out, "Custom Fields: {v:?}");
     }
     if let Some(ref v) = data.db_client_id {
         let _ = writeln!(out, "Db Client Id: {v}");
@@ -1465,6 +1684,9 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
     if let Some(ref v) = data.enable_admin_rotation {
         let _ = writeln!(out, "Enable Admin Rotation: {v}");
     }
+    if let Some(ref v) = data.enable_mtls {
+        let _ = writeln!(out, "Enable Mtls: {v}");
+    }
     if let Some(ref v) = data.enforce_replay_prevention {
         let _ = writeln!(out, "Enforce Replay Prevention: {v}");
     }
@@ -1493,7 +1715,7 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
         let _ = writeln!(out, "Gcp Project Id: {v}");
     }
     if let Some(ref v) = data.gcp_role_bindings {
-        let _ = writeln!(out, "Gcp Role Bindings: {v}");
+        let _ = writeln!(out, "Gcp Role Bindings: {v:?}");
     }
     if let Some(ref v) = data.gcp_role_names {
         let _ = writeln!(out, "Gcp Role Names: {v}");
@@ -1538,13 +1760,13 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
         let _ = writeln!(out, "Github Installation Id: {v}");
     }
     if let Some(ref v) = data.github_installation_token_permissions {
-        let _ = writeln!(out, "Github Installation Token Permissions: {v}");
+        let _ = writeln!(out, "Github Installation Token Permissions: {v:?}");
     }
     if let Some(ref v) = data.github_installation_token_repositories {
-        let _ = writeln!(out, "Github Installation Token Repositories: {v}");
+        let _ = writeln!(out, "Github Installation Token Repositories: {} items", v.len());
     }
     if let Some(ref v) = data.github_installation_token_repositories_ids {
-        let _ = writeln!(out, "Github Installation Token Repositories Ids: {v}");
+        let _ = writeln!(out, "Github Installation Token Repositories Ids: {} items", v.len());
     }
     if let Some(ref v) = data.github_organization_name {
         let _ = writeln!(out, "Github Organization Name: {v}");
@@ -1571,7 +1793,7 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
         let _ = writeln!(out, "Gitlab Role: {v}");
     }
     if let Some(ref v) = data.gitlab_token_scope {
-        let _ = writeln!(out, "Gitlab Token Scope: {v}");
+        let _ = writeln!(out, "Gitlab Token Scope: {} items", v.len());
     }
     if let Some(ref v) = data.gitlab_url {
         let _ = writeln!(out, "Gitlab Url: {v}");
@@ -1616,13 +1838,13 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
         let _ = writeln!(out, "Grace Rotated Secret Key: {v}");
     }
     if let Some(ref v) = data.grant_types {
-        let _ = writeln!(out, "Grant Types: {v}");
+        let _ = writeln!(out, "Grant Types: {} items", v.len());
     }
     if let Some(ref v) = data.groups {
         let _ = writeln!(out, "Groups: {v}");
     }
     if let Some(ref v) = data.gw_cloud_identity_external_id_opt {
-        let _ = writeln!(out, "Gw Cloud Identity External Id Opt: {v}");
+        let _ = writeln!(out, "Gw Cloud Identity External Id Opt: {v:?}");
     }
     if let Some(ref v) = data.hanadb_creation_statements {
         let _ = writeln!(out, "Hanadb Creation Statements: {v}");
@@ -1646,10 +1868,10 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
         let _ = writeln!(out, "Issuer: {v}");
     }
     if let Some(ref v) = data.item_custom_fields_details {
-        let _ = writeln!(out, "Item Custom Fields Details: {v}");
+        let _ = writeln!(out, "Item Custom Fields Details: {} items", v.len());
     }
     if let Some(ref v) = data.item_targets_assoc {
-        let _ = writeln!(out, "Item Targets Assoc: {v}");
+        let _ = writeln!(out, "Item Targets Assoc: {} items", v.len());
     }
     if let Some(ref v) = data.jwks {
         let _ = writeln!(out, "Jwks: {v}");
@@ -1685,7 +1907,7 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
         let _ = writeln!(out, "K8s Dynamic Mode: {v}");
     }
     if let Some(ref v) = data.k8s_multiple_doc_yaml_temp_definition {
-        let _ = writeln!(out, "K8s Multiple Doc Yaml Temp Definition: {v}");
+        let _ = writeln!(out, "K8s Multiple Doc Yaml Temp Definition: {} items", v.len());
     }
     if let Some(ref v) = data.k8s_namespace {
         let _ = writeln!(out, "K8s Namespace: {v}");
@@ -1734,6 +1956,9 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
     }
     if let Some(ref v) = data.ldap_user_dn {
         let _ = writeln!(out, "Ldap User Dn: {v}");
+    }
+    if let Some(ref v) = data.ldap_username {
+        let _ = writeln!(out, "Ldap Username: {v}");
     }
     if let Some(ref v) = data.metadata {
         let _ = writeln!(out, "Metadata: {v}");
@@ -1795,6 +2020,18 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
     if let Some(ref v) = data.mysql_revocation_statements {
         let _ = writeln!(out, "Mysql Revocation Statements: {v}");
     }
+    if let Some(ref v) = data.oauth_access_token {
+        let _ = writeln!(out, "Oauth Access Token: {v}");
+    }
+    if let Some(ref v) = data.oauth_account_id {
+        let _ = writeln!(out, "Oauth Account Id: {v}");
+    }
+    if let Some(ref v) = data.oauth_last_refresh {
+        let _ = writeln!(out, "Oauth Last Refresh: {v}");
+    }
+    if let Some(ref v) = data.oauth_refresh_token {
+        let _ = writeln!(out, "Oauth Refresh Token: {v}");
+    }
     if let Some(ref v) = data.openai_url {
         let _ = writeln!(out, "Openai Url: {v}");
     }
@@ -1804,8 +2041,11 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
     if let Some(ref v) = data.oracle_revocation_statements {
         let _ = writeln!(out, "Oracle Revocation Statements: {v}");
     }
+    if let Some(ref v) = data.oracle_standby_details {
+        let _ = writeln!(out, "Oracle Standby Details: {v:?}");
+    }
     if let Some(ref v) = data.oracle_wallet_details {
-        let _ = writeln!(out, "Oracle Wallet Details: {v}");
+        let _ = writeln!(out, "Oracle Wallet Details: {v:?}");
     }
     if let Some(ref v) = data.organization_id {
         let _ = writeln!(out, "Organization Id: {v}");
@@ -1819,6 +2059,9 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
     if let Some(ref v) = data.password_policy {
         let _ = writeln!(out, "Password Policy: {v}");
     }
+    if let Some(ref v) = data.password_policy_info {
+        let _ = writeln!(out, "Password Policy Info: {v:?}");
+    }
     if let Some(ref v) = data.payload {
         let _ = writeln!(out, "Payload: {v}");
     }
@@ -1830,6 +2073,9 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
     }
     if let Some(ref v) = data.postgres_revocation_statements {
         let _ = writeln!(out, "Postgres Revocation Statements: {v}");
+    }
+    if let Some(ref v) = data.preserve_existing_password_settings {
+        let _ = writeln!(out, "Preserve Existing Password Settings: {v}");
     }
     if let Some(ref v) = data.privileged_user {
         let _ = writeln!(out, "Privileged User: {v}");
@@ -1865,13 +2111,16 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
         let _ = writeln!(out, "Rdp Fixed User Name Sub Claim Key: {v}");
     }
     if let Some(ref v) = data.redirect_uris {
-        let _ = writeln!(out, "Redirect Uris: {v}");
+        let _ = writeln!(out, "Redirect Uris: {} items", v.len());
     }
     if let Some(ref v) = data.redshift_creation_statements {
         let _ = writeln!(out, "Redshift Creation Statements: {v}");
     }
+    if let Some(ref v) = data.region {
+        let _ = writeln!(out, "Region: {v}");
+    }
     if let Some(ref v) = data.restricted_scopes {
-        let _ = writeln!(out, "Restricted Scopes: {v}");
+        let _ = writeln!(out, "Restricted Scopes: {} items", v.len());
     }
     if let Some(ref v) = data.revoke_sync_url {
         let _ = writeln!(out, "Revoke Sync Url: {v}");
@@ -1880,10 +2129,10 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
         let _ = writeln!(out, "Rotate Sync Url: {v}");
     }
     if let Some(ref v) = data.scopes {
-        let _ = writeln!(out, "Scopes: {v}");
+        let _ = writeln!(out, "Scopes: {} items", v.len());
     }
     if let Some(ref v) = data.secure_remote_access_details {
-        let _ = writeln!(out, "Secure Remote Access Details: {v}");
+        let _ = writeln!(out, "Secure Remote Access Details: {v:?}");
     }
     if let Some(ref v) = data.session_extension_warn_interval_min {
         let _ = writeln!(out, "Session Extension Warn Interval Min: {v}");
@@ -1909,6 +2158,12 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
     if let Some(ref v) = data.signing_algorithm {
         let _ = writeln!(out, "Signing Algorithm: {v}");
     }
+    if let Some(ref v) = data.skip_dry_run {
+        let _ = writeln!(out, "Skip Dry Run: {v}");
+    }
+    if let Some(ref v) = data.skip_server_name_validation {
+        let _ = writeln!(out, "Skip Server Name Validation: {v}");
+    }
     if let Some(ref v) = data.ssl_connection_certificate {
         let _ = writeln!(out, "Ssl Connection Certificate: {v}");
     }
@@ -1919,7 +2174,7 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
         let _ = writeln!(out, "Subject Dn: {v}");
     }
     if let Some(ref v) = data.tags {
-        let _ = writeln!(out, "Tags: {v}");
+        let _ = writeln!(out, "Tags: {} items", v.len());
     }
     if let Some(ref v) = data.timeout_seconds {
         let _ = writeln!(out, "Timeout Seconds: {v}");
@@ -1955,7 +2210,7 @@ pub fn format_dynamic_secret_get(data: &DsProducerDetails) -> String {
         let _ = writeln!(out, "Venafi Allow Subdomains: {v}");
     }
     if let Some(ref v) = data.venafi_allowed_domains {
-        let _ = writeln!(out, "Venafi Allowed Domains: {v}");
+        let _ = writeln!(out, "Venafi Allowed Domains: {} items", v.len());
     }
     if let Some(ref v) = data.venafi_api_key {
         let _ = writeln!(out, "Venafi Api Key: {v}");
@@ -2012,16 +2267,12 @@ pub fn format_dynamic_secret_get_value(data: &serde_json::Value) -> String {
 pub fn format_dynamic_secret_list(data: &GetProducersListReplyObj) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producers {
-        let _ = writeln!(out, "Producers: {v}");
+        let _ = writeln!(out, "Producers: {} items", v.len());
     }
     if let Some(ref v) = data.producers_errors {
-        let _ = writeln!(out, "Producers Errors: {v}");
+        let _ = writeln!(out, "Producers Errors: {v:?}");
     }
     out
-}
-
-pub fn format_dynamic_secret_tmp_creds_get(data: &Vec<TmpUserData>) -> String {
-    format!("{:#?}", data)
 }
 
 pub fn format_dynamic_secret_tmp_creds_delete(data: &JsonError) -> String {
@@ -2032,124 +2283,136 @@ pub fn format_dynamic_secret_tmp_creds_delete(data: &JsonError) -> String {
     out
 }
 
+pub fn format_dynamic_secret_tmp_creds_get(data: &Vec<TmpUserData>) -> String {
+    format!("{:#?}", data)
+}
+
 pub fn format_dynamic_secret_tmp_creds_update(data: &JsonError) -> String {
     format_dynamic_secret_tmp_creds_delete(data)
 }
 
-pub fn format_dynamic_secret_update_artifactory(data: &DynamicSecretUpdateOutput) -> String {
+pub fn format_dynamic_secret_update_aerospike(data: &DynamicSecretUpdateOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.dynamic_secret_details {
-        let _ = writeln!(out, "Dynamic Secret Details: {v}");
+        let _ = writeln!(out, "Dynamic Secret Details: {v:?}");
     }
     out
 }
 
+pub fn format_dynamic_secret_update_ali_cloud(data: &DynamicSecretUpdateOutput) -> String {
+    format_dynamic_secret_update_aerospike(data)
+}
+
+pub fn format_dynamic_secret_update_artifactory(data: &DynamicSecretUpdateOutput) -> String {
+    format_dynamic_secret_update_aerospike(data)
+}
+
 pub fn format_dynamic_secret_update_aws(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_azure(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_cassandra(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_custom(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_dockerhub(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_eks(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_gcp(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_github(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_gitlab(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_gke(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_google_workspace(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_hana_db(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_k8s(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_ldap(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_mongo_db(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_ms_sql(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_my_sql(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_open_ai(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_oracle_db(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_ping(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_postgre_sql(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_rabbit_mq(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_rdp(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_redis(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_redshift(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_snowflake(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_dynamic_secret_update_venafi(data: &DynamicSecretUpdateOutput) -> String {
-    format_dynamic_secret_update_artifactory(data)
+    format_dynamic_secret_update_aerospike(data)
 }
 
 pub fn format_encrypt(data: &EncryptOutput) -> String {
@@ -2178,8 +2441,17 @@ pub fn format_encrypt_with_classic_key(data: &EncryptOutput) -> String {
 
 pub fn format_esm_create(data: &EsmCreateSecretOutput) -> String {
     let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.partial_failure {
+        let _ = writeln!(out, "Partial Failure: {v}");
+    }
     if let Some(ref v) = data.secret_id {
         let _ = writeln!(out, "Secret Id: {v}");
+    }
+    if let Some(ref v) = data.selected_environments {
+        let _ = writeln!(out, "Selected Environments: {v}");
+    }
+    if let Some(ref v) = data.selected_repositories {
+        let _ = writeln!(out, "Selected Repositories: {v}");
     }
     if let Some(ref v) = data.version_id {
         let _ = writeln!(out, "Version Id: {v}");
@@ -2197,17 +2469,23 @@ pub fn format_esm_delete(data: &EsmDeleteSecretOutput) -> String {
 
 pub fn format_esm_get(data: &EsmGetSecretOutput) -> String {
     let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.activation_date {
+        let _ = writeln!(out, "Activation Date: {v}");
+    }
     if let Some(ref v) = data.binary_value {
         let _ = writeln!(out, "Binary Value: {v}");
     }
     if let Some(ref v) = data.encryption_key {
         let _ = writeln!(out, "Encryption Key: {v}");
     }
+    if let Some(ref v) = data.expiration {
+        let _ = writeln!(out, "Expiration: {v}");
+    }
     if let Some(ref v) = data.id {
         let _ = writeln!(out, "Id: {v}");
     }
     if let Some(ref v) = data.metadata {
-        let _ = writeln!(out, "Metadata: {v}");
+        let _ = writeln!(out, "Metadata: {v:?}");
     }
     if let Some(ref v) = data.name {
         let _ = writeln!(out, "Name: {v}");
@@ -2215,13 +2493,28 @@ pub fn format_esm_get(data: &EsmGetSecretOutput) -> String {
     if let Some(ref v) = data.value {
         let _ = writeln!(out, "Value: {v}");
     }
+    if let Some(ref v) = data.version_id {
+        let _ = writeln!(out, "Version Id: {v}");
+    }
+    if let Some(ref v) = data.version_ids {
+        let _ = writeln!(out, "Version Ids: {} items", v.len());
+    }
+    if let Some(ref v) = data.warnings {
+        let _ = writeln!(out, "Warnings: {} items", v.len());
+    }
     out
 }
 
 pub fn format_esm_list(data: &EsmListSecretsOutput) -> String {
     let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.next_token {
+        let _ = writeln!(out, "Next Token: {v}");
+    }
     if let Some(ref v) = data.secrets_list {
-        let _ = writeln!(out, "Secrets List: {v}");
+        let _ = writeln!(out, "Secrets List: {} items", v.len());
+    }
+    if let Some(ref v) = data.warnings {
+        let _ = writeln!(out, "Warnings: {} items", v.len());
     }
     out
 }
@@ -2283,10 +2576,10 @@ pub fn format_event_forwarder_delete(data: &EventForwarderDeleteOutput) -> Strin
 pub fn format_event_forwarder_get(data: &EventForwarderGetOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.event_forwarder {
-        let _ = writeln!(out, "Event Forwarder: {v}");
+        let _ = writeln!(out, "Event Forwarder: {v:?}");
     }
     if let Some(ref v) = data.event_forwarder_details {
-        let _ = writeln!(out, "Event Forwarder Details: {v}");
+        let _ = writeln!(out, "Event Forwarder Details: {v:?}");
     }
     out
 }
@@ -2341,10 +2634,43 @@ pub fn format_folder_delete(data: &FolderDeleteOutput) -> String {
     out
 }
 
+pub fn format_folder_delete_sync(data: &FolderDeleteSyncOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.deleted_syncs {
+        let _ = writeln!(out, "Deleted Syncs: {} items", v.len());
+    }
+    if let Some(ref v) = data.failed_items {
+        let _ = writeln!(out, "Failed Items: {v:?}");
+    }
+    if let Some(ref v) = data.folder_name {
+        let _ = writeln!(out, "Folder Name: {v}");
+    }
+    if let Some(ref v) = data.usc_name {
+        let _ = writeln!(out, "Usc Name: {v}");
+    }
+    out
+}
+
 pub fn format_folder_get(data: &FolderGetOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.folder {
-        let _ = writeln!(out, "Folder: {v}");
+        let _ = writeln!(out, "Folder: {v:?}");
+    }
+    out
+}
+
+pub fn format_folder_sync(data: &FolderSyncOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.folder_name {
+        let _ = writeln!(out, "Folder Name: {v}");
+    }
+    out
+}
+
+pub fn format_folder_sync_all(data: &FolderSyncAllOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.folder_name {
+        let _ = writeln!(out, "Folder Name: {v}");
     }
     out
 }
@@ -2387,10 +2713,10 @@ pub fn format_gateway_create_allowed_access(data: &AllowedAccess) -> String {
         let _ = writeln!(out, "Name: {v}");
     }
     if let Some(ref v) = data.permissions {
-        let _ = writeln!(out, "Permissions: {v}");
+        let _ = writeln!(out, "Permissions: {} items", v.len());
     }
     if let Some(ref v) = data.sub_claims {
-        let _ = writeln!(out, "Sub Claims: {v}");
+        let _ = writeln!(out, "Sub Claims: {v:?}");
     }
     if let Some(ref v) = data.sub_claims_case_insensitive {
         let _ = writeln!(out, "Sub Claims Case Insensitive: {v}");
@@ -2407,7 +2733,7 @@ pub fn format_gateway_create_k8s_auth_config(data: &GatewayCreateK8sAuthConfigOu
         let _ = writeln!(out, "Cluster Id: {v}");
     }
     if let Some(ref v) = data.parts_change {
-        let _ = writeln!(out, "Parts Change: {v}");
+        let _ = writeln!(out, "Parts Change: {v:?}");
     }
     if let Some(ref v) = data.total_hash {
         let _ = writeln!(out, "Total Hash: {v}");
@@ -2417,6 +2743,9 @@ pub fn format_gateway_create_k8s_auth_config(data: &GatewayCreateK8sAuthConfigOu
 
 pub fn format_gateway_create_migration(data: &GatewayMigrationCreateOutput) -> String {
     let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.migration_id {
+        let _ = writeln!(out, "Migration Id: {v}");
+    }
     if let Some(ref v) = data.migration_name {
         let _ = writeln!(out, "Migration Name: {v}");
     }
@@ -2426,7 +2755,7 @@ pub fn format_gateway_create_migration(data: &GatewayMigrationCreateOutput) -> S
 pub fn format_gateway_create_producer_redis(data: &GatewayCreateProducerRedisOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2434,7 +2763,7 @@ pub fn format_gateway_create_producer_redis(data: &GatewayCreateProducerRedisOut
 pub fn format_gateway_create_producer_artifactory(data: &GatewayCreateProducerArtifactoryOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2442,7 +2771,7 @@ pub fn format_gateway_create_producer_artifactory(data: &GatewayCreateProducerAr
 pub fn format_gateway_create_producer_aws(data: &GatewayCreateProducerAwsOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2450,7 +2779,7 @@ pub fn format_gateway_create_producer_aws(data: &GatewayCreateProducerAwsOutput)
 pub fn format_gateway_create_producer_azure(data: &GatewayCreateProducerAzureOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2458,7 +2787,7 @@ pub fn format_gateway_create_producer_azure(data: &GatewayCreateProducerAzureOut
 pub fn format_gateway_create_producer_cassandra(data: &GatewayCreateProducerCassandraOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2466,7 +2795,7 @@ pub fn format_gateway_create_producer_cassandra(data: &GatewayCreateProducerCass
 pub fn format_gateway_create_producer_venafi(data: &GatewayCreateProducerVenafiOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2474,7 +2803,7 @@ pub fn format_gateway_create_producer_venafi(data: &GatewayCreateProducerVenafiO
 pub fn format_gateway_create_producer_chef(data: &GatewayCreateProducerChefOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2482,7 +2811,7 @@ pub fn format_gateway_create_producer_chef(data: &GatewayCreateProducerChefOutpu
 pub fn format_gateway_create_producer_custom(data: &GatewayCreateProducerCustomOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2490,7 +2819,7 @@ pub fn format_gateway_create_producer_custom(data: &GatewayCreateProducerCustomO
 pub fn format_gateway_create_producer_dockerhub(data: &GatewayCreateProducerDockerhubOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2498,7 +2827,7 @@ pub fn format_gateway_create_producer_dockerhub(data: &GatewayCreateProducerDock
 pub fn format_gateway_create_producer_eks(data: &GatewayCreateProducerEksOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2506,7 +2835,7 @@ pub fn format_gateway_create_producer_eks(data: &GatewayCreateProducerEksOutput)
 pub fn format_gateway_create_producer_gcp(data: &GatewayCreateProducerGcpOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2514,7 +2843,7 @@ pub fn format_gateway_create_producer_gcp(data: &GatewayCreateProducerGcpOutput)
 pub fn format_gateway_create_producer_github(data: &GatewayCreateProducerGithubOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2522,7 +2851,7 @@ pub fn format_gateway_create_producer_github(data: &GatewayCreateProducerGithubO
 pub fn format_gateway_create_producer_gke(data: &GatewayCreateProducerGkeOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2530,7 +2859,7 @@ pub fn format_gateway_create_producer_gke(data: &GatewayCreateProducerGkeOutput)
 pub fn format_gateway_create_producer_hana_db(data: &GatewayCreateProducerHanaDbOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2538,7 +2867,7 @@ pub fn format_gateway_create_producer_hana_db(data: &GatewayCreateProducerHanaDb
 pub fn format_gateway_create_producer_native_k8s(data: &GatewayCreateProducerNativeK8sOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2546,7 +2875,7 @@ pub fn format_gateway_create_producer_native_k8s(data: &GatewayCreateProducerNat
 pub fn format_gateway_create_producer_ldap(data: &GatewayCreateProducerLdapOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2554,7 +2883,7 @@ pub fn format_gateway_create_producer_ldap(data: &GatewayCreateProducerLdapOutpu
 pub fn format_gateway_create_producer_mongo(data: &GatewayCreateProducerMongoOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2562,7 +2891,7 @@ pub fn format_gateway_create_producer_mongo(data: &GatewayCreateProducerMongoOut
 pub fn format_gateway_create_producer_mssql(data: &GatewayCreateProducerMssqlOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2570,7 +2899,7 @@ pub fn format_gateway_create_producer_mssql(data: &GatewayCreateProducerMssqlOut
 pub fn format_gateway_create_producer_my_sql(data: &GatewayCreateProducerMySqlOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2578,7 +2907,7 @@ pub fn format_gateway_create_producer_my_sql(data: &GatewayCreateProducerMySqlOu
 pub fn format_gateway_create_producer_oracle_db(data: &GatewayCreateProducerOracleDbOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2586,7 +2915,7 @@ pub fn format_gateway_create_producer_oracle_db(data: &GatewayCreateProducerOrac
 pub fn format_gateway_create_producer_ping(data: &GatewayCreateProducerPingOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2594,7 +2923,7 @@ pub fn format_gateway_create_producer_ping(data: &GatewayCreateProducerPingOutpu
 pub fn format_gateway_create_producer_postgre_sql(data: &GatewayCreateProducerPostgreSqlOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2602,7 +2931,7 @@ pub fn format_gateway_create_producer_postgre_sql(data: &GatewayCreateProducerPo
 pub fn format_gateway_create_producer_rabbit_mq(data: &GatewayCreateProducerRabbitMqOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2610,7 +2939,7 @@ pub fn format_gateway_create_producer_rabbit_mq(data: &GatewayCreateProducerRabb
 pub fn format_gateway_create_producer_rdp(data: &GatewayCreateProducerRdpOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2618,7 +2947,7 @@ pub fn format_gateway_create_producer_rdp(data: &GatewayCreateProducerRdpOutput)
 pub fn format_gateway_create_producer_redshift(data: &GatewayCreateProducerRedshiftOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2626,7 +2955,7 @@ pub fn format_gateway_create_producer_redshift(data: &GatewayCreateProducerRedsh
 pub fn format_gateway_create_producer_snowflake(data: &GatewayCreateProducerSnowflakeOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -2645,7 +2974,7 @@ pub fn format_gateway_delete_k8s_auth_config(data: &GatewayDeleteK8sAuthConfigOu
         let _ = writeln!(out, "Cluster Id: {v}");
     }
     if let Some(ref v) = data.parts_change {
-        let _ = writeln!(out, "Parts Change: {v}");
+        let _ = writeln!(out, "Parts Change: {v:?}");
     }
     if let Some(ref v) = data.total_hash {
         let _ = writeln!(out, "Total Hash: {v}");
@@ -2672,7 +3001,7 @@ pub fn format_gateway_delete_producer(data: &GatewayDeleteProducerOutput) -> Str
 pub fn format_gateway_download_customer_fragments(data: &GatewayDownloadCustomerFragmentsOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.cf_json {
-        let _ = writeln!(out, "Cf Json: {v}");
+        let _ = writeln!(out, "Cf Json: {v:?}");
     }
     out
 }
@@ -2688,6 +3017,9 @@ pub fn format_gateway_get_cache(data: &CacheConfigPart) -> String {
     }
     if let Some(ref v) = data.cache_encryption_key {
         let _ = writeln!(out, "Cache Encryption Key: {v}");
+    }
+    if let Some(ref v) = data.cache_item_metadata {
+        let _ = writeln!(out, "Cache Item Metadata: {v}");
     }
     if let Some(ref v) = data.cache_ttl {
         let _ = writeln!(out, "Cache Ttl: {v}");
@@ -2710,58 +3042,61 @@ pub fn format_gateway_get_cache(data: &CacheConfigPart) -> String {
 pub fn format_gateway_get_config(data: &AkeylessGatewayConfig) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.admins {
-        let _ = writeln!(out, "Admins: {v}");
+        let _ = writeln!(out, "Admins: {v:?}");
     }
     if let Some(ref v) = data.ai_insights {
-        let _ = writeln!(out, "Ai Insights: {v}");
+        let _ = writeln!(out, "Ai Insights: {v:?}");
     }
     if let Some(ref v) = data.ca_certificates {
-        let _ = writeln!(out, "Ca Certificates: {v}");
+        let _ = writeln!(out, "Ca Certificates: {v:?}");
     }
     if let Some(ref v) = data.cache {
-        let _ = writeln!(out, "Cache: {v}");
+        let _ = writeln!(out, "Cache: {v:?}");
     }
     if let Some(ref v) = data.cf {
-        let _ = writeln!(out, "Cf: {v}");
+        let _ = writeln!(out, "Cf: {v:?}");
     }
     if let Some(ref v) = data.config_protection_key_name {
         let _ = writeln!(out, "Config Protection Key Name: {v}");
     }
     if let Some(ref v) = data.general {
-        let _ = writeln!(out, "General: {v}");
+        let _ = writeln!(out, "General: {v:?}");
     }
     if let Some(ref v) = data.k8s_auths {
-        let _ = writeln!(out, "K8s Auths: {v}");
+        let _ = writeln!(out, "K8s Auths: {v:?}");
     }
     if let Some(ref v) = data.kerberos {
-        let _ = writeln!(out, "Kerberos: {v}");
+        let _ = writeln!(out, "Kerberos: {v:?}");
     }
     if let Some(ref v) = data.kmip_clients {
-        let _ = writeln!(out, "Kmip Clients: {v}");
+        let _ = writeln!(out, "Kmip Clients: {v:?}");
     }
     if let Some(ref v) = data.ldap {
-        let _ = writeln!(out, "Ldap: {v}");
+        let _ = writeln!(out, "Ldap: {v:?}");
     }
     if let Some(ref v) = data.leadership {
-        let _ = writeln!(out, "Leadership: {v}");
+        let _ = writeln!(out, "Leadership: {v:?}");
     }
     if let Some(ref v) = data.log_forwarding {
-        let _ = writeln!(out, "Log Forwarding: {v}");
+        let _ = writeln!(out, "Log Forwarding: {v:?}");
     }
     if let Some(ref v) = data.message_queue_info {
-        let _ = writeln!(out, "Message Queue Info: {v}");
+        let _ = writeln!(out, "Message Queue Info: {v:?}");
     }
     if let Some(ref v) = data.migrations {
-        let _ = writeln!(out, "Migrations: {v}");
+        let _ = writeln!(out, "Migrations: {v:?}");
     }
     if let Some(ref v) = data.producers {
-        let _ = writeln!(out, "Producers: {v}");
+        let _ = writeln!(out, "Producers: {v:?}");
     }
     if let Some(ref v) = data.rotators {
-        let _ = writeln!(out, "Rotators: {v}");
+        let _ = writeln!(out, "Rotators: {v:?}");
     }
     if let Some(ref v) = data.saml {
-        let _ = writeln!(out, "Saml: {v}");
+        let _ = writeln!(out, "Saml: {v:?}");
+    }
+    if let Some(ref v) = data.saml_sp {
+        let _ = writeln!(out, "Saml Sp: {v:?}");
     }
     if let Some(ref v) = data.version {
         let _ = writeln!(out, "Version: {v}");
@@ -2831,7 +3166,7 @@ pub fn format_gateway_get_k8s_auth_config(data: &GatewayGetK8sAuthConfigOutput) 
         let _ = writeln!(out, "K8s Issuer: {v}");
     }
     if let Some(ref v) = data.k8s_pub_keys_pem {
-        let _ = writeln!(out, "K8s Pub Keys Pem: {v}");
+        let _ = writeln!(out, "K8s Pub Keys Pem: {} items", v.len());
     }
     if let Some(ref v) = data.k8s_token_reviewer_jwt {
         let _ = writeln!(out, "K8s Token Reviewer Jwt: {v}");
@@ -2904,19 +3239,19 @@ pub fn format_gateway_get_ldap_auth_config(data: &GatewayGetLdapAuthConfigOutput
 pub fn format_gateway_get_log_forwarding(data: &LogForwardingConfigPart) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.aws_s3_config {
-        let _ = writeln!(out, "Aws S3 Config: {v}");
+        let _ = writeln!(out, "Aws S3 Config: {v:?}");
     }
     if let Some(ref v) = data.azure_analytics_config {
-        let _ = writeln!(out, "Azure Analytics Config: {v}");
+        let _ = writeln!(out, "Azure Analytics Config: {v:?}");
     }
     if let Some(ref v) = data.datadog_config {
-        let _ = writeln!(out, "Datadog Config: {v}");
+        let _ = writeln!(out, "Datadog Config: {v:?}");
     }
     if let Some(ref v) = data.elasticsearch_config {
-        let _ = writeln!(out, "Elasticsearch Config: {v}");
+        let _ = writeln!(out, "Elasticsearch Config: {v:?}");
     }
     if let Some(ref v) = data.google_chronicle_config {
-        let _ = writeln!(out, "Google Chronicle Config: {v}");
+        let _ = writeln!(out, "Google Chronicle Config: {v:?}");
     }
     if let Some(ref v) = data.json_output {
         let _ = writeln!(out, "Json Output: {v}");
@@ -2928,22 +3263,22 @@ pub fn format_gateway_get_log_forwarding(data: &LogForwardingConfigPart) -> Stri
         let _ = writeln!(out, "Logan Url: {v}");
     }
     if let Some(ref v) = data.logstash_config {
-        let _ = writeln!(out, "Logstash Config: {v}");
+        let _ = writeln!(out, "Logstash Config: {v:?}");
     }
     if let Some(ref v) = data.logz_io_config {
-        let _ = writeln!(out, "Logz Io Config: {v}");
+        let _ = writeln!(out, "Logz Io Config: {v:?}");
     }
     if let Some(ref v) = data.pull_interval_sec {
         let _ = writeln!(out, "Pull Interval Sec: {v}");
     }
     if let Some(ref v) = data.splunk_config {
-        let _ = writeln!(out, "Splunk Config: {v}");
+        let _ = writeln!(out, "Splunk Config: {v:?}");
     }
     if let Some(ref v) = data.sumo_logic_config {
-        let _ = writeln!(out, "Sumo Logic Config: {v}");
+        let _ = writeln!(out, "Sumo Logic Config: {v:?}");
     }
     if let Some(ref v) = data.syslog_config {
-        let _ = writeln!(out, "Syslog Config: {v}");
+        let _ = writeln!(out, "Syslog Config: {v:?}");
     }
     if let Some(ref v) = data.target_log_type {
         let _ = writeln!(out, "Target Log Type: {v}");
@@ -2954,7 +3289,7 @@ pub fn format_gateway_get_log_forwarding(data: &LogForwardingConfigPart) -> Stri
 pub fn format_gateway_get_migration(data: &GatewayMigrationGetOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.body {
-        let _ = writeln!(out, "Body: {v}");
+        let _ = writeln!(out, "Body: {v:?}");
     }
     out
 }
@@ -2972,20 +3307,23 @@ pub fn format_gateway_get_remote_access(data: &BastionConfigReplyObj) -> String 
     if let Some(ref v) = data.cluster_id {
         let _ = writeln!(out, "Cluster Id: {v}");
     }
+    if let Some(ref v) = data.deployment_locked {
+        let _ = writeln!(out, "Deployment Locked: {} items", v.len());
+    }
     if let Some(ref v) = data.desktop_app {
-        let _ = writeln!(out, "Desktop App: {v}");
+        let _ = writeln!(out, "Desktop App: {v:?}");
     }
     if let Some(ref v) = data.gator_cluster_id {
         let _ = writeln!(out, "Gator Cluster Id: {v}");
     }
     if let Some(ref v) = data.global {
-        let _ = writeln!(out, "Global: {v}");
+        let _ = writeln!(out, "Global: {v:?}");
     }
     if let Some(ref v) = data.ssh_bastion {
-        let _ = writeln!(out, "Ssh Bastion: {v}");
+        let _ = writeln!(out, "Ssh Bastion: {v:?}");
     }
     if let Some(ref v) = data.web_bastion {
-        let _ = writeln!(out, "Web Bastion: {v}");
+        let _ = writeln!(out, "Web Bastion: {v:?}");
     }
     out
 }
@@ -2997,7 +3335,7 @@ pub fn format_gateway_list_customer_fragments(data: &serde_json::Value) -> Strin
 pub fn format_gateway_list_migration(data: &GatewayMigrationListOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.body {
-        let _ = writeln!(out, "Body: {v}");
+        let _ = writeln!(out, "Body: {v:?}");
     }
     out
 }
@@ -3012,10 +3350,19 @@ pub fn format_gateway_list_rotated_secrets(data: &ListItemsOutput) -> String {
         let _ = writeln!(out, "Has Next: {v}");
     }
     if let Some(ref v) = data.items {
-        let _ = writeln!(out, "Items: {v}");
+        let _ = writeln!(out, "Items: {} items", v.len());
+    }
+    if let Some(ref v) = data.key_details_included {
+        let _ = writeln!(out, "Key Details Included: {v}");
+    }
+    if let Some(ref v) = data.key_details_partial {
+        let _ = writeln!(out, "Key Details Partial: {v}");
     }
     if let Some(ref v) = data.next_page {
         let _ = writeln!(out, "Next Page: {v}");
+    }
+    if let Some(ref v) = data.protection_key_names_partial {
+        let _ = writeln!(out, "Protection Key Names Partial: {v}");
     }
     out
 }
@@ -3023,7 +3370,7 @@ pub fn format_gateway_list_rotated_secrets(data: &ListItemsOutput) -> String {
 pub fn format_gateway_migrate_personal_items(data: &GatewayMigratePersonalItemsOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.migration_items {
-        let _ = writeln!(out, "Migration Items: {v}");
+        let _ = writeln!(out, "Migration Items: {v:?}");
     }
     out
 }
@@ -3031,10 +3378,13 @@ pub fn format_gateway_migrate_personal_items(data: &GatewayMigratePersonalItemsO
 pub fn format_gateway_status_migration(data: &MigrationStatusReplyObj) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.certificates {
-        let _ = writeln!(out, "Certificates: {v}");
+        let _ = writeln!(out, "Certificates: {v:?}");
     }
     if let Some(ref v) = data.computers {
         let _ = writeln!(out, "Computers: {v}");
+    }
+    if let Some(ref v) = data.download_report {
+        let _ = writeln!(out, "Download Report: {v:?}");
     }
     if let Some(ref v) = data.duration_time {
         let _ = writeln!(out, "Duration Time: {v}");
@@ -3055,7 +3405,7 @@ pub fn format_gateway_status_migration(data: &MigrationStatusReplyObj) -> String
         let _ = writeln!(out, "Migration Id: {v}");
     }
     if let Some(ref v) = data.migration_items {
-        let _ = writeln!(out, "Migration Items: {v}");
+        let _ = writeln!(out, "Migration Items: {v:?}");
     }
     if let Some(ref v) = data.migration_name {
         let _ = writeln!(out, "Migration Name: {v}");
@@ -3070,13 +3420,16 @@ pub fn format_gateway_status_migration(data: &MigrationStatusReplyObj) -> String
         let _ = writeln!(out, "Migration Type Name: {v}");
     }
     if let Some(ref v) = data.rotated_secrets {
-        let _ = writeln!(out, "Rotated Secrets: {v}");
+        let _ = writeln!(out, "Rotated Secrets: {v:?}");
     }
     if let Some(ref v) = data.start_time {
         let _ = writeln!(out, "Start Time: {v}");
     }
+    if let Some(ref v) = data.sync {
+        let _ = writeln!(out, "Sync: {v:?}");
+    }
     if let Some(ref v) = data.targets {
-        let _ = writeln!(out, "Targets: {v}");
+        let _ = writeln!(out, "Targets: {v:?}");
     }
     out
 }
@@ -3147,7 +3500,7 @@ pub fn format_gateway_update_k8s_auth_config(data: &GatewayUpdateK8sAuthConfigOu
         let _ = writeln!(out, "Cluster Id: {v}");
     }
     if let Some(ref v) = data.parts_change {
-        let _ = writeln!(out, "Parts Change: {v}");
+        let _ = writeln!(out, "Parts Change: {v:?}");
     }
     if let Some(ref v) = data.total_hash {
         let _ = writeln!(out, "Total Hash: {v}");
@@ -3222,7 +3575,7 @@ pub fn format_gateway_update_migration(data: &GatewayMigrationUpdateOutput) -> S
 pub fn format_gateway_update_producer_artifactory(data: &GatewayUpdateProducerArtifactoryOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3230,7 +3583,7 @@ pub fn format_gateway_update_producer_artifactory(data: &GatewayUpdateProducerAr
 pub fn format_gateway_update_producer_aws(data: &GatewayUpdateProducerAwsOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3238,7 +3591,7 @@ pub fn format_gateway_update_producer_aws(data: &GatewayUpdateProducerAwsOutput)
 pub fn format_gateway_update_producer_azure(data: &GatewayUpdateProducerAzureOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3246,7 +3599,7 @@ pub fn format_gateway_update_producer_azure(data: &GatewayUpdateProducerAzureOut
 pub fn format_gateway_update_producer_cassandra(data: &GatewayUpdateProducerCassandraOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3254,7 +3607,7 @@ pub fn format_gateway_update_producer_cassandra(data: &GatewayUpdateProducerCass
 pub fn format_gateway_update_producer_venafi(data: &GatewayUpdateProducerVenafiOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3262,7 +3615,7 @@ pub fn format_gateway_update_producer_venafi(data: &GatewayUpdateProducerVenafiO
 pub fn format_gateway_update_producer_chef(data: &GatewayUpdateProducerChefOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3270,7 +3623,7 @@ pub fn format_gateway_update_producer_chef(data: &GatewayUpdateProducerChefOutpu
 pub fn format_gateway_update_producer_custom(data: &GatewayUpdateProducerCustomOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3278,7 +3631,7 @@ pub fn format_gateway_update_producer_custom(data: &GatewayUpdateProducerCustomO
 pub fn format_gateway_update_producer_dockerhub(data: &GatewayUpdateProducerDockerhubOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3286,7 +3639,7 @@ pub fn format_gateway_update_producer_dockerhub(data: &GatewayUpdateProducerDock
 pub fn format_gateway_update_producer_eks(data: &GatewayUpdateProducerEksOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3294,7 +3647,7 @@ pub fn format_gateway_update_producer_eks(data: &GatewayUpdateProducerEksOutput)
 pub fn format_gateway_update_producer_gcp(data: &GatewayUpdateProducerGcpOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3302,7 +3655,7 @@ pub fn format_gateway_update_producer_gcp(data: &GatewayUpdateProducerGcpOutput)
 pub fn format_gateway_update_producer_github(data: &GatewayUpdateProducerGithubOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3310,7 +3663,7 @@ pub fn format_gateway_update_producer_github(data: &GatewayUpdateProducerGithubO
 pub fn format_gateway_update_producer_gke(data: &GatewayUpdateProducerGkeOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3318,7 +3671,7 @@ pub fn format_gateway_update_producer_gke(data: &GatewayUpdateProducerGkeOutput)
 pub fn format_gateway_update_producer_hana_db(data: &GatewayUpdateProducerHanaDbOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3326,7 +3679,7 @@ pub fn format_gateway_update_producer_hana_db(data: &GatewayUpdateProducerHanaDb
 pub fn format_gateway_update_producer_native_k8s(data: &GatewayUpdateProducerNativeK8sOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3334,7 +3687,7 @@ pub fn format_gateway_update_producer_native_k8s(data: &GatewayUpdateProducerNat
 pub fn format_gateway_update_producer_ldap(data: &GatewayUpdateProducerLdapOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3342,7 +3695,7 @@ pub fn format_gateway_update_producer_ldap(data: &GatewayUpdateProducerLdapOutpu
 pub fn format_gateway_update_producer_mongo(data: &GatewayUpdateProducerMongoOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3350,7 +3703,7 @@ pub fn format_gateway_update_producer_mongo(data: &GatewayUpdateProducerMongoOut
 pub fn format_gateway_update_producer_mssql(data: &GatewayUpdateProducerMssqlOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3358,7 +3711,7 @@ pub fn format_gateway_update_producer_mssql(data: &GatewayUpdateProducerMssqlOut
 pub fn format_gateway_update_producer_my_sql(data: &GatewayUpdateProducerMySqlOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3366,7 +3719,7 @@ pub fn format_gateway_update_producer_my_sql(data: &GatewayUpdateProducerMySqlOu
 pub fn format_gateway_update_producer_oracle_db(data: &GatewayUpdateProducerOracleDbOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3374,7 +3727,7 @@ pub fn format_gateway_update_producer_oracle_db(data: &GatewayUpdateProducerOrac
 pub fn format_gateway_update_producer_ping(data: &GatewayUpdateProducerPingOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3382,7 +3735,7 @@ pub fn format_gateway_update_producer_ping(data: &GatewayUpdateProducerPingOutpu
 pub fn format_gateway_update_producer_postgre_sql(data: &GatewayUpdateProducerPostgreSqlOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3390,7 +3743,7 @@ pub fn format_gateway_update_producer_postgre_sql(data: &GatewayUpdateProducerPo
 pub fn format_gateway_update_producer_rabbit_mq(data: &GatewayUpdateProducerRabbitMqOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3398,7 +3751,7 @@ pub fn format_gateway_update_producer_rabbit_mq(data: &GatewayUpdateProducerRabb
 pub fn format_gateway_update_producer_rdp(data: &GatewayUpdateProducerRdpOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3406,7 +3759,7 @@ pub fn format_gateway_update_producer_rdp(data: &GatewayUpdateProducerRdpOutput)
 pub fn format_gateway_update_producer_redis(data: &GatewayUpdateProducerRedisOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3414,7 +3767,7 @@ pub fn format_gateway_update_producer_redis(data: &GatewayUpdateProducerRedisOut
 pub fn format_gateway_update_producer_redshift(data: &GatewayUpdateProducerRedshiftOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3422,7 +3775,7 @@ pub fn format_gateway_update_producer_redshift(data: &GatewayUpdateProducerRedsh
 pub fn format_gateway_update_producer_snowflake(data: &GatewayUpdateProducerSnowflakeOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.producer_details {
-        let _ = writeln!(out, "Producer Details: {v}");
+        let _ = writeln!(out, "Producer Details: {v:?}");
     }
     out
 }
@@ -3543,6 +3896,23 @@ pub fn format_generate_csr(data: &GenerateCsrOutput) -> String {
     out
 }
 
+pub fn format_generate_intermediate_ca(data: &GenerateIntermediateCaOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.issuer_display_id {
+        let _ = writeln!(out, "Issuer Display Id: {v}");
+    }
+    if let Some(ref v) = data.issuer_name {
+        let _ = writeln!(out, "Issuer Name: {v}");
+    }
+    if let Some(ref v) = data.key_name {
+        let _ = writeln!(out, "Key Name: {v}");
+    }
+    if let Some(ref v) = data.ra_key_name {
+        let _ = writeln!(out, "Ra Key Name: {v}");
+    }
+    out
+}
+
 pub fn format_get_account_logo(data: &serde_json::Value) -> String {
     format_change_admin_account_password(data)
 }
@@ -3553,7 +3923,7 @@ pub fn format_get_account_settings(data: &GetAccountSettingsCommandOutput) -> St
         let _ = writeln!(out, "Account Id: {v}");
     }
     if let Some(ref v) = data.address {
-        let _ = writeln!(out, "Address: {v}");
+        let _ = writeln!(out, "Address: {v:?}");
     }
     if let Some(ref v) = data.company_name {
         let _ = writeln!(out, "Company Name: {v}");
@@ -3562,22 +3932,22 @@ pub fn format_get_account_settings(data: &GetAccountSettingsCommandOutput) -> St
         let _ = writeln!(out, "Email: {v}");
     }
     if let Some(ref v) = data.general_settings {
-        let _ = writeln!(out, "General Settings: {v}");
+        let _ = writeln!(out, "General Settings: {v:?}");
     }
     if let Some(ref v) = data.object_version_settings {
-        let _ = writeln!(out, "Object Version Settings: {v}");
+        let _ = writeln!(out, "Object Version Settings: {v:?}");
     }
     if let Some(ref v) = data.phone {
         let _ = writeln!(out, "Phone: {v}");
     }
     if let Some(ref v) = data.secret_management {
-        let _ = writeln!(out, "Secret Management: {v}");
+        let _ = writeln!(out, "Secret Management: {v:?}");
     }
     if let Some(ref v) = data.secure_remote_access {
-        let _ = writeln!(out, "Secure Remote Access: {v}");
+        let _ = writeln!(out, "Secure Remote Access: {v:?}");
     }
     if let Some(ref v) = data.system_access_creds_settings {
-        let _ = writeln!(out, "System Access Creds Settings: {v}");
+        let _ = writeln!(out, "System Access Creds Settings: {v:?}");
     }
     out
 }
@@ -3585,19 +3955,19 @@ pub fn format_get_account_settings(data: &GetAccountSettingsCommandOutput) -> St
 pub fn format_get_analytics_data(data: &AllAnalyticsData) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.analytics_data {
-        let _ = writeln!(out, "Analytics Data: {v}");
+        let _ = writeln!(out, "Analytics Data: {v:?}");
     }
     if let Some(ref v) = data.certificates_expiry_data {
-        let _ = writeln!(out, "Certificates Expiry Data: {v}");
+        let _ = writeln!(out, "Certificates Expiry Data: {v:?}");
     }
     if let Some(ref v) = data.clients_usage_reports {
-        let _ = writeln!(out, "Clients Usage Reports: {v}");
+        let _ = writeln!(out, "Clients Usage Reports: {v:?}");
     }
     if let Some(ref v) = data.date_updated {
         let _ = writeln!(out, "Date Updated: {v}");
     }
     if let Some(ref v) = data.usage_reports {
-        let _ = writeln!(out, "Usage Reports: {v}");
+        let _ = writeln!(out, "Usage Reports: {v:?}");
     }
     out
 }
@@ -3619,6 +3989,9 @@ pub fn format_get_certificate_value(data: &GetCertificateValueOutput) -> String 
     if let Some(ref v) = data.certificate_pem {
         let _ = writeln!(out, "Certificate Pem: {v}");
     }
+    if let Some(ref v) = data.encoded_certificate {
+        let _ = writeln!(out, "Encoded Certificate: {v}");
+    }
     if let Some(ref v) = data.private_key_pem {
         let _ = writeln!(out, "Private Key Pem: {v}");
     }
@@ -3632,7 +4005,7 @@ pub fn format_get_dynamic_secret_value(data: &serde_json::Value) -> String {
 pub fn format_get_event_forwarder(data: &GetEventForwarderOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.event_forwarder {
-        let _ = writeln!(out, "Event Forwarder: {v}");
+        let _ = writeln!(out, "Event Forwarder: {v:?}");
     }
     out
 }
@@ -3647,6 +4020,12 @@ pub fn format_get_group(data: &GetGroupOutput) -> String {
     }
     if let Some(ref v) = data.description {
         let _ = writeln!(out, "Description: {v}");
+    }
+    if let Some(ref v) = data.granted_roles {
+        let _ = writeln!(out, "Granted Roles: {} items", v.len());
+    }
+    if let Some(ref v) = data.granted_roles_known {
+        let _ = writeln!(out, "Granted Roles Known: {v}");
     }
     if let Some(ref v) = data.group_alias {
         let _ = writeln!(out, "Group Alias: {v}");
@@ -3663,8 +4042,20 @@ pub fn format_get_group(data: &GetGroupOutput) -> String {
     if let Some(ref v) = data.modification_date {
         let _ = writeln!(out, "Modification Date: {v}");
     }
+    if let Some(ref v) = data.scim_external_id {
+        let _ = writeln!(out, "Scim External Id: {v}");
+    }
+    if let Some(ref v) = data.scim_managed {
+        let _ = writeln!(out, "Scim Managed: {v}");
+    }
+    if let Some(ref v) = data.scim_provisioned_access_id {
+        let _ = writeln!(out, "Scim Provisioned Access Id: {v}");
+    }
     if let Some(ref v) = data.user_assignments {
-        let _ = writeln!(out, "User Assignments: {v}");
+        let _ = writeln!(out, "User Assignments: {} items", v.len());
+    }
+    if let Some(ref v) = data.version {
+        let _ = writeln!(out, "Version: {v}");
     }
     out
 }
@@ -3678,7 +4069,7 @@ pub fn format_get_kube_exec_creds(data: &GetKubeExecCredsOutput) -> String {
         let _ = writeln!(out, "Kind: {v}");
     }
     if let Some(ref v) = data.status {
-        let _ = writeln!(out, "Status: {v}");
+        let _ = writeln!(out, "Status: {v:?}");
     }
     out
 }
@@ -3695,7 +4086,7 @@ pub fn format_get_pki_certificate(data: &GetPkiCertificateOutput) -> String {
         let _ = writeln!(out, "Data: {v}");
     }
     if let Some(ref v) = data.http_challenge_info {
-        let _ = writeln!(out, "Http Challenge Info: {v}");
+        let _ = writeln!(out, "Http Challenge Info: {v:?}");
     }
     if let Some(ref v) = data.parent_cert {
         let _ = writeln!(out, "Parent Cert: {v}");
@@ -3718,7 +4109,7 @@ pub fn format_get_role(data: &Role) -> String {
         let _ = writeln!(out, "Access Date Display: {v}");
     }
     if let Some(ref v) = data.client_permissions {
-        let _ = writeln!(out, "Client Permissions: {v}");
+        let _ = writeln!(out, "Client Permissions: {} items", v.len());
     }
     if let Some(ref v) = data.comment {
         let _ = writeln!(out, "Comment: {v}");
@@ -3733,7 +4124,7 @@ pub fn format_get_role(data: &Role) -> String {
         let _ = writeln!(out, "Modification Date: {v}");
     }
     if let Some(ref v) = data.role_auth_methods_assoc {
-        let _ = writeln!(out, "Role Auth Methods Assoc: {v}");
+        let _ = writeln!(out, "Role Auth Methods Assoc: {} items", v.len());
     }
     if let Some(ref v) = data.role_id {
         let _ = writeln!(out, "Role Id: {v}");
@@ -3742,7 +4133,7 @@ pub fn format_get_role(data: &Role) -> String {
         let _ = writeln!(out, "Role Name: {v}");
     }
     if let Some(ref v) = data.rules {
-        let _ = writeln!(out, "Rules: {v}");
+        let _ = writeln!(out, "Rules: {v:?}");
     }
     out
 }
@@ -3761,6 +4152,50 @@ pub fn format_get_rsa_public(data: &GetRsaPublicOutput) -> String {
     }
     if let Some(ref v) = data.ssh {
         let _ = writeln!(out, "Ssh: {v}");
+    }
+    out
+}
+
+pub fn format_get_scim_status(data: &ScimStatus) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.active_identities {
+        let _ = writeln!(out, "Active Identities: {v}");
+    }
+    if let Some(ref v) = data.base_url {
+        let _ = writeln!(out, "Base Url: {v}");
+    }
+    if let Some(ref v) = data.bearer_access_id {
+        let _ = writeln!(out, "Bearer Access Id: {v}");
+    }
+    if let Some(ref v) = data.connected {
+        let _ = writeln!(out, "Connected: {v}");
+    }
+    if let Some(ref v) = data.degraded {
+        let _ = writeln!(out, "Degraded: {v}");
+    }
+    if let Some(ref v) = data.enabled {
+        let _ = writeln!(out, "Enabled: {v}");
+    }
+    if let Some(ref v) = data.endpoint {
+        let _ = writeln!(out, "Endpoint: {v}");
+    }
+    if let Some(ref v) = data.gateway_url {
+        let _ = writeln!(out, "Gateway Url: {v}");
+    }
+    if let Some(ref v) = data.groups {
+        let _ = writeln!(out, "Groups: {v}");
+    }
+    if let Some(ref v) = data.inactive_identities {
+        let _ = writeln!(out, "Inactive Identities: {v}");
+    }
+    if let Some(ref v) = data.last_write_action {
+        let _ = writeln!(out, "Last Write Action: {v}");
+    }
+    if let Some(ref v) = data.last_write_status {
+        let _ = writeln!(out, "Last Write Status: {v}");
+    }
+    if let Some(ref v) = data.last_write_ts {
+        let _ = writeln!(out, "Last Write Ts: {v}");
     }
     out
 }
@@ -3796,10 +4231,10 @@ pub fn format_get_target(data: &Target) -> String {
         let _ = writeln!(out, "Access Request Status: {v}");
     }
     if let Some(ref v) = data.attributes {
-        let _ = writeln!(out, "Attributes: {v}");
+        let _ = writeln!(out, "Attributes: {v:?}");
     }
     if let Some(ref v) = data.client_permissions {
-        let _ = writeln!(out, "Client Permissions: {v}");
+        let _ = writeln!(out, "Client Permissions: {} items", v.len());
     }
     if let Some(ref v) = data.comment {
         let _ = writeln!(out, "Comment: {v}");
@@ -3807,11 +4242,20 @@ pub fn format_get_target(data: &Target) -> String {
     if let Some(ref v) = data.creation_date {
         let _ = writeln!(out, "Creation Date: {v}");
     }
+    if let Some(ref v) = data.delete_protection {
+        let _ = writeln!(out, "Delete Protection: {v}");
+    }
     if let Some(ref v) = data.is_access_request_enabled {
         let _ = writeln!(out, "Is Access Request Enabled: {v}");
     }
+    if let Some(ref v) = data.last_access_request_status {
+        let _ = writeln!(out, "Last Access Request Status: {v}");
+    }
     if let Some(ref v) = data.last_version {
         let _ = writeln!(out, "Last Version: {v}");
+    }
+    if let Some(ref v) = data.locking_info {
+        let _ = writeln!(out, "Locking Info: {v:?}");
     }
     if let Some(ref v) = data.modification_date {
         let _ = writeln!(out, "Modification Date: {v}");
@@ -3829,7 +4273,7 @@ pub fn format_get_target(data: &Target) -> String {
         let _ = writeln!(out, "Target Id: {v}");
     }
     if let Some(ref v) = data.target_items_assoc {
-        let _ = writeln!(out, "Target Items Assoc: {v}");
+        let _ = writeln!(out, "Target Items Assoc: {} items", v.len());
     }
     if let Some(ref v) = data.target_name {
         let _ = writeln!(out, "Target Name: {v}");
@@ -3841,7 +4285,7 @@ pub fn format_get_target(data: &Target) -> String {
         let _ = writeln!(out, "Target Type: {v}");
     }
     if let Some(ref v) = data.target_versions {
-        let _ = writeln!(out, "Target Versions: {v}");
+        let _ = writeln!(out, "Target Versions: {} items", v.len());
     }
     if let Some(ref v) = data.with_customer_fragment {
         let _ = writeln!(out, "With Customer Fragment: {v}");
@@ -3852,10 +4296,10 @@ pub fn format_get_target(data: &Target) -> String {
 pub fn format_get_target_details(data: &GetTargetDetailsOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.target {
-        let _ = writeln!(out, "Target: {v}");
+        let _ = writeln!(out, "Target: {v:?}");
     }
     if let Some(ref v) = data.value {
-        let _ = writeln!(out, "Value: {v}");
+        let _ = writeln!(out, "Value: {v:?}");
     }
     out
 }
@@ -3888,13 +4332,21 @@ pub fn format_import_passwords(data: &ImportPasswordsOutput) -> String {
 pub fn format_kmip_client_delete_rule(data: &KmipClientUpdateResponse) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.client {
-        let _ = writeln!(out, "Client: {v}");
+        let _ = writeln!(out, "Client: {v:?}");
     }
     out
 }
 
 pub fn format_kmip_client_set_rule(data: &KmipClientUpdateResponse) -> String {
     format_kmip_client_delete_rule(data)
+}
+
+pub fn format_kmip_client_update(data: &KmipClientUpdateOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.updated {
+        let _ = writeln!(out, "Updated: {v}");
+    }
+    out
 }
 
 pub fn format_kmip_create_client(data: &KmipCreateClientOutput) -> String {
@@ -3914,7 +4366,7 @@ pub fn format_kmip_create_client(data: &KmipCreateClientOutput) -> String {
 pub fn format_kmip_server_setup(data: &KmipEnvironmentCreateResponse) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.ca_cert {
-        let _ = writeln!(out, "Ca Cert: {v}");
+        let _ = writeln!(out, "Ca Cert: {} items", v.len());
     }
     if let Some(ref v) = data.root {
         let _ = writeln!(out, "Root: {v}");
@@ -3927,10 +4379,18 @@ pub fn format_kmip_delete_client(data: &KmipDeleteClientOutput) -> String {
     out
 }
 
+pub fn format_kmip_get_ca_bundle(data: &KmipGetCaBundleOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.ca_bundle {
+        let _ = writeln!(out, "Ca Bundle: {v}");
+    }
+    out
+}
+
 pub fn format_kmip_describe_client(data: &KmipClientGetResponse) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.client {
-        let _ = writeln!(out, "Client: {v}");
+        let _ = writeln!(out, "Client: {v:?}");
     }
     out
 }
@@ -3941,13 +4401,16 @@ pub fn format_kmip_describe_server(data: &KmipDescribeServerOutput) -> String {
         let _ = writeln!(out, "Active: {v}");
     }
     if let Some(ref v) = data.ca_cert {
-        let _ = writeln!(out, "Ca Cert: {v}");
+        let _ = writeln!(out, "Ca Cert: {} items", v.len());
     }
     if let Some(ref v) = data.certificate_issue_date {
         let _ = writeln!(out, "Certificate Issue Date: {v}");
     }
     if let Some(ref v) = data.certificate_ttl_in_seconds {
         let _ = writeln!(out, "Certificate Ttl In Seconds: {v}");
+    }
+    if let Some(ref v) = data.expiration_events {
+        let _ = writeln!(out, "Expiration Events: {} items", v.len());
     }
     if let Some(ref v) = data.hostname {
         let _ = writeln!(out, "Hostname: {v}");
@@ -3958,10 +4421,18 @@ pub fn format_kmip_describe_server(data: &KmipDescribeServerOutput) -> String {
     out
 }
 
+pub fn format_kmip_list_c_as(data: &KmipListCAsOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.cas {
+        let _ = writeln!(out, "Cas: {} items", v.len());
+    }
+    out
+}
+
 pub fn format_kmip_list_clients(data: &KmipClientListResponse) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.clients {
-        let _ = writeln!(out, "Clients: {v}");
+        let _ = writeln!(out, "Clients: {} items", v.len());
     }
     out
 }
@@ -3999,6 +4470,28 @@ pub fn format_kmip_renew_server_certificate(data: &KmipRenewServerCertificateOut
     out
 }
 
+pub fn format_kmip_rotate_ca(data: &KmipRotateCaOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.ca_bundle {
+        let _ = writeln!(out, "Ca Bundle: {v}");
+    }
+    if let Some(ref v) = data.ca_cert {
+        let _ = writeln!(out, "Ca Cert: {v}");
+    }
+    if let Some(ref v) = data.ca_id {
+        let _ = writeln!(out, "Ca Id: {v}");
+    }
+    out
+}
+
+pub fn format_kmip_server_update(data: &KmipServerUpdateOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.updated {
+        let _ = writeln!(out, "Updated: {v}");
+    }
+    out
+}
+
 pub fn format_kmip_set_server_state(data: &KmipSetServerStateOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.is_active {
@@ -4007,16 +4500,24 @@ pub fn format_kmip_set_server_state(data: &KmipSetServerStateOutput) -> String {
     out
 }
 
+pub fn format_kmip_sunset_ca(data: &KmipSunsetCaOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.ca_id {
+        let _ = writeln!(out, "Ca Id: {v}");
+    }
+    out
+}
+
 pub fn format_kubeconfig_generate(data: &KubeconfigGenerateOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.conflicted_clusters_names {
-        let _ = writeln!(out, "Conflicted Clusters Names: {v}");
+        let _ = writeln!(out, "Conflicted Clusters Names: {} items", v.len());
     }
     if let Some(ref v) = data.data {
-        let _ = writeln!(out, "Data: {v}");
+        let _ = writeln!(out, "Data: {v:?}");
     }
     if let Some(ref v) = data.errors {
-        let _ = writeln!(out, "Errors: {v}");
+        let _ = writeln!(out, "Errors: {} items", v.len());
     }
     out
 }
@@ -4024,7 +4525,7 @@ pub fn format_kubeconfig_generate(data: &KubeconfigGenerateOutput) -> String {
 pub fn format_list_acme_accounts(data: &ListAcmeAccountsOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.accounts {
-        let _ = writeln!(out, "Accounts: {v}");
+        let _ = writeln!(out, "Accounts: {} items", v.len());
     }
     out
 }
@@ -4036,7 +4537,7 @@ pub fn format_list_auth_methods(data: &ListAuthMethodsOutput) -> String {
 pub fn format_list_gateways(data: &GatewaysListResponse) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.clusters {
-        let _ = writeln!(out, "Clusters: {v}");
+        let _ = writeln!(out, "Clusters: {} items", v.len());
     }
     out
 }
@@ -4044,7 +4545,7 @@ pub fn format_list_gateways(data: &GatewaysListResponse) -> String {
 pub fn format_list_groups(data: &ListGroupsOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.groups {
-        let _ = writeln!(out, "Groups: {v}");
+        let _ = writeln!(out, "Groups: {} items", v.len());
     }
     if let Some(ref v) = data.next_page {
         let _ = writeln!(out, "Next Page: {v}");
@@ -4053,20 +4554,7 @@ pub fn format_list_groups(data: &ListGroupsOutput) -> String {
 }
 
 pub fn format_list_items(data: &ListItemsInPathOutput) -> String {
-    let mut out = String::with_capacity(512);
-    if let Some(ref v) = data.folders {
-        let _ = writeln!(out, "Folders: {v}");
-    }
-    if let Some(ref v) = data.has_next {
-        let _ = writeln!(out, "Has Next: {v}");
-    }
-    if let Some(ref v) = data.items {
-        let _ = writeln!(out, "Items: {v}");
-    }
-    if let Some(ref v) = data.next_page {
-        let _ = writeln!(out, "Next Page: {v}");
-    }
-    out
+    format_ai_connector_list(data)
 }
 
 pub fn format_list_roles(data: &ListRolesOutput) -> String {
@@ -4075,7 +4563,7 @@ pub fn format_list_roles(data: &ListRolesOutput) -> String {
         let _ = writeln!(out, "Next Page: {v}");
     }
     if let Some(ref v) = data.roles {
-        let _ = writeln!(out, "Roles: {v}");
+        let _ = writeln!(out, "Roles: {} items", v.len());
     }
     out
 }
@@ -4087,7 +4575,7 @@ pub fn format_list_shared_items(data: &JsonError) -> String {
 pub fn format_list_sra_bastions(data: &BastionsList) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.clusters {
-        let _ = writeln!(out, "Clusters: {v}");
+        let _ = writeln!(out, "Clusters: {} items", v.len());
     }
     out
 }
@@ -4095,13 +4583,13 @@ pub fn format_list_sra_bastions(data: &BastionsList) -> String {
 pub fn format_list_sra_sessions(data: &ListSraSessionsOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.allowed_gateways {
-        let _ = writeln!(out, "Allowed Gateways: {v}");
+        let _ = writeln!(out, "Allowed Gateways: {} items", v.len());
     }
     if let Some(ref v) = data.next_page {
         let _ = writeln!(out, "Next Page: {v}");
     }
     if let Some(ref v) = data.sessions {
-        let _ = writeln!(out, "Sessions: {v}");
+        let _ = writeln!(out, "Sessions: {} items", v.len());
     }
     out
 }
@@ -4112,8 +4600,18 @@ pub fn format_list_targets(data: &ListTargetsOutput) -> String {
         let _ = writeln!(out, "Next Page: {v}");
     }
     if let Some(ref v) = data.targets {
-        let _ = writeln!(out, "Targets: {v}");
+        let _ = writeln!(out, "Targets: {} items", v.len());
     }
+    out
+}
+
+pub fn format_lock_item(data: &LockItemOutput) -> String {
+    let mut out = String::with_capacity(512);
+    out
+}
+
+pub fn format_lock_target(data: &LockTargetOutput) -> String {
+    let mut out = String::with_capacity(512);
     out
 }
 
@@ -4138,7 +4636,7 @@ pub fn format_policies_delete(data: &PoliciesDeleteOutput) -> String {
 pub fn format_policies_get(data: &PoliciesGetOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.policy {
-        let _ = writeln!(out, "Policy: {v}");
+        let _ = writeln!(out, "Policy: {v:?}");
     }
     out
 }
@@ -4146,7 +4644,7 @@ pub fn format_policies_get(data: &PoliciesGetOutput) -> String {
 pub fn format_policies_list(data: &PoliciesListOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.policies {
-        let _ = writeln!(out, "Policies: {v}");
+        let _ = writeln!(out, "Policies: {} items", v.len());
     }
     out
 }
@@ -4164,11 +4662,20 @@ pub fn format_provision_certificate(data: &ProvisionCertificateOutput) -> String
     if let Some(ref v) = data.success_message {
         let _ = writeln!(out, "Success Message: {v}");
     }
+    if let Some(ref v) = data.association_id {
+        let _ = writeln!(out, "Association Id: {v}");
+    }
     if let Some(ref v) = data.host_names {
-        let _ = writeln!(out, "Host Names: {v}");
+        let _ = writeln!(out, "Host Names: {} items", v.len());
     }
     if let Some(ref v) = data.provisioned_at {
         let _ = writeln!(out, "Provisioned At: {v}");
+    }
+    if let Some(ref v) = data.results {
+        let _ = writeln!(out, "Results: {} items", v.len());
+    }
+    if let Some(ref v) = data.target_name {
+        let _ = writeln!(out, "Target Name: {v}");
     }
     out
 }
@@ -4181,6 +4688,9 @@ pub fn format_raw_creds(data: &SystemAccessCredentialsReplyObj) -> String {
     if let Some(ref v) = data.auth_creds {
         let _ = writeln!(out, "Auth Creds: {v}");
     }
+    if let Some(ref v) = data.csrf_token {
+        let _ = writeln!(out, "Csrf Token: {v}");
+    }
     if let Some(ref v) = data.expiry {
         let _ = writeln!(out, "Expiry: {v}");
     }
@@ -4190,14 +4700,23 @@ pub fn format_raw_creds(data: &SystemAccessCredentialsReplyObj) -> String {
     if let Some(ref v) = data.need_mfa_app_first_config {
         let _ = writeln!(out, "Need Mfa App First Config: {v}");
     }
+    if let Some(ref v) = data.recovery_key_id {
+        let _ = writeln!(out, "Recovery Key Id: {v}");
+    }
     if let Some(ref v) = data.required_mfa {
         let _ = writeln!(out, "Required Mfa: {v}");
+    }
+    if let Some(ref v) = data.sub_claims {
+        let _ = writeln!(out, "Sub Claims: {v:?}");
     }
     if let Some(ref v) = data.token {
         let _ = writeln!(out, "Token: {v}");
     }
     if let Some(ref v) = data.uam_creds {
         let _ = writeln!(out, "Uam Creds: {v}");
+    }
+    if let Some(ref v) = data.unique_id {
+        let _ = writeln!(out, "Unique Id: {v}");
     }
     out
 }
@@ -4227,6 +4746,9 @@ pub fn format_renew_certificate(data: &RenewCertificateOutput) -> String {
     if let Some(ref v) = data.private_key {
         let _ = writeln!(out, "Private Key: {v}");
     }
+    if let Some(ref v) = data.provisioning_schedule_errors {
+        let _ = writeln!(out, "Provisioning Schedule Errors: {} items", v.len());
+    }
     if let Some(ref v) = data.reading_token {
         let _ = writeln!(out, "Reading Token: {v}");
     }
@@ -4252,7 +4774,7 @@ pub fn format_reset_access_key(data: &ResetAuthMethodAccessKeyOutput) -> String 
 pub fn format_reverse_rbac(data: &ReverseRbacOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.clients {
-        let _ = writeln!(out, "Clients: {v}");
+        let _ = writeln!(out, "Clients: {v:?}");
     }
     out
 }
@@ -4303,7 +4825,7 @@ pub fn format_rotate_oidc_client_secret(data: &RotateOidcClientOutput) -> String
     out
 }
 
-pub fn format_rotated_secret_create_aws(data: &RotatedSecretCreateOutput) -> String {
+pub fn format_rotated_secret_create_aerospike(data: &RotatedSecretCreateOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.name {
         let _ = writeln!(out, "Name: {v}");
@@ -4311,80 +4833,100 @@ pub fn format_rotated_secret_create_aws(data: &RotatedSecretCreateOutput) -> Str
     out
 }
 
+pub fn format_rotated_secret_create_ali_cloud(data: &RotatedSecretCreateOutput) -> String {
+    format_rotated_secret_create_aerospike(data)
+}
+
+pub fn format_rotated_secret_create_aws(data: &RotatedSecretCreateOutput) -> String {
+    format_rotated_secret_create_aerospike(data)
+}
+
 pub fn format_rotated_secret_create_azure(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_cassandra(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_custom(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_dockerhub(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
+}
+
+pub fn format_rotated_secret_create_f5_big_ip(data: &RotatedSecretCreateOutput) -> String {
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_gcp(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_hanadb(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
+}
+
+pub fn format_rotated_secret_create_hashi_vault(data: &RotatedSecretCreateOutput) -> String {
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_ldap(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_mongodb(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_mssql(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_mysql(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
+}
+
+pub fn format_rotated_secret_create_okta(data: &RotatedSecretCreateOutput) -> String {
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_open_ai(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_oracledb(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_postgresql(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_redis(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_redshift(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_snowflake(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_splunk(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_ssh(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_create_windows(data: &RotatedSecretCreateOutput) -> String {
-    format_rotated_secret_create_aws(data)
+    format_rotated_secret_create_aerospike(data)
 }
 
 pub fn format_rotated_secret_delete(data: &DeleteItemOutput) -> String {
@@ -4423,12 +4965,48 @@ pub fn format_rotated_secret_list(data: &GetProducersListReplyObj) -> String {
     format_dynamic_secret_list(data)
 }
 
+pub fn format_rotated_secret_provision_create(data: &RotatedSecretProvisionAssocOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.association_id {
+        let _ = writeln!(out, "Association Id: {v}");
+    }
+    if let Some(ref v) = data.target_name {
+        let _ = writeln!(out, "Target Name: {v}");
+    }
+    out
+}
+
+pub fn format_rotated_secret_provision_delete(data: &RotatedSecretProvisionAssocOutput) -> String {
+    format_rotated_secret_provision_create(data)
+}
+
+pub fn format_rotated_secret_provision_push(data: &ProvisionSshRotatedSecretOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.fail_message {
+        let _ = writeln!(out, "Fail Message: {v}");
+    }
+    if let Some(ref v) = data.host_names {
+        let _ = writeln!(out, "Host Names: {} items", v.len());
+    }
+    if let Some(ref v) = data.provisioned_at {
+        let _ = writeln!(out, "Provisioned At: {v}");
+    }
+    if let Some(ref v) = data.success_message {
+        let _ = writeln!(out, "Success Message: {v}");
+    }
+    out
+}
+
+pub fn format_rotated_secret_provision_update(data: &RotatedSecretProvisionAssocOutput) -> String {
+    format_rotated_secret_provision_create(data)
+}
+
 pub fn format_rotated_secret_sync(data: &RotatedSecretSyncOutput) -> String {
     let mut out = String::with_capacity(512);
     out
 }
 
-pub fn format_rotated_secret_update_aws(data: &RotatedSecretUpdateOutput) -> String {
+pub fn format_rotated_secret_update_aerospike(data: &RotatedSecretUpdateOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.name {
         let _ = writeln!(out, "Name: {v}");
@@ -4436,80 +5014,100 @@ pub fn format_rotated_secret_update_aws(data: &RotatedSecretUpdateOutput) -> Str
     out
 }
 
+pub fn format_rotated_secret_update_ali_cloud(data: &RotatedSecretUpdateOutput) -> String {
+    format_rotated_secret_update_aerospike(data)
+}
+
+pub fn format_rotated_secret_update_aws(data: &RotatedSecretUpdateOutput) -> String {
+    format_rotated_secret_update_aerospike(data)
+}
+
 pub fn format_rotated_secret_update_azure(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_cassandra(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_custom(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_dockerhub(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_gcp(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_hanadb(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
+}
+
+pub fn format_rotated_secret_update_hashi_vault(data: &RotatedSecretUpdateOutput) -> String {
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_ldap(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_mongodb(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_mssql(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_mysql(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
+}
+
+pub fn format_rotated_secret_update_okta(data: &RotatedSecretUpdateOutput) -> String {
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_open_ai(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_oracledb(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_postgresql(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_redis(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_redshift(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_snowflake(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_splunk(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_ssh(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
 }
 
 pub fn format_rotated_secret_update_windows(data: &RotatedSecretUpdateOutput) -> String {
-    format_rotated_secret_update_aws(data)
+    format_rotated_secret_update_aerospike(data)
+}
+
+pub fn format_runtime_authority(data: &RawMessage) -> String {
+    format!("{:#?}", data)
 }
 
 pub fn format_set_item_state(data: &SetItemStateOutput) -> String {
@@ -4525,19 +5123,22 @@ pub fn format_set_role_rule(data: &SetRoleRuleOutput) -> String {
 pub fn format_share_item(data: &ShareItemOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.email_error {
-        let _ = writeln!(out, "Email Error: {v}");
+        let _ = writeln!(out, "Email Error: {v:?}");
     }
     if let Some(ref v) = data.items_error {
-        let _ = writeln!(out, "Items Error: {v}");
+        let _ = writeln!(out, "Items Error: {} items", v.len());
     }
     if let Some(ref v) = data.s_token {
         let _ = writeln!(out, "S Token: {v}");
     }
+    if let Some(ref v) = data.shared_token_id {
+        let _ = writeln!(out, "Shared Token Id: {v}");
+    }
     if let Some(ref v) = data.shared_users {
-        let _ = writeln!(out, "Shared Users: {v}");
+        let _ = writeln!(out, "Shared Users: {} items", v.len());
     }
     if let Some(ref v) = data.shared_users_full_info {
-        let _ = writeln!(out, "Shared Users Full Info: {v}");
+        let _ = writeln!(out, "Shared Users Full Info: {} items", v.len());
     }
     if let Some(ref v) = data.sharing_url {
         let _ = writeln!(out, "Sharing Url: {v}");
@@ -4634,7 +5235,7 @@ pub fn format_static_secret_sync(data: &SecretSyncOutput) -> String {
     out
 }
 
-pub fn format_target_create_artifactory(data: &TargetCreateOutput) -> String {
+pub fn format_target_create_generic_acme(data: &TargetCreateOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.target_id {
         let _ = writeln!(out, "Target Id: {v}");
@@ -4642,116 +5243,176 @@ pub fn format_target_create_artifactory(data: &TargetCreateOutput) -> String {
     out
 }
 
+pub fn format_target_create_aerospike(data: &TargetCreateOutput) -> String {
+    format_target_create_generic_acme(data)
+}
+
+pub fn format_target_create_ali_cloud(data: &TargetCreateOutput) -> String {
+    format_target_create_generic_acme(data)
+}
+
+pub fn format_target_create_anthropic(data: &TargetCreateOutput) -> String {
+    format_target_create_generic_acme(data)
+}
+
+pub fn format_target_create_artifactory(data: &TargetCreateOutput) -> String {
+    format_target_create_generic_acme(data)
+}
+
+pub fn format_target_create_atlassian(data: &TargetCreateOutput) -> String {
+    format_target_create_generic_acme(data)
+}
+
 pub fn format_target_create_aws(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_azure(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
+}
+
+pub fn format_target_create_bedrock(data: &TargetCreateOutput) -> String {
+    format_target_create_generic_acme(data)
+}
+
+pub fn format_target_create_cloudflare(data: &TargetCreateOutput) -> String {
+    format_target_create_generic_acme(data)
+}
+
+pub fn format_target_create_custom_dns(data: &TargetCreateOutput) -> String {
+    format_target_create_generic_acme(data)
+}
+
+pub fn format_target_create_custom_llm(data: &TargetCreateOutput) -> String {
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_db(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
+}
+
+pub fn format_target_create_digi_cert(data: &TargetCreateOutput) -> String {
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_dockerhub(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_eks(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
+}
+
+pub fn format_target_create_f5_big_ip(data: &TargetCreateOutput) -> String {
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_gcp(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_gemini(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_github(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_gitlab(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_gke(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_global_sign(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_global_sign_atlas(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_godaddy(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
+}
+
+pub fn format_target_create_google_trust(data: &TargetCreateOutput) -> String {
+    format_target_create_generic_acme(data)
+}
+
+pub fn format_target_create_grok(data: &TargetCreateOutput) -> String {
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_hashi_vault(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_k8s(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
+}
+
+pub fn format_target_create_keycloak(data: &TargetCreateOutput) -> String {
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_ldap(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_lets_encrypt(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_linked(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
+}
+
+pub fn format_target_create_okta(data: &TargetCreateOutput) -> String {
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_open_ai(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_ping(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_rabbit_mq(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_salesforce(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_sectigo(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_splunk(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_ssh(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_web(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_windows(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_create_zero_ssl(data: &TargetCreateOutput) -> String {
-    format_target_create_artifactory(data)
+    format_target_create_generic_acme(data)
 }
 
 pub fn format_target_delete(data: &TargetDeleteOutput) -> String {
@@ -4771,7 +5432,7 @@ pub fn format_target_list(data: &ListTargetsOutput) -> String {
     format_list_targets(data)
 }
 
-pub fn format_target_update_artifactory(data: &TargetUpdateOutput) -> String {
+pub fn format_target_update_generic_acme(data: &TargetUpdateOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.target_id {
         let _ = writeln!(out, "Target Id: {v}");
@@ -4779,112 +5440,172 @@ pub fn format_target_update_artifactory(data: &TargetUpdateOutput) -> String {
     out
 }
 
+pub fn format_target_update_aerospike(data: &TargetUpdateOutput) -> String {
+    format_target_update_generic_acme(data)
+}
+
+pub fn format_target_update_ali_cloud(data: &TargetUpdateOutput) -> String {
+    format_target_update_generic_acme(data)
+}
+
+pub fn format_target_update_anthropic(data: &TargetUpdateOutput) -> String {
+    format_target_update_generic_acme(data)
+}
+
+pub fn format_target_update_artifactory(data: &TargetUpdateOutput) -> String {
+    format_target_update_generic_acme(data)
+}
+
+pub fn format_target_update_atlassian(data: &TargetUpdateOutput) -> String {
+    format_target_update_generic_acme(data)
+}
+
 pub fn format_target_update_aws(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_azure(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
+}
+
+pub fn format_target_update_bedrock(data: &TargetUpdateOutput) -> String {
+    format_target_update_generic_acme(data)
+}
+
+pub fn format_target_update_cloudflare(data: &TargetUpdateOutput) -> String {
+    format_target_update_generic_acme(data)
+}
+
+pub fn format_target_update_custom_dns(data: &TargetUpdateOutput) -> String {
+    format_target_update_generic_acme(data)
+}
+
+pub fn format_target_update_custom_llm(data: &TargetUpdateOutput) -> String {
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_db(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
+}
+
+pub fn format_target_update_digi_cert(data: &TargetUpdateOutput) -> String {
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_dockerhub(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_eks(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
+}
+
+pub fn format_target_update_f5_big_ip(data: &TargetUpdateOutput) -> String {
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_gcp(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_gemini(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_github(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_gitlab(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_gke(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_global_sign(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_global_sign_atlas(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_godaddy(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
+}
+
+pub fn format_target_update_google_trust(data: &TargetUpdateOutput) -> String {
+    format_target_update_generic_acme(data)
+}
+
+pub fn format_target_update_grok(data: &TargetUpdateOutput) -> String {
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_hashi_vault(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_k8s(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
+}
+
+pub fn format_target_update_keycloak(data: &TargetUpdateOutput) -> String {
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_ldap(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_lets_encrypt(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_linked(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
+}
+
+pub fn format_target_update_okta(data: &TargetUpdateOutput) -> String {
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_open_ai(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_ping(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_rabbit_mq(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_salesforce(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_sectigo(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_ssh(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_web(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_windows(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_target_update_zero_ssl(data: &TargetUpdateOutput) -> String {
-    format_target_update_artifactory(data)
+    format_target_update_generic_acme(data)
 }
 
 pub fn format_tokenize(data: &TokenizeOutput) -> String {
@@ -4927,7 +5648,7 @@ pub fn format_uid_list_children(data: &UniversalIdentityDetails) -> String {
         let _ = writeln!(out, "Number Of Tokens: {v}");
     }
     if let Some(ref v) = data.root {
-        let _ = writeln!(out, "Root: {v}");
+        let _ = writeln!(out, "Root: {v:?}");
     }
     out
 }
@@ -4942,6 +5663,16 @@ pub fn format_uid_rotate_token(data: &UidRotateTokenOutput) -> String {
     if let Some(ref v) = data.token {
         let _ = writeln!(out, "Token: {v}");
     }
+    out
+}
+
+pub fn format_unlock_item(data: &UnlockItemOutput) -> String {
+    let mut out = String::with_capacity(512);
+    out
+}
+
+pub fn format_unlock_target(data: &UnlockTargetOutput) -> String {
+    let mut out = String::with_capacity(512);
     out
 }
 
@@ -5116,6 +5847,14 @@ pub fn format_update_event_forwarder(data: &UpdateEventForwarderOutput) -> Strin
     out
 }
 
+pub fn format_update_f5_big_ip_target(data: &UpdateF5BigIpTargetOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.target_id {
+        let _ = writeln!(out, "Target Id: {v}");
+    }
+    out
+}
+
 pub fn format_update_gcp_target(data: &UpdateGcpTargetOutput) -> String {
     let mut out = String::with_capacity(512);
     if let Some(ref v) = data.target_id {
@@ -5227,6 +5966,22 @@ pub fn format_update_linked_target(data: &UpdateLinkedTargetOutput) -> String {
     out
 }
 
+pub fn format_update_mcp_secret_bearer_token(data: &UpdateSecretValOutput) -> String {
+    let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.name {
+        let _ = writeln!(out, "Name: {v}");
+    }
+    out
+}
+
+pub fn format_update_mcp_secret_o_auth_auth_code(data: &UpdateSecretValOutput) -> String {
+    format_update_mcp_secret_bearer_token(data)
+}
+
+pub fn format_update_mcp_secret_o_auth_client_creds(data: &UpdateSecretValOutput) -> String {
+    format_update_mcp_secret_bearer_token(data)
+}
+
 pub fn format_update_oidc_app(data: &UpdateOidcAppOutput) -> String {
     let mut out = String::with_capacity(512);
     out
@@ -5290,11 +6045,7 @@ pub fn format_update_salesforce_target(data: &UpdateSalesforceTargetOutput) -> S
 }
 
 pub fn format_update_secret_val(data: &UpdateSecretValOutput) -> String {
-    let mut out = String::with_capacity(512);
-    if let Some(ref v) = data.name {
-        let _ = writeln!(out, "Name: {v}");
-    }
-    out
+    format_update_mcp_secret_bearer_token(data)
 }
 
 pub fn format_update_ssh_cert_issuer(data: &UpdateSshCertIssuerOutput) -> String {
@@ -5357,8 +6108,17 @@ pub fn format_upload_rsa(data: &UploadRsaOutput) -> String {
 
 pub fn format_usc_create(data: &UscCreateSecretOutput) -> String {
     let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.partial_failure {
+        let _ = writeln!(out, "Partial Failure: {v}");
+    }
     if let Some(ref v) = data.secret_id {
         let _ = writeln!(out, "Secret Id: {v}");
+    }
+    if let Some(ref v) = data.selected_environments {
+        let _ = writeln!(out, "Selected Environments: {v}");
+    }
+    if let Some(ref v) = data.selected_repositories {
+        let _ = writeln!(out, "Selected Repositories: {v}");
     }
     if let Some(ref v) = data.version_id {
         let _ = writeln!(out, "Version Id: {v}");
@@ -5376,17 +6136,23 @@ pub fn format_usc_delete(data: &UscDeleteSecretOutput) -> String {
 
 pub fn format_usc_get(data: &UscGetSecretOutput) -> String {
     let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.activation_date {
+        let _ = writeln!(out, "Activation Date: {v}");
+    }
     if let Some(ref v) = data.binary_value {
         let _ = writeln!(out, "Binary Value: {v}");
     }
     if let Some(ref v) = data.encryption_key {
         let _ = writeln!(out, "Encryption Key: {v}");
     }
+    if let Some(ref v) = data.expiration {
+        let _ = writeln!(out, "Expiration: {v}");
+    }
     if let Some(ref v) = data.id {
         let _ = writeln!(out, "Id: {v}");
     }
     if let Some(ref v) = data.metadata {
-        let _ = writeln!(out, "Metadata: {v}");
+        let _ = writeln!(out, "Metadata: {v:?}");
     }
     if let Some(ref v) = data.name {
         let _ = writeln!(out, "Name: {v}");
@@ -5394,13 +6160,28 @@ pub fn format_usc_get(data: &UscGetSecretOutput) -> String {
     if let Some(ref v) = data.value {
         let _ = writeln!(out, "Value: {v}");
     }
+    if let Some(ref v) = data.version_id {
+        let _ = writeln!(out, "Version Id: {v}");
+    }
+    if let Some(ref v) = data.version_ids {
+        let _ = writeln!(out, "Version Ids: {} items", v.len());
+    }
+    if let Some(ref v) = data.warnings {
+        let _ = writeln!(out, "Warnings: {} items", v.len());
+    }
     out
 }
 
 pub fn format_usc_list(data: &UscListSecretsOutput) -> String {
     let mut out = String::with_capacity(512);
+    if let Some(ref v) = data.next_token {
+        let _ = writeln!(out, "Next Token: {v}");
+    }
     if let Some(ref v) = data.secrets_list {
-        let _ = writeln!(out, "Secrets List: {v}");
+        let _ = writeln!(out, "Secrets List: {} items", v.len());
+    }
+    if let Some(ref v) = data.warnings {
+        let _ = writeln!(out, "Warnings: {} items", v.len());
     }
     out
 }

@@ -3,21 +3,13 @@ use crate::error::{AkeylessMcpError, Result};
 use cofre_secret::Secret;
 use std::sync::Arc;
 
-/// HTTP client for the akeyless-mcp API.
+/// HTTP client for the akeyless_mcp API.
 ///
 /// The purpose of this application is to provide access to Akeyless API.
 #[derive(Debug, Clone)]
 pub struct AkeylessMcpClient {
     inner: reqwest::Client,
     base_url: String,
-    /// The API key. A [`Secret`] rather than a `String` specifically
-    /// because this struct derives `Debug` and is embedded in another
-    /// struct that derives `Debug` — a `{:?}` anywhere up that chain
-    /// used to render the credential verbatim. `Secret` renders
-    /// `Secret(***)`.
-    ///
-    /// `Arc` so the struct stays `Clone`, which `rmcp`'s tool router
-    /// requires; `Secret` is deliberately not `Clone`.
     api_key: Arc<Secret>,
 }
 
@@ -122,6 +114,119 @@ impl AkeylessMcpClient {
         Self::handle_response(resp).await
     }
 
+    async fn delete_empty(&self, path: &str) -> Result<()> {
+        let resp = self
+            .inner
+            .delete(&self.url(path))
+            
+            .send()
+            .await
+            .map_err(AkeylessMcpError::Request)?;
+        Self::handle_empty_response(resp).await
+    }
+
+    async fn post_empty_no_response(&self, path: &str) -> Result<()> {
+        let resp = self
+            .inner
+            .post(&self.url(path))
+            
+            .send()
+            .await
+            .map_err(AkeylessMcpError::Request)?;
+        Self::handle_empty_response(resp).await
+    }
+
+    async fn post_no_response<B: serde::Serialize>(
+        &self,
+        path: &str,
+        body: &B,
+    ) -> Result<()> {
+        let resp = self
+            .inner
+            .post(&self.url(path))
+            
+            .json(body)
+            .send()
+            .await
+            .map_err(AkeylessMcpError::Request)?;
+        Self::handle_empty_response(resp).await
+    }
+
+    async fn put_no_response<B: serde::Serialize>(
+        &self,
+        path: &str,
+        body: &B,
+    ) -> Result<()> {
+        let resp = self
+            .inner
+            .put(&self.url(path))
+            
+            .json(body)
+            .send()
+            .await
+            .map_err(AkeylessMcpError::Request)?;
+        Self::handle_empty_response(resp).await
+    }
+
+    async fn patch_no_response<B: serde::Serialize>(
+        &self,
+        path: &str,
+        body: &B,
+    ) -> Result<()> {
+        let resp = self
+            .inner
+            .patch(&self.url(path))
+            
+            .json(body)
+            .send()
+            .await
+            .map_err(AkeylessMcpError::Request)?;
+        Self::handle_empty_response(resp).await
+    }
+
+    async fn delete_with_body<B: serde::Serialize, T: serde::de::DeserializeOwned>(
+        &self,
+        path: &str,
+        body: &B,
+    ) -> Result<T> {
+        let resp = self
+            .inner
+            .delete(&self.url(path))
+            
+            .json(body)
+            .send()
+            .await
+            .map_err(AkeylessMcpError::Request)?;
+        Self::handle_response(resp).await
+    }
+
+    async fn delete_with_body_no_response<B: serde::Serialize>(
+        &self,
+        path: &str,
+        body: &B,
+    ) -> Result<()> {
+        let resp = self
+            .inner
+            .delete(&self.url(path))
+            
+            .json(body)
+            .send()
+            .await
+            .map_err(AkeylessMcpError::Request)?;
+        Self::handle_empty_response(resp).await
+    }
+
+    async fn get_empty(&self, path: &str) -> Result<()> {
+        let resp = self
+            .inner
+            .get(&self.url(path))
+            
+            .send()
+            .await
+            .map_err(AkeylessMcpError::Request)?;
+        Self::handle_empty_response(resp).await
+    }
+
     async fn handle_response<T: serde::de::DeserializeOwned>(
         resp: reqwest::Response,
     ) -> Result<T> {
@@ -132,6 +237,17 @@ impl AkeylessMcpClient {
         }
         let text = resp.text().await.map_err(AkeylessMcpError::Request)?;
         serde_json::from_str(&text).map_err(AkeylessMcpError::Json)
+    }
+
+    async fn handle_empty_response(
+        resp: reqwest::Response,
+    ) -> Result<()> {
+        let status = resp.status().as_u16();
+        if !resp.status().is_success() {
+            let body = resp.text().await.unwrap_or_default();
+            return Err(AkeylessMcpError::Api { status, body });
+        }
+        Ok(())
     }
 
     // -- Public API methods --
@@ -172,7 +288,7 @@ impl AkeylessMcpClient {
     pub async fn account_custom_field_list(
         &self,
         req: &AccountCustomFieldList,
-    ) -> Result<AccountCustomFieldListOutput> {
+    ) -> Result<ListAccountCustomFieldOutput> {
         self.post("/account-custom-field-list", req).await
     }
 
@@ -184,6 +300,30 @@ impl AkeylessMcpClient {
         req: &AccountCustomFieldUpdate,
     ) -> Result<AccountCustomFieldUpdateOutput> {
         self.post("/account-custom-field-update", req).await
+    }
+
+    /// POST /ai-connector-add
+    pub async fn ai_connector_add(
+        &self,
+        req: &AiConnectorAdd,
+    ) -> Result<AiConnectorOutput> {
+        self.post("/ai-connector-add", req).await
+    }
+
+    /// POST /ai-connector-list
+    pub async fn ai_connector_list(
+        &self,
+        req: &AiConnectorList,
+    ) -> Result<ListItemsInPathOutput> {
+        self.post("/ai-connector-list", req).await
+    }
+
+    /// POST /ai-connector-remove
+    pub async fn ai_connector_remove(
+        &self,
+        req: &AiConnectorRemove,
+    ) -> Result<AiConnectorOutput> {
+        self.post("/ai-connector-remove", req).await
     }
 
     /// POST /alias-details
@@ -216,6 +356,14 @@ impl AkeylessMcpClient {
         req: &Auth,
     ) -> Result<AuthOutput> {
         self.post("/auth", req).await
+    }
+
+    /// POST /auth-method-create-alicloud
+    pub async fn auth_method_create_ali_cloud(
+        &self,
+        req: &AuthMethodCreateAliCloud,
+    ) -> Result<AuthMethodCreateOutput> {
+        self.post("/auth-method-create-alicloud", req).await
     }
 
     /// POST /auth-method-create-api-key
@@ -354,6 +502,14 @@ impl AkeylessMcpClient {
         self.post("/auth-method-list", req).await
     }
 
+    /// POST /auth-method-update-alicloud
+    pub async fn auth_method_update_ali_cloud(
+        &self,
+        req: &AuthMethodUpdateAliCloud,
+    ) -> Result<AuthMethodUpdateOutput> {
+        self.post("/auth-method-update-alicloud", req).await
+    }
+
     /// POST /auth-method-update-api-key
     pub async fn auth_method_update_api_key(
         &self,
@@ -488,6 +644,14 @@ impl AkeylessMcpClient {
         req: &ChangeAdminAccountPassword,
     ) -> Result<serde_json::Value> {
         self.post("/change-admin-account-password", req).await
+    }
+
+    /// POST /client-event
+    pub async fn client_event(
+        &self,
+        req: &ClientEvent,
+    ) -> Result<ClientEventOutput> {
+        self.post("/client-event", req).await
     }
 
     /// POST /configure
@@ -714,6 +878,14 @@ impl AkeylessMcpClient {
         self.post("/create-event-forwarder", req).await
     }
 
+    /// POST /create-f5-big-ip-target
+    pub async fn create_f5_big_ip_target(
+        &self,
+        req: &CreateF5BigIpTarget,
+    ) -> Result<CreateF5BigIpTargetOutput> {
+        self.post("/create-f5-big-ip-target", req).await
+    }
+
     /// POST /create-gcp-target
     pub async fn create_gcp_target(
         &self,
@@ -816,6 +988,30 @@ impl AkeylessMcpClient {
         req: &CreateLinkedTarget,
     ) -> Result<CreateLinkedTargetOutput> {
         self.post("/create-linked-target", req).await
+    }
+
+    /// POST /create-mcp-secret-bearer-token
+    pub async fn create_mcp_secret_bearer_token(
+        &self,
+        req: &CreateMcpSecretBearerToken,
+    ) -> Result<CreateSecretOutput> {
+        self.post("/create-mcp-secret-bearer-token", req).await
+    }
+
+    /// POST /create-mcp-secret-oauth-authorization-code
+    pub async fn create_mcp_secret_o_auth_auth_code(
+        &self,
+        req: &CreateMcpSecretOAuthAuthCode,
+    ) -> Result<CreateSecretOutput> {
+        self.post("/create-mcp-secret-oauth-authorization-code", req).await
+    }
+
+    /// POST /create-mcp-secret-oauth-client-credentials
+    pub async fn create_mcp_secret_o_auth_client_creds(
+        &self,
+        req: &CreateMcpSecretOAuthClientCreds,
+    ) -> Result<CreateSecretOutput> {
+        self.post("/create-mcp-secret-oauth-client-credentials", req).await
     }
 
     /// POST /create-oidc-app
@@ -1170,6 +1366,22 @@ impl AkeylessMcpClient {
         self.post("/detokenize-batch", req).await
     }
 
+    /// POST /dynamic-secret-create-aerospike
+    pub async fn dynamic_secret_create_aerospike(
+        &self,
+        req: &DynamicSecretCreateAerospike,
+    ) -> Result<DynamicSecretCreateOutput> {
+        self.post("/dynamic-secret-create-aerospike", req).await
+    }
+
+    /// POST /dynamic-secret-create-alicloud
+    pub async fn dynamic_secret_create_ali_cloud(
+        &self,
+        req: &DynamicSecretCreateAliCloud,
+    ) -> Result<DynamicSecretCreateOutput> {
+        self.post("/dynamic-secret-create-alicloud", req).await
+    }
+
     /// POST /dynamic-secret-create-artifactory
     pub async fn dynamic_secret_create_artifactory(
         &self,
@@ -1322,12 +1534,12 @@ impl AkeylessMcpClient {
         self.post("/dynamic-secret-create-openai", req).await
     }
 
-    /// POST /dynamic-secret-create-oracle
+    /// POST /dynamic-secret-create-oracledb
     pub async fn dynamic_secret_create_oracle_db(
         &self,
         req: &DynamicSecretCreateOracleDb,
     ) -> Result<DynamicSecretCreateOutput> {
-        self.post("/dynamic-secret-create-oracle", req).await
+        self.post("/dynamic-secret-create-oracledb", req).await
     }
 
     /// POST /dynamic-secret-create-ping
@@ -1426,14 +1638,6 @@ impl AkeylessMcpClient {
         self.post("/dynamic-secret-list", req).await
     }
 
-    /// POST /dynamic-secret-tmp-creds-Get
-    pub async fn dynamic_secret_tmp_creds_get(
-        &self,
-        req: &DynamicSecretTmpCredsGet,
-    ) -> Result<Vec<TmpUserData>> {
-        self.post("/dynamic-secret-tmp-creds-Get", req).await
-    }
-
     /// POST /dynamic-secret-tmp-creds-delete
     pub async fn dynamic_secret_tmp_creds_delete(
         &self,
@@ -1442,12 +1646,36 @@ impl AkeylessMcpClient {
         self.post("/dynamic-secret-tmp-creds-delete", req).await
     }
 
+    /// POST /dynamic-secret-tmp-creds-get
+    pub async fn dynamic_secret_tmp_creds_get(
+        &self,
+        req: &DynamicSecretTmpCredsGet,
+    ) -> Result<Vec<TmpUserData>> {
+        self.post("/dynamic-secret-tmp-creds-get", req).await
+    }
+
     /// POST /dynamic-secret-tmp-creds-update
     pub async fn dynamic_secret_tmp_creds_update(
         &self,
         req: &DynamicSecretTmpCredsUpdate,
     ) -> Result<JsonError> {
         self.post("/dynamic-secret-tmp-creds-update", req).await
+    }
+
+    /// POST /dynamic-secret-update-aerospike
+    pub async fn dynamic_secret_update_aerospike(
+        &self,
+        req: &DynamicSecretUpdateAerospike,
+    ) -> Result<DynamicSecretUpdateOutput> {
+        self.post("/dynamic-secret-update-aerospike", req).await
+    }
+
+    /// POST /dynamic-secret-update-alicloud
+    pub async fn dynamic_secret_update_ali_cloud(
+        &self,
+        req: &DynamicSecretUpdateAliCloud,
+    ) -> Result<DynamicSecretUpdateOutput> {
+        self.post("/dynamic-secret-update-alicloud", req).await
     }
 
     /// POST /dynamic-secret-update-artifactory
@@ -1546,12 +1774,12 @@ impl AkeylessMcpClient {
         self.post("/dynamic-secret-update-google-workspace", req).await
     }
 
-    /// POST /dynamic-secret-update-hana
+    /// POST /dynamic-secret-update-hanadb
     pub async fn dynamic_secret_update_hana_db(
         &self,
         req: &DynamicSecretUpdateHanaDb,
     ) -> Result<DynamicSecretUpdateOutput> {
-        self.post("/dynamic-secret-update-hana", req).await
+        self.post("/dynamic-secret-update-hanadb", req).await
     }
 
     /// POST /dynamic-secret-update-k8s
@@ -1570,12 +1798,12 @@ impl AkeylessMcpClient {
         self.post("/dynamic-secret-update-ldap", req).await
     }
 
-    /// POST /dynamic-secret-update-mongo
+    /// POST /dynamic-secret-update-mongodb
     pub async fn dynamic_secret_update_mongo_db(
         &self,
         req: &DynamicSecretUpdateMongoDb,
     ) -> Result<DynamicSecretUpdateOutput> {
-        self.post("/dynamic-secret-update-mongo", req).await
+        self.post("/dynamic-secret-update-mongodb", req).await
     }
 
     /// POST /dynamic-secret-update-mssql
@@ -1602,12 +1830,12 @@ impl AkeylessMcpClient {
         self.post("/dynamic-secret-update-openai", req).await
     }
 
-    /// POST /dynamic-secret-update-oracle
+    /// POST /dynamic-secret-update-oracledb
     pub async fn dynamic_secret_update_oracle_db(
         &self,
         req: &DynamicSecretUpdateOracleDb,
     ) -> Result<DynamicSecretUpdateOutput> {
-        self.post("/dynamic-secret-update-oracle", req).await
+        self.post("/dynamic-secret-update-oracledb", req).await
     }
 
     /// POST /dynamic-secret-update-ping
@@ -1874,12 +2102,36 @@ impl AkeylessMcpClient {
         self.post("/folder-delete", req).await
     }
 
+    /// POST /folder-delete-sync
+    pub async fn folder_delete_sync(
+        &self,
+        req: &FolderDeleteSync,
+    ) -> Result<FolderDeleteSyncOutput> {
+        self.post("/folder-delete-sync", req).await
+    }
+
     /// POST /folder-get
     pub async fn folder_get(
         &self,
         req: &FolderGet,
     ) -> Result<FolderGetOutput> {
         self.post("/folder-get", req).await
+    }
+
+    /// POST /folder-sync
+    pub async fn folder_sync(
+        &self,
+        req: &FolderSync,
+    ) -> Result<FolderSyncOutput> {
+        self.post("/folder-sync", req).await
+    }
+
+    /// POST /folder-sync-all
+    pub async fn folder_sync_all(
+        &self,
+        req: &FolderSyncAll,
+    ) -> Result<FolderSyncAllOutput> {
+        self.post("/folder-sync-all", req).await
     }
 
     /// POST /folder-update
@@ -2850,6 +3102,14 @@ impl AkeylessMcpClient {
         self.post("/generate-csr", req).await
     }
 
+    /// POST /generate-intermediate-ca
+    pub async fn generate_intermediate_ca(
+        &self,
+        req: &GenerateIntermediateCa,
+    ) -> Result<GenerateIntermediateCaOutput> {
+        self.post("/generate-intermediate-ca", req).await
+    }
+
     /// POST /get-account-logo
     pub async fn get_account_logo(
         &self,
@@ -2961,6 +3221,14 @@ impl AkeylessMcpClient {
         self.post("/get-rsa-public", req).await
     }
 
+    /// POST /get-scim-status
+    pub async fn get_scim_status(
+        &self,
+        req: &GetScimStatus,
+    ) -> Result<ScimStatus> {
+        self.post("/get-scim-status", req).await
+    }
+
     /// POST /get-secret-value
     pub async fn get_secret_value(
         &self,
@@ -3033,6 +3301,14 @@ impl AkeylessMcpClient {
         self.post("/kmip-client-set-rule", req).await
     }
 
+    /// POST /kmip-client-update
+    pub async fn kmip_client_update(
+        &self,
+        req: &KmipClientUpdate,
+    ) -> Result<KmipClientUpdateOutput> {
+        self.post("/kmip-client-update", req).await
+    }
+
     /// POST /kmip-create-client
     pub async fn kmip_create_client(
         &self,
@@ -3062,7 +3338,15 @@ impl AkeylessMcpClient {
         &self,
         req: &KmipDeleteServer,
     ) -> Result<KmipDeleteServerOutput> {
-        self.delete("/kmip-delete-environment", req).await
+        self.delete_with_body("/kmip-delete-environment", req).await
+    }
+
+    /// POST /kmip-get-ca-bundle
+    pub async fn kmip_get_ca_bundle(
+        &self,
+        req: &KmipGetCaBundle,
+    ) -> Result<KmipGetCaBundleOutput> {
+        self.post("/kmip-get-ca-bundle", req).await
     }
 
     /// POST /kmip-get-client
@@ -3081,6 +3365,14 @@ impl AkeylessMcpClient {
         self.post("/kmip-get-environment", req).await
     }
 
+    /// POST /kmip-list-cas
+    pub async fn kmip_list_c_as(
+        &self,
+        req: &KmipListCAs,
+    ) -> Result<KmipListCAsOutput> {
+        self.post("/kmip-list-cas", req).await
+    }
+
     /// POST /kmip-list-clients
     pub async fn kmip_list_clients(
         &self,
@@ -3097,12 +3389,12 @@ impl AkeylessMcpClient {
         self.post("/kmip-move-environment", req).await
     }
 
-    /// POST /kmip-renew-client
+    /// POST /kmip-renew-client-certificate
     pub async fn kmip_renew_client_certificate(
         &self,
         req: &KmipRenewClientCertificate,
     ) -> Result<KmipRenewClientCertificateOutput> {
-        self.post("/kmip-renew-client", req).await
+        self.post("/kmip-renew-client-certificate", req).await
     }
 
     /// POST /kmip-renew-environment
@@ -3113,12 +3405,36 @@ impl AkeylessMcpClient {
         self.post("/kmip-renew-environment", req).await
     }
 
+    /// POST /kmip-rotate-ca
+    pub async fn kmip_rotate_ca(
+        &self,
+        req: &KmipRotateCa,
+    ) -> Result<KmipRotateCaOutput> {
+        self.post("/kmip-rotate-ca", req).await
+    }
+
+    /// POST /kmip-server-update
+    pub async fn kmip_server_update(
+        &self,
+        req: &KmipServerUpdate,
+    ) -> Result<KmipServerUpdateOutput> {
+        self.post("/kmip-server-update", req).await
+    }
+
     /// POST /kmip-set-environment-state
     pub async fn kmip_set_server_state(
         &self,
         req: &KmipSetServerState,
     ) -> Result<KmipSetServerStateOutput> {
         self.post("/kmip-set-environment-state", req).await
+    }
+
+    /// POST /kmip-sunset-ca
+    pub async fn kmip_sunset_ca(
+        &self,
+        req: &KmipSunsetCa,
+    ) -> Result<KmipSunsetCaOutput> {
+        self.post("/kmip-sunset-ca", req).await
     }
 
     /// POST /kubeconfig-generate
@@ -3193,6 +3509,8 @@ impl AkeylessMcpClient {
     }
 
     /// POST /list-sra-sessions
+    ///
+    /// Lists SRA sessions.
     pub async fn list_sra_sessions(
         &self,
         req: &ListSraSessions,
@@ -3206,6 +3524,22 @@ impl AkeylessMcpClient {
         req: &ListTargets,
     ) -> Result<ListTargetsOutput> {
         self.post("/list-targets", req).await
+    }
+
+    /// POST /lock-item
+    pub async fn lock_item(
+        &self,
+        req: &LockItem,
+    ) -> Result<LockItemOutput> {
+        self.post("/lock-item", req).await
+    }
+
+    /// POST /lock-target
+    pub async fn lock_target(
+        &self,
+        req: &LockTarget,
+    ) -> Result<LockTargetOutput> {
+        self.post("/lock-target", req).await
     }
 
     /// POST /move-objects
@@ -3351,6 +3685,22 @@ impl AkeylessMcpClient {
         self.post("/rotate-oidc-client-secret", req).await
     }
 
+    /// POST /rotated-secret-create-aerospike
+    pub async fn rotated_secret_create_aerospike(
+        &self,
+        req: &RotatedSecretCreateAerospike,
+    ) -> Result<RotatedSecretCreateOutput> {
+        self.post("/rotated-secret-create-aerospike", req).await
+    }
+
+    /// POST /rotated-secret-create-alicloud
+    pub async fn rotated_secret_create_ali_cloud(
+        &self,
+        req: &RotatedSecretCreateAliCloud,
+    ) -> Result<RotatedSecretCreateOutput> {
+        self.post("/rotated-secret-create-alicloud", req).await
+    }
+
     /// POST /rotated-secret-create-aws
     pub async fn rotated_secret_create_aws(
         &self,
@@ -3391,6 +3741,14 @@ impl AkeylessMcpClient {
         self.post("/rotated-secret-create-dockerhub", req).await
     }
 
+    /// POST /rotated-secret-create-f5-big-ip
+    pub async fn rotated_secret_create_f5_big_ip(
+        &self,
+        req: &RotatedSecretCreateF5BigIp,
+    ) -> Result<RotatedSecretCreateOutput> {
+        self.post("/rotated-secret-create-f5-big-ip", req).await
+    }
+
     /// POST /rotated-secret-create-gcp
     pub async fn rotated_secret_create_gcp(
         &self,
@@ -3405,6 +3763,14 @@ impl AkeylessMcpClient {
         req: &RotatedSecretCreateHanadb,
     ) -> Result<RotatedSecretCreateOutput> {
         self.post("/rotated-secret-create-hanadb", req).await
+    }
+
+    /// POST /rotated-secret-create-hashi-vault
+    pub async fn rotated_secret_create_hashi_vault(
+        &self,
+        req: &RotatedSecretCreateHashiVault,
+    ) -> Result<RotatedSecretCreateOutput> {
+        self.post("/rotated-secret-create-hashi-vault", req).await
     }
 
     /// POST /rotated-secret-create-ldap
@@ -3437,6 +3803,14 @@ impl AkeylessMcpClient {
         req: &RotatedSecretCreateMysql,
     ) -> Result<RotatedSecretCreateOutput> {
         self.post("/rotated-secret-create-mysql", req).await
+    }
+
+    /// POST /rotated-secret-create-okta
+    pub async fn rotated_secret_create_okta(
+        &self,
+        req: &RotatedSecretCreateOkta,
+    ) -> Result<RotatedSecretCreateOutput> {
+        self.post("/rotated-secret-create-okta", req).await
     }
 
     /// POST /rotated-secret-create-openai
@@ -3543,12 +3917,60 @@ impl AkeylessMcpClient {
         self.post("/rotated-secret-list", req).await
     }
 
+    /// POST /rotated-secret-provision-create
+    pub async fn rotated_secret_provision_create(
+        &self,
+        req: &RotatedSecretProvisionCreate,
+    ) -> Result<RotatedSecretProvisionAssocOutput> {
+        self.post("/rotated-secret-provision-create", req).await
+    }
+
+    /// POST /rotated-secret-provision-delete
+    pub async fn rotated_secret_provision_delete(
+        &self,
+        req: &RotatedSecretProvisionDelete,
+    ) -> Result<RotatedSecretProvisionAssocOutput> {
+        self.post("/rotated-secret-provision-delete", req).await
+    }
+
+    /// POST /rotated-secret-provision-push
+    pub async fn rotated_secret_provision_push(
+        &self,
+        req: &RotatedSecretProvisionPush,
+    ) -> Result<ProvisionSshRotatedSecretOutput> {
+        self.post("/rotated-secret-provision-push", req).await
+    }
+
+    /// POST /rotated-secret-provision-update
+    pub async fn rotated_secret_provision_update(
+        &self,
+        req: &RotatedSecretProvisionUpdate,
+    ) -> Result<RotatedSecretProvisionAssocOutput> {
+        self.post("/rotated-secret-provision-update", req).await
+    }
+
     /// POST /rotated-secret-sync
     pub async fn rotated_secret_sync(
         &self,
         req: &RotatedSecretSync,
     ) -> Result<RotatedSecretSyncOutput> {
         self.post("/rotated-secret-sync", req).await
+    }
+
+    /// POST /rotated-secret-update-aerospike
+    pub async fn rotated_secret_update_aerospike(
+        &self,
+        req: &RotatedSecretUpdateAerospike,
+    ) -> Result<RotatedSecretUpdateOutput> {
+        self.post("/rotated-secret-update-aerospike", req).await
+    }
+
+    /// POST /rotated-secret-update-alicloud
+    pub async fn rotated_secret_update_ali_cloud(
+        &self,
+        req: &RotatedSecretUpdateAliCloud,
+    ) -> Result<RotatedSecretUpdateOutput> {
+        self.post("/rotated-secret-update-alicloud", req).await
     }
 
     /// POST /rotated-secret-update-aws
@@ -3607,6 +4029,14 @@ impl AkeylessMcpClient {
         self.post("/rotated-secret-update-hanadb", req).await
     }
 
+    /// POST /rotated-secret-update-hashi-vault
+    pub async fn rotated_secret_update_hashi_vault(
+        &self,
+        req: &RotatedSecretUpdateHashiVault,
+    ) -> Result<RotatedSecretUpdateOutput> {
+        self.post("/rotated-secret-update-hashi-vault", req).await
+    }
+
     /// POST /rotated-secret-update-ldap
     pub async fn rotated_secret_update_ldap(
         &self,
@@ -3637,6 +4067,14 @@ impl AkeylessMcpClient {
         req: &RotatedSecretUpdateMysql,
     ) -> Result<RotatedSecretUpdateOutput> {
         self.post("/rotated-secret-update-mysql", req).await
+    }
+
+    /// POST /rotated-secret-update-okta
+    pub async fn rotated_secret_update_okta(
+        &self,
+        req: &RotatedSecretUpdateOkta,
+    ) -> Result<RotatedSecretUpdateOutput> {
+        self.post("/rotated-secret-update-okta", req).await
     }
 
     /// POST /rotated-secret-update-openai
@@ -3709,6 +4147,14 @@ impl AkeylessMcpClient {
         req: &RotatedSecretUpdateWindows,
     ) -> Result<RotatedSecretUpdateOutput> {
         self.post("/rotated-secret-update-windows", req).await
+    }
+
+    /// POST /runtime-authority
+    pub async fn runtime_authority(
+        &self,
+        req: &RuntimeAuthorityCommand,
+    ) -> Result<RawMessage> {
+        self.post("/runtime-authority", req).await
     }
 
     /// POST /set-item-state
@@ -3815,12 +4261,52 @@ impl AkeylessMcpClient {
         self.post("/static-secret-sync", req).await
     }
 
+    /// POST /target-create-acme
+    pub async fn target_create_generic_acme(
+        &self,
+        req: &TargetCreateGenericAcme,
+    ) -> Result<TargetCreateOutput> {
+        self.post("/target-create-acme", req).await
+    }
+
+    /// POST /target-create-aerospike
+    pub async fn target_create_aerospike(
+        &self,
+        req: &TargetCreateAerospike,
+    ) -> Result<TargetCreateOutput> {
+        self.post("/target-create-aerospike", req).await
+    }
+
+    /// POST /target-create-alicloud
+    pub async fn target_create_ali_cloud(
+        &self,
+        req: &TargetCreateAliCloud,
+    ) -> Result<TargetCreateOutput> {
+        self.post("/target-create-alicloud", req).await
+    }
+
+    /// POST /target-create-anthropic
+    pub async fn target_create_anthropic(
+        &self,
+        req: &TargetCreateAnthropic,
+    ) -> Result<TargetCreateOutput> {
+        self.post("/target-create-anthropic", req).await
+    }
+
     /// POST /target-create-artifactory
     pub async fn target_create_artifactory(
         &self,
         req: &TargetCreateArtifactory,
     ) -> Result<TargetCreateOutput> {
         self.post("/target-create-artifactory", req).await
+    }
+
+    /// POST /target-create-atlassian
+    pub async fn target_create_atlassian(
+        &self,
+        req: &TargetCreateAtlassian,
+    ) -> Result<TargetCreateOutput> {
+        self.post("/target-create-atlassian", req).await
     }
 
     /// POST /target-create-aws
@@ -3839,12 +4325,52 @@ impl AkeylessMcpClient {
         self.post("/target-create-azure", req).await
     }
 
+    /// POST /target-create-bedrock
+    pub async fn target_create_bedrock(
+        &self,
+        req: &TargetCreateBedrock,
+    ) -> Result<TargetCreateOutput> {
+        self.post("/target-create-bedrock", req).await
+    }
+
+    /// POST /target-create-cloudflare
+    pub async fn target_create_cloudflare(
+        &self,
+        req: &TargetCreateCloudflare,
+    ) -> Result<TargetCreateOutput> {
+        self.post("/target-create-cloudflare", req).await
+    }
+
+    /// POST /target-create-custom-dns
+    pub async fn target_create_custom_dns(
+        &self,
+        req: &TargetCreateCustomDns,
+    ) -> Result<TargetCreateOutput> {
+        self.post("/target-create-custom-dns", req).await
+    }
+
+    /// POST /target-create-custom-llm
+    pub async fn target_create_custom_llm(
+        &self,
+        req: &TargetCreateCustomLlm,
+    ) -> Result<TargetCreateOutput> {
+        self.post("/target-create-custom-llm", req).await
+    }
+
     /// POST /target-create-db
     pub async fn target_create_db(
         &self,
         req: &TargetCreateDb,
     ) -> Result<TargetCreateOutput> {
         self.post("/target-create-db", req).await
+    }
+
+    /// POST /target-create-digicert
+    pub async fn target_create_digi_cert(
+        &self,
+        req: &TargetCreateDigiCert,
+    ) -> Result<TargetCreateOutput> {
+        self.post("/target-create-digicert", req).await
     }
 
     /// POST /target-create-dockerhub
@@ -3861,6 +4387,14 @@ impl AkeylessMcpClient {
         req: &TargetCreateEks,
     ) -> Result<TargetCreateOutput> {
         self.post("/target-create-eks", req).await
+    }
+
+    /// POST /target-create-f5-big-ip
+    pub async fn target_create_f5_big_ip(
+        &self,
+        req: &TargetCreateF5BigIp,
+    ) -> Result<TargetCreateOutput> {
+        self.post("/target-create-f5-big-ip", req).await
     }
 
     /// POST /target-create-gcp
@@ -3927,6 +4461,22 @@ impl AkeylessMcpClient {
         self.post("/target-create-godaddy", req).await
     }
 
+    /// POST /target-create-google-trust
+    pub async fn target_create_google_trust(
+        &self,
+        req: &TargetCreateGoogleTrust,
+    ) -> Result<TargetCreateOutput> {
+        self.post("/target-create-google-trust", req).await
+    }
+
+    /// POST /target-create-grok
+    pub async fn target_create_grok(
+        &self,
+        req: &TargetCreateGrok,
+    ) -> Result<TargetCreateOutput> {
+        self.post("/target-create-grok", req).await
+    }
+
     /// POST /target-create-hashi-vault
     pub async fn target_create_hashi_vault(
         &self,
@@ -3941,6 +4491,14 @@ impl AkeylessMcpClient {
         req: &TargetCreateK8s,
     ) -> Result<TargetCreateOutput> {
         self.post("/target-create-k8s", req).await
+    }
+
+    /// POST /target-create-keycloak
+    pub async fn target_create_keycloak(
+        &self,
+        req: &TargetCreateKeycloak,
+    ) -> Result<TargetCreateOutput> {
+        self.post("/target-create-keycloak", req).await
     }
 
     /// POST /target-create-ldap
@@ -3965,6 +4523,14 @@ impl AkeylessMcpClient {
         req: &TargetCreateLinked,
     ) -> Result<TargetCreateOutput> {
         self.post("/target-create-linked", req).await
+    }
+
+    /// POST /target-create-okta
+    pub async fn target_create_okta(
+        &self,
+        req: &TargetCreateOkta,
+    ) -> Result<TargetCreateOutput> {
+        self.post("/target-create-okta", req).await
     }
 
     /// POST /target-create-openai
@@ -4079,12 +4645,52 @@ impl AkeylessMcpClient {
         self.post("/target-list", req).await
     }
 
+    /// POST /target-update-acme
+    pub async fn target_update_generic_acme(
+        &self,
+        req: &TargetUpdateGenericAcme,
+    ) -> Result<TargetUpdateOutput> {
+        self.post("/target-update-acme", req).await
+    }
+
+    /// POST /target-update-aerospike
+    pub async fn target_update_aerospike(
+        &self,
+        req: &TargetUpdateAerospike,
+    ) -> Result<TargetUpdateOutput> {
+        self.post("/target-update-aerospike", req).await
+    }
+
+    /// POST /target-update-alicloud
+    pub async fn target_update_ali_cloud(
+        &self,
+        req: &TargetUpdateAliCloud,
+    ) -> Result<TargetUpdateOutput> {
+        self.post("/target-update-alicloud", req).await
+    }
+
+    /// POST /target-update-anthropic
+    pub async fn target_update_anthropic(
+        &self,
+        req: &TargetUpdateAnthropic,
+    ) -> Result<TargetUpdateOutput> {
+        self.post("/target-update-anthropic", req).await
+    }
+
     /// POST /target-update-artifactory
     pub async fn target_update_artifactory(
         &self,
         req: &TargetUpdateArtifactory,
     ) -> Result<TargetUpdateOutput> {
         self.post("/target-update-artifactory", req).await
+    }
+
+    /// POST /target-update-atlassian
+    pub async fn target_update_atlassian(
+        &self,
+        req: &TargetUpdateAtlassian,
+    ) -> Result<TargetUpdateOutput> {
+        self.post("/target-update-atlassian", req).await
     }
 
     /// POST /target-update-aws
@@ -4103,12 +4709,52 @@ impl AkeylessMcpClient {
         self.post("/target-update-azure", req).await
     }
 
+    /// POST /target-update-bedrock
+    pub async fn target_update_bedrock(
+        &self,
+        req: &TargetUpdateBedrock,
+    ) -> Result<TargetUpdateOutput> {
+        self.post("/target-update-bedrock", req).await
+    }
+
+    /// POST /target-update-cloudflare
+    pub async fn target_update_cloudflare(
+        &self,
+        req: &TargetUpdateCloudflare,
+    ) -> Result<TargetUpdateOutput> {
+        self.post("/target-update-cloudflare", req).await
+    }
+
+    /// POST /target-update-custom-dns
+    pub async fn target_update_custom_dns(
+        &self,
+        req: &TargetUpdateCustomDns,
+    ) -> Result<TargetUpdateOutput> {
+        self.post("/target-update-custom-dns", req).await
+    }
+
+    /// POST /target-update-custom-llm
+    pub async fn target_update_custom_llm(
+        &self,
+        req: &TargetUpdateCustomLlm,
+    ) -> Result<TargetUpdateOutput> {
+        self.post("/target-update-custom-llm", req).await
+    }
+
     /// POST /target-update-db
     pub async fn target_update_db(
         &self,
         req: &TargetUpdateDb,
     ) -> Result<TargetUpdateOutput> {
         self.post("/target-update-db", req).await
+    }
+
+    /// POST /target-update-digicert
+    pub async fn target_update_digi_cert(
+        &self,
+        req: &TargetUpdateDigiCert,
+    ) -> Result<TargetUpdateOutput> {
+        self.post("/target-update-digicert", req).await
     }
 
     /// POST /target-update-dockerhub
@@ -4125,6 +4771,14 @@ impl AkeylessMcpClient {
         req: &TargetUpdateEks,
     ) -> Result<TargetUpdateOutput> {
         self.post("/target-update-eks", req).await
+    }
+
+    /// POST /target-update-f5-big-ip
+    pub async fn target_update_f5_big_ip(
+        &self,
+        req: &TargetUpdateF5BigIp,
+    ) -> Result<TargetUpdateOutput> {
+        self.post("/target-update-f5-big-ip", req).await
     }
 
     /// POST /target-update-gcp
@@ -4191,6 +4845,22 @@ impl AkeylessMcpClient {
         self.post("/target-update-godaddy", req).await
     }
 
+    /// POST /target-update-google-trust
+    pub async fn target_update_google_trust(
+        &self,
+        req: &TargetUpdateGoogleTrust,
+    ) -> Result<TargetUpdateOutput> {
+        self.post("/target-update-google-trust", req).await
+    }
+
+    /// POST /target-update-grok
+    pub async fn target_update_grok(
+        &self,
+        req: &TargetUpdateGrok,
+    ) -> Result<TargetUpdateOutput> {
+        self.post("/target-update-grok", req).await
+    }
+
     /// POST /target-update-hashi-vault
     pub async fn target_update_hashi_vault(
         &self,
@@ -4205,6 +4875,14 @@ impl AkeylessMcpClient {
         req: &TargetUpdateK8s,
     ) -> Result<TargetUpdateOutput> {
         self.post("/target-update-k8s", req).await
+    }
+
+    /// POST /target-update-keycloak
+    pub async fn target_update_keycloak(
+        &self,
+        req: &TargetUpdateKeycloak,
+    ) -> Result<TargetUpdateOutput> {
+        self.post("/target-update-keycloak", req).await
     }
 
     /// POST /target-update-ldap
@@ -4229,6 +4907,14 @@ impl AkeylessMcpClient {
         req: &TargetUpdateLinked,
     ) -> Result<TargetUpdateOutput> {
         self.post("/target-update-linked", req).await
+    }
+
+    /// POST /target-update-okta
+    pub async fn target_update_okta(
+        &self,
+        req: &TargetUpdateOkta,
+    ) -> Result<TargetUpdateOutput> {
+        self.post("/target-update-okta", req).await
     }
 
     /// POST /target-update-openai
@@ -4357,6 +5043,22 @@ impl AkeylessMcpClient {
         req: &UidRotateToken,
     ) -> Result<UidRotateTokenOutput> {
         self.post("/uid-rotate-token", req).await
+    }
+
+    /// POST /unlock-item
+    pub async fn unlock_item(
+        &self,
+        req: &UnlockItem,
+    ) -> Result<UnlockItemOutput> {
+        self.post("/unlock-item", req).await
+    }
+
+    /// POST /unlock-target
+    pub async fn unlock_target(
+        &self,
+        req: &UnlockTarget,
+    ) -> Result<UnlockTargetOutput> {
+        self.post("/unlock-target", req).await
     }
 
     /// POST /unwrap-token
@@ -4567,6 +5269,14 @@ impl AkeylessMcpClient {
         self.post("/update-event-forwarder", req).await
     }
 
+    /// POST /update-f5-big-ip-target
+    pub async fn update_f5_big_ip_target(
+        &self,
+        req: &UpdateF5BigIpTarget,
+    ) -> Result<UpdateF5BigIpTargetOutput> {
+        self.post("/update-f5-big-ip-target", req).await
+    }
+
     /// POST /update-gcp-target
     pub async fn update_gcp_target(
         &self,
@@ -4677,6 +5387,30 @@ impl AkeylessMcpClient {
         req: &UpdateLinkedTarget,
     ) -> Result<UpdateLinkedTargetOutput> {
         self.post("/update-linked-target", req).await
+    }
+
+    /// POST /update-mcp-secret-bearer-token
+    pub async fn update_mcp_secret_bearer_token(
+        &self,
+        req: &UpdateMcpSecretBearerToken,
+    ) -> Result<UpdateSecretValOutput> {
+        self.post("/update-mcp-secret-bearer-token", req).await
+    }
+
+    /// POST /update-mcp-secret-oauth-authorization-code
+    pub async fn update_mcp_secret_o_auth_auth_code(
+        &self,
+        req: &UpdateMcpSecretOAuthAuthCode,
+    ) -> Result<UpdateSecretValOutput> {
+        self.post("/update-mcp-secret-oauth-authorization-code", req).await
+    }
+
+    /// POST /update-mcp-secret-oauth-client-credentials
+    pub async fn update_mcp_secret_o_auth_client_creds(
+        &self,
+        req: &UpdateMcpSecretOAuthClientCreds,
+    ) -> Result<UpdateSecretValOutput> {
+        self.post("/update-mcp-secret-oauth-client-credentials", req).await
     }
 
     /// POST /update-oidc-app
